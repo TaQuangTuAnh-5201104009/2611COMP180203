@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hứng Sao Vũ Trụ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game">
+        <header class="hud">
+            <h1>Hứng sao<br>vũ trụ</h1>
+            <dl>
+                <div class="stat"><dt>Điểm</dt><dd id="score">0</dd></div>
+                <div class="stat"><dt>Kỷ lục</dt><dd id="highScore">0</dd></div>
+                <div class="stat"><dt>Mạng</dt><dd id="lives" aria-label="Số mạng còn lại"></dd></div>
+            </dl>
+        </header>
+
+        <div class="stage">
+            <canvas id="gameCanvas" width="480" height="600"></canvas>
+            <div class="overlay" id="overlay">
+                <h2 id="ovTitle">Sẵn sàng chưa?</h2>
+                <p id="ovText">Hứng sao vàng, tránh đá hồng. Hứng liên tiếp để nhân điểm.</p>
+                <button id="startBtn">Bắt đầu chơi</button>
+            </div>
+        </div>
+
+        <p class="hint">Di chuyển bằng phím ← → hoặc A D, hoặc kéo ngón tay trên màn hình. Nhấn Dấu cách để tạm dừng.</p>
+    </main>
+    <script src="detai.js"></script>
+</body>
+</html>
