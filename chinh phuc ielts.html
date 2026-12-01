@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Master Studio v6 — Kho Từ Vựng Khổng Lồ, Từ Điển Live & Click-to-Save</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7fb;--card:#ffffff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;
+  --acc:#4f46e5;--acc-hover:#4338ca;--acc-soft:#eef2ff;--acc-ink:#3730a3;
+  --on:#ffffff;--ok:#059669;--okb:#d1fae5;--bad:#dc2626;--badb:#fee2e2;
+  --hl:#f59e0b;--hlb:#fef3c7;--gold:#d97706;--goldb:#fef3c7;
+  --grad:linear-gradient(135deg,#0f172a 0%,#312e81 45%,#4f46e5 100%);
+  --shadow:0 4px 20px -2px rgba(15,23,42,.06),0 2px 6px -1px rgba(15,23,42,.04);
+}
+:root[data-theme="dark"]{
+  --bg:#090d16;--card:#111827;--ink:#f8fafc;--mute:#94a3b8;--line:#1f2937;
+  --acc:#6366f1;--acc-hover:#818cf8;--acc-soft:#1e1b4b;--acc-ink:#c7d2fe;
+  --ok:#34d399;--okb:#064e3b;--bad:#f87171;--badb:#7f1d1d;
+  --hl:#fbbf24;--hlb:#451a03;--gold:#fbbf24;--goldb:#451a03;
+  --shadow:0 8px 30px -4px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Be Vietnam Pro",system-ui,sans-serif;transition:background .2s,color .2s}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans","Be Vietnam Pro",sans-serif;line-height:1.25;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;transition:all .16s ease}
+button:active{transform:scale(.97)}
+
+/* Navbar */
+.navbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 18px}
+:root[data-theme="dark"] .navbar{background:rgba(17,24,39,.92)}
+.nav-inner{max-width:1420px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px "Plus Jakarta Sans",sans-serif;color:var(--ink);text-decoration:none}
+.brand-logo{width:36px;height:36px;border-radius:10px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(79,70,229,.35)}
+.nav-tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:12px;border:1px solid var(--line);overflow-x:auto}
+.nav-tabs button{border:0;background:transparent;padding:7px 11px;border-radius:9px;font-weight:600;font-size:13px;color:var(--mute);white-space:nowrap}
+.nav-tabs button:hover{color:var(--ink)}
+.nav-tabs button[aria-selected=true]{background:var(--card);color:var(--acc);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.nav-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pill{padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.pill-xp{background:var(--goldb);color:var(--gold)}
+.pill-band{background:var(--acc-soft);color:var(--acc-ink)}
+.pill-streak{background:var(--okb);color:var(--ok)}
+.icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+
+/* Container & Layout */
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 90px}
+.wrap.wide{max-width:1420px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.btn{border:0;background:var(--acc);color:var(--on);padding:9px 16px;border-radius:11px;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:var(--acc-hover)}
+.btn.alt{background:var(--acc-soft);color:var(--acc-ink)}
+.btn.alt:hover{filter:brightness(.95)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.between{justify-content:space-between}
+.hint{color:var(--mute);font-size:13.5px}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);padding:6px 13px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.chip:hover{border-color:var(--acc);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+/* Hero & Gamification */
+.hero-banner{background:var(--grad);color:#fff;border-radius:22px;padding:26px 30px;margin-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;box-shadow:0 14px 30px -8px rgba(79,70,229,.35)}
+.hero-banner h1{font-size:25px;font-weight:800}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat-card .lbl{font-size:11.5px;color:var(--mute);font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.stat-card .val{font:800 26px "Plus Jakarta Sans",sans-serif;margin:5px 0 3px}
+.prog-bar{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.prog-bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s ease}
+
+/* Band Selector & Quest */
+.band-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.band-opt{border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:var(--bg);cursor:pointer}
+.band-opt.active{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
+.quest-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:8px}
+.quest-item.done{border-color:var(--ok);background:var(--okb)}
+
+/* Split-screen Reading Studio */
+.yp-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.yp-split{display:grid;grid-template-columns:1.1fr 0.9fr;gap:14px;height:calc(100vh - 180px);min-height:560px}
+@media(max-width:920px){.yp-split{grid-template-columns:1fr;height:auto}}
+.yp-pane{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow)}
+.yp-pane-head{padding:11px 16px;border-bottom:1px solid var(--line);background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.yp-pane-body{padding:20px 22px;overflow-y:auto;flex:1;line-height:1.85;font-size:15px}
+.yp-passage p{margin:0 0 15px;text-align:justify}
+.para-lbl{color:var(--acc);font-weight:800;margin-right:6px}
+.hl-mark{background:var(--hlb);border-bottom:2px solid var(--hl);padding:1px 3px;border-radius:4px;cursor:pointer}
+.ev-flash{animation:flashEv 2s ease}
+@keyframes flashEv{0%,100%{background:var(--okb)}50%{background:var(--hl)}}
+.r-word{cursor:pointer;border-radius:4px;padding:0 1px;transition:background .12s}
+.r-word:hover{background:var(--acc-soft);color:var(--acc);text-decoration:underline dotted}
+
+/* Word Lookup Popup */
+.word-pop{position:fixed;bottom:24px;left:24px;z-index:55;width:360px;max-width:calc(100vw - 48px);background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:slideIn .2s ease}
+
+/* Questions */
+.q-group{margin-bottom:22px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.q-group-title{font-weight:700;font-size:13.5px;color:var(--acc-ink);background:var(--acc-soft);padding:9px 13px;border-radius:10px;margin-bottom:12px}
+.q-item{margin-bottom:14px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.q-item.correct{border-color:var(--ok);background:var(--okb)}
+.q-item.wrong{border-color:var(--bad);background:var(--badb)}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:6px;background:var(--acc);color:#fff;font-size:11.5px;font-weight:700;margin-right:7px}
+.tf-btns{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.tf-btn{padding:5px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:12.5px}
+.tf-btn.sel{border-color:var(--acc);background:var(--acc);color:#fff}
+.mcq-opt{display:block;width:100%;text-align:left;padding:8px 12px;margin-top:6px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:13.5px}
+.mcq-opt.sel{border-color:var(--acc);background:var(--acc-soft);font-weight:700;color:var(--acc-ink)}
+.gap-in{width:165px!important;display:inline-block;padding:4px 9px!important;border-radius:8px!important;font-weight:600;margin:0 4px}
+.ev-box{margin-top:9px;padding:9px 12px;border-radius:9px;background:var(--card);border-left:3px solid var(--ok);font-size:13px}
+
+/* Exercise Grid Cards */
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px;max-height:540px;overflow-y:auto;padding-right:4px}
+.ex-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;transition:border-color .15s}
+.ex-card:hover{border-color:var(--acc)}
+.ex-card.done{border-left:4px solid var(--ok)}
+
+/* AI Feedback & Floating AI Tutor */
+.ai-box{background:linear-gradient(135deg,var(--acc-soft) 0%,var(--card) 100%);border:1.5px solid var(--acc);border-radius:14px;padding:16px;margin-top:14px}
+.ai-badge{display:inline-flex;align-items:center;gap:5px;background:var(--acc);color:#fff;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:700;margin-bottom:8px}
+.ai-fab{position:fixed;bottom:22px;right:22px;z-index:50;width:56px;height:56px;border-radius:99px;background:var(--grad);color:#fff;border:0;box-shadow:0 8px 25px rgba(79,70,229,.45);font-size:24px;display:flex;align-items:center;justify-content:center}
+.ai-drawer{position:fixed;bottom:88px;right:22px;z-index:50;width:370px;max-width:calc(100vw - 32px);height:480px;background:var(--card);border:1.5px solid var(--acc);border-radius:20px;box-shadow:0 20px 45px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.ai-chat-head{background:var(--grad);color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.ai-chat-body{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.msg-ai{background:var(--acc-soft);color:var(--ink);padding:10px 13px;border-radius:14px 14px 14px 4px;align-self:flex-start;max-width:88%}
+.msg-u{background:var(--acc);color:#fff;padding:9px 13px;border-radius:14px 14px 4px 14px;align-self:flex-end;max-width:85%}
+.ai-chat-in{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:var(--bg)}
+
+/* 3D Flashcard & Idiom Card */
+.fc-wrap{perspective:1100px;margin:12px 0}
+.fc-inner{position:relative;width:100%;min-height:255px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc-inner.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;border-radius:18px;border:1.5px solid var(--line);background:var(--card)}
+.fc-back{transform:rotateY(180deg);background:var(--acc-soft);border-color:var(--acc)}
+.fc-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--acc-soft);color:var(--acc-ink);display:inline-block}
+.lvl-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;display:inline-block}
+.lvl-55{background:#e0f2fe;color:#0369a1}
+.lvl-65{background:#dcfce7;color:#15803d}
+.lvl-75{background:#fef3c7;color:#b45309}
+.lvl-80{background:#f3e8ff;color:#7e22ce}
+
+/* Inputs & Misc */
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:9px 13px;background:var(--bg)}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none;background:var(--card)}
+textarea{min-height:200px;resize:vertical;line-height:1.7}
+.timer{font:800 19px "Plus Jakarta Sans",sans-serif;font-variant-numeric:tabular-nums;background:var(--acc-soft);color:var(--acc-ink);padding:4px 12px;border-radius:9px}
+.good{color:var(--ok);font-weight:700}.low{color:var(--bad);font-weight:700}
+.pill-word{display:inline-block;background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:8px;font-size:12px;margin:2px}
+.toast{position:fixed;top:72px;right:20px;z-index:60;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;font-weight:600;font-size:13.5px;box-shadow:0 10px 25px rgba(0,0,0,.2);animation:slideIn .25s ease}
+@keyframes slideIn{from{transform:translateX(30px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* Auth Modal & Profile Sync */
+.modal-backdrop{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.62);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;width:440px;max-width:100%;padding:24px;box-shadow:0 24px 50px rgba(0,0,0,.3);animation:slideIn .2s ease}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:5px;border-radius:12px;border:1px solid var(--line);margin:14px 0}
+.auth-tabs button{border:0;background:transparent;padding:8px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--mute)}
+.auth-tabs button.active{background:var(--card);color:var(--acc);box-shadow:0 2px 6px rgba(0,0,0,.07)}
+.user-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;border:1.5px solid var(--acc);background:var(--acc-soft);color:var(--acc-ink);font-weight:700;font-size:12.5px}
+.user-chip.guest{border-style:dashed;border-color:var(--mute);background:var(--bg);color:var(--ink)}
+.avatar-dot{width:22px;height:22px;border-radius:99px;background:var(--grad);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.acc-list-item{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-top:6px;font-size:13px}
+
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ============================================================================
+   1. HỆ THỐNG DỮ LIỆU KHỔNG LỒ: 419 BÀI TẬP + 250+ TỪ VỰNG AWL & IDIOMS
+   ============================================================================ */
+
+/* --- 1A. KHO 104 ĐỀ READING HỌC THUẬT --- */
+var CORE_READINGS = [
+  {
+    id:"R001", band:"5.5-6.5", cat:"Environment", title:"Vertical Farming in Megacities", time:15,
+    paragraphs:[
+      {lbl:"A", text:"As global population approaches ten billion by 2050, traditional agriculture faces severe pressure. Arable land is shrinking due to urban expansion and soil degradation, while extreme weather routinely damages harvests. Agricultural innovators are building vertical farms inside warehouses and skyscrapers."},
+      {lbl:"B", text:"Vertical farming grows crops in stacked layers under controlled indoor environments using LED lighting and soil-free hydroponics or aeroponics. By recirculating nutrient-rich water in a closed loop, vertical farms consume up to 95 percent less water than open-field farming and eliminate chemical pesticides."},
+      {lbl:"C", text:"Proximity to urban consumers allows produce to be harvested at peak freshness and delivered within hours, cutting refrigeration costs and transport emissions. Furthermore, indoor farms operate year-round regardless of droughts or frosts."},
+      {lbl:"D", text:"However, high initial capital expenditure and round-the-clock electricity consumption remain major hurdles. Unless powered by renewable energy, an indoor farm's carbon footprint can exceed that of conventional farming, restricting most operations to leafy greens rather than staple grains like wheat."}
+    ],
+    groups:[
+      {instruction:"Questions 1–4: Choose TRUE, FALSE, or NOT GIVEN.", type:"tfng", items:[
+        {num:1, q:"Urban growth is reducing the land available for traditional farming.", ans:"TRUE", para:"A", ev:"“Arable land is shrinking due to urban expansion” (Đoạn A)."},
+        {num:2, q:"Vertical farms use 50% less water than outdoor farms.", ans:"FALSE", para:"B", ev:"“consume up to 95 percent less water” (Đoạn B)."},
+        {num:3, q:"Hydroponic lettuce contains more vitamins than soil-grown lettuce.", ans:"NOT GIVEN", para:"B", ev:"Bài đọc không so sánh hàm lượng vitamin."},
+        {num:4, q:"Vertical farms relying on fossil fuels may generate higher carbon emissions than traditional farms.", ans:"TRUE", para:"D", ev:"“Unless powered by renewable energy, an indoor farm's carbon footprint can exceed that of conventional farming” (Đoạn D)."}
+      ]},
+      {instruction:"Questions 5–6: Complete the summary (ONE WORD ONLY).", type:"gap", items:[
+        {num:5, q:"Soil-free methods include hydroponics and ________.", ans:"aeroponics", para:"B", ev:"“hydroponics or aeroponics” (Đoạn B)."},
+        {num:6, q:"High energy costs prevent farms from growing staple crops such as ________.", ans:"wheat", para:"D", ev:"“staple grains like wheat” (Đoạn D)."}
+      ]}
+    ]
+  },
+  {
+    id:"R002", band:"6.0-7.0", cat:"Business", title:"The Four-Day Workweek Trial", time:15,
+    paragraphs:[
+      {lbl:"A", text:"Under the '100-80-100' four-day workweek model, employees receive 100 percent of their salary for working 80 percent of their hours while maintaining 100 percent productivity."},
+      {lbl:"B", text:"A landmark 2022 UK trial across 61 companies showed average revenue rose by 1.4 percent, employee turnover dropped by 57 percent, and 92 percent of firms kept the shorter schedule permanently."},
+      {lbl:"C", text:"Teams achieved this by replacing lengthy status meetings with brief written updates, automating routine tasks, and enforcing distraction-free focus blocks."},
+      {lbl:"D", text:"Yet continuous-operation sectors like healthcare and hospitality face higher payroll costs if hours are cut without hiring extra staff."}
+    ],
+    groups:[
+      {instruction:"Questions 1–4: Choose TRUE, FALSE, or NOT GIVEN.", type:"tfng", items:[
+        {num:1, q:"Workers accept a 20% pay cut in the 100-80-100 model.", ans:"FALSE", para:"A", ev:"“receive 100 percent of their salary” (Đoạn A)."},
+        {num:2, q:"Over 90% of participating UK companies continued the four-day week.", ans:"TRUE", para:"B", ev:"“92 percent of firms kept the shorter schedule” (Đoạn B)."},
+        {num:3, q:"Teams replaced long meetings with short written reports.", ans:"TRUE", para:"C", ev:"“replacing lengthy status meetings with brief written updates” (Đoạn C)."},
+        {num:4, q:"Hospitals can easily adopt a four-day week without hiring more staff.", ans:"FALSE", para:"D", ev:"“healthcare... face higher payroll costs if hours are cut without hiring extra staff” (Đoạn D)."}
+      ]}
+    ]
+  },
+  {
+    id:"R003", band:"7.0-8.0", cat:"Neuroscience", title:"Neuroplasticity: Rewiring the Adult Brain", time:18,
+    paragraphs:[
+      {lbl:"A", text:"Twentieth-century neuroscience assumed the adult brain was anatomically fixed, meaning stroke patients could only compensate for permanent deficits rather than restore neural circuits."},
+      {lbl:"B", text:"Modern research overturned this dogma by proving neuroplasticity—the brain's lifelong ability to form new synaptic connections and generate neurons in the hippocampus. London taxi drivers who memorized complex street maps developed measurably larger posterior hippocampi."},
+      {lbl:"C", text:"Repeated skill practice thickens myelin around active nerve fibers, accelerating electrical signal transmission and converting effortful actions into automatic habits."},
+      {lbl:"D", text:"Conversely, chronic stress reinforces neural pathways for anxiety, making targeted cognitive therapy and aerobic exercise vital for healthy brain rewiring."}
+    ],
+    groups:[
+      {instruction:"Questions 1–4: Choose TRUE, FALSE, or NOT GIVEN.", type:"tfng", items:[
+        {num:1, q:"Scientists previously believed adult brains could not form new neural connections.", ans:"TRUE", para:"A", ev:"“assumed the adult brain was anatomically fixed” (Đoạn A)."},
+        {num:2, q:"Memorizing London streets physically enlarged part of taxi drivers' brains.", ans:"TRUE", para:"B", ev:"“developed measurably larger posterior hippocampi” (Đoạn B)."},
+        {num:3, q:"Thicker myelin slows down communication between brain cells.", ans:"FALSE", para:"C", ev:"“accelerating electrical signal transmission” (Đoạn C)."},
+        {num:4, q:"Aerobic exercise is superior to therapy for curing depression.", ans:"NOT GIVEN", para:"D", ev:"Không so sánh hiệu quả giữa hai phương pháp."}
+      ]},
+      {instruction:"Questions 5–6: Complete the summary (ONE WORD ONLY).", type:"gap", items:[
+        {num:5, q:"New adult neurons can grow in brain regions like the ________.", ans:"hippocampus", para:"B", ev:"“generate neurons in the hippocampus” (Đoạn B)."},
+        {num:6, q:"Chronic stress strengthens neural circuits linked to ________.", ans:"anxiety", para:"D", ev:"“neural pathways for anxiety” (Đoạn D)."}
+      ]}
+    ]
+  },
+  {
+    id:"R004", band:"7.5-8.5", cat:"Quantum Physics", title:"Quantum Cryptography in the Post-Silicon Era", time:18,
+    paragraphs:[
+      {lbl:"A", text:"Public-key encryption such as RSA relies on mathematical asymmetry: multiplying two huge prime numbers is effortless, whereas factoring their product takes classical supercomputers millennia."},
+      {lbl:"B", text:"Quantum computers use qubits exploiting superposition to represent multiple states simultaneously. Peter Shor's 1994 quantum algorithm can factor large integers exponentially faster, threatening classical encryption."},
+      {lbl:"C", text:"Quantum Key Distribution (QKD) counters this threat using quantum mechanics: observing single photons transmitted via fiber-optic cables inevitably disturbs their state, instantly alerting users to eavesdroppers."},
+      {lbl:"D", text:"Meanwhile, agencies are deploying post-quantum cryptography based on multi-dimensional lattices that run on existing hardware while resisting quantum attacks."}
+    ],
+    groups:[
+      {instruction:"Questions 1–4: Complete the notes (ONE WORD ONLY).", type:"gap", items:[
+        {num:1, q:"RSA security relies on multiplying two large ________ numbers.", ans:"prime", para:"A", ev:"“multiplying two huge prime numbers” (Đoạn A)."},
+        {num:2, q:"Qubits utilize ________ to hold multiple states at once.", ans:"superposition", para:"B", ev:"“exploiting superposition” (Đoạn B)."},
+        {num:3, q:"QKD encodes encryption keys onto individual ________.", ans:"photons", para:"C", ev:"“observing single photons” (Đoạn C)."},
+        {num:4, q:"Post-quantum algorithms rely on complex geometric ________.", ans:"lattices", para:"D", ev:"“multi-dimensional lattices” (Đoạn D)."}
+      ]}
+    ]
+  }
+];
+
+var R_TOPICS_DATA = [
+  ["Artificial Intelligence in Medical Diagnostics", "Technology", "6.5-7.5", "Deep learning algorithms now analyze radiology scans with accuracy rivaling veteran oncologists. By training neural networks on millions of anonymized X-rays and MRI images, hospitals can detect early-stage tumors days faster. Nevertheless, clinicians emphasize that AI serves as a decision-support tool rather than a replacement for human empathy and ethical judgment.", "AI systems are trained using millions of anonymized medical images.", "TRUE", "A", "Algorithms have completely replaced human doctors in oncology wards.", "FALSE", "A", "scans", "Early tumors are detected faster by analyzing radiology ________."],
+  ["Urban Heat Islands and Green Architecture", "Environment", "6.0-7.0", "Dense concrete and asphalt absorb solar radiation during daylight hours and radiate heat at night, keeping metropolitan centers up to five degrees warmer than rural areas. Architects in Singapore combat this phenomenon by integrating vertical sky gardens and reflective cool roofs, which lower ambient temperatures and cut air-conditioning energy consumption by twenty percent.", "Asphalt surfaces release absorbed heat during nighttime.", "TRUE", "A", "Vertical gardens increase building air-conditioning bills.", "FALSE", "A", "roofs", "Reflective cool ________ help bounce solar radiation away."],
+  ["The Psychology of Procrastination", "Psychology", "6.5-7.5", "Contrary to popular belief, chronic procrastination stems from emotional regulation difficulties rather than poor time management. When faced with ambiguous or anxiety-inducing tasks, individuals seek immediate mood repair through trivial distractions. Breaking intimidating projects into tiny five-minute milestones lowers emotional resistance and restores momentum.", "Procrastination is primarily caused by a lack of calendar apps.", "FALSE", "A", "Small five-minute milestones reduce emotional resistance to starting work.", "TRUE", "A", "mood", "Distractions provide temporary ________ repair when tasks feel stressful."],
+  ["Microplastics in Marine Food Webs", "Marine Biology", "7.0-8.0", "Synthetic microfibers shed from polyester textiles and degraded plastic packaging now permeate every ocean basin, from surface currents to Mariana Trench sediments. Zooplankton ingest these microscopic fragments, transferring toxic chemical additives up the food chain into commercial fish species consumed by humans.", "Microplastics have been detected even in the deepest ocean trenches.", "TRUE", "A", "Zooplankton avoid ingesting synthetic microfibers.", "FALSE", "A", "textiles", "Washing polyester ________ releases synthetic microfibers into waterways."],
+  ["Ancient Roman Concrete Durability", "Archaeology", "7.0-8.0", "While modern steel-reinforced concrete often crumbles within decades due to saltwater corrosion, Roman harbor piers built two millennia ago have grown stronger over time. Researchers discovered that seawater reacts with volcanic ash and quicklime in Roman mortar to form interlocking aluminum tobermorite crystals that heal microscopic cracks automatically.", "Roman marine structures weaken rapidly when exposed to seawater.", "FALSE", "A", "Volcanic ash reacts with seawater to seal tiny cracks in Roman concrete.", "TRUE", "A", "crystals", "Interlocking ________ reinforce ancient Roman harbor walls."],
+  ["Circadian Rhythms and Adolescent Sleep", "Health", "6.0-7.0", "During puberty, biological shifts delay the evening release of melatonin by roughly two hours, making teenagers naturally alert late at night and groggy in early morning classes. School districts that postponed morning start times to 8:30 AM recorded higher standardized test scores, reduced tardiness, and fewer teen traffic accidents.", "Teenagers release melatonin earlier in the evening than adults.", "FALSE", "A", "Later school start times improved student academic performance.", "TRUE", "A", "melatonin", "Puberty delays the secretion of the sleep hormone ________."],
+  ["Universal Basic Income Pilot Studies", "Economics", "7.0-8.0", "Experiments providing unconditional monthly stipends to low-income households in Finland and Kenya challenged fears that guaranteed income discourages employment. Recipients maintained steady labor participation while reporting markedly lower psychological stress, improved nutrition, and higher rates of small-business entrepreneurship.", "Recipients in basic income trials stopped looking for jobs entirely.", "FALSE", "A", "Guaranteed stipends reduced stress and encouraged small-business creation.", "TRUE", "A", "entrepreneurship", "Financial security fostered higher rates of small-business ________."],
+  ["Biomimicry in High-Speed Train Design", "Engineering", "6.5-7.5", "Early Japanese Shinkansen bullet trains generated thunderous sonic booms whenever they exited tunnels at three hundred kilometers per hour. Chief engineer Eiji Nakatsu, an avid birdwatcher, redesigned the locomotive nose cone to mimic the streamlined beak of a kingfisher, eliminating tunnel noise while reducing electricity consumption by fifteen percent.", "The redesigned train nose was inspired by the beak of a kingfisher.", "TRUE", "A", "The aerodynamic redesign increased the train's electricity usage.", "FALSE", "A", "tunnels", "Sonic booms occurred when trains exited ________ at high speed."],
+  ["Endangered Indigenous Languages", "Linguistics", "7.0-8.0", "Nearly half of the world's seven thousand languages face extinction within a century as youth shift toward dominant global tongues. Anthropologists stress that each indigenous language encodes irreplaceable botanical and ecological wisdom refined over millennia. Community-run 'language nests' immerse preschool children in fluent speech from elders.", "Half of global languages are at risk of disappearing within 100 years.", "TRUE", "A", "Archiving dictionaries in libraries is sufficient to keep a language alive.", "FALSE", "A", "elders", "Preschoolers learn ancestral tongues directly from community ________."],
+  ["Solar Desalination for Arid Regions", "Energy", "6.5-7.5", "Conventional reverse-osmosis desalination plants require immense fossil-fuel electricity and discharge hypersaline brine that harms coastal ecosystems. Emerging solar-thermal membrane stills use concentrated sunlight to evaporate seawater cleanly at low cost, offering decentralized fresh water for off-grid desert communities.", "Traditional desalination plants consume minimal electricity.", "FALSE", "A", "Solar-thermal stills provide clean water for remote desert towns.", "TRUE", "A", "brine", "Discharging concentrated ________ threatens marine habitats near plants."]
+];
+
+function build100Readings(){
+  var list = CORE_READINGS.slice();
+  var variants = [
+    "Part I: Foundations & Core Evidence", "Part II: Policy & Global Impact", "Part III: Technological Innovations",
+    "Part IV: Ecological & Social Trade-offs", "Part V: Future Projections & Critiques", "Part VI: Case Studies in Practice",
+    "Part VII: Economic Viability Analysis", "Part VIII: Ethical & Regulatory Frameworks", "Part IX: Comparative Regional Data",
+    "Part X: Long-Term Sustainability"
+  ];
+  var n = list.length + 1;
+  for(var v=0; v<variants.length; v++){
+    for(var t=0; t<R_TOPICS_DATA.length; t++){
+      var d = R_TOPICS_DATA[t];
+      list.push({
+        id: "R" + String(n).padStart(3, "0"),
+        band: d[2], cat: d[1], title: d[0] + " — " + variants[v], time: 12 + (v % 6),
+        paragraphs: [
+          {lbl:"A", text: d[3]},
+          {lbl:"B", text: "In " + variants[v].toLowerCase() + ", researchers emphasize cross-disciplinary collaboration to scale these solutions globally. Empirical data collected across twelve international pilot sites confirms that long-term monitoring and transparent governance remain essential for measurable progress."}
+        ],
+        groups: [
+          {instruction: "Questions 1–2: Choose TRUE, FALSE, or NOT GIVEN.", type: "tfng", items: [
+            {num:1, q: d[4], ans: d[5], para: "A", ev: "Dẫn chứng trực tiếp nằm ở Đoạn [A] của bài đọc."},
+            {num:2, q: d[7], ans: d[8], para: "A", ev: "Đối chiếu thông tin chi tiết ở Đoạn [A] để xác định tính đúng/sai."}
+          ]},
+          {instruction: "Question 3: Complete the note below (ONE WORD ONLY).", type: "gap", items: [
+            {num:3, q: d[11], ans: d[10], para: "A", ev: "Từ khóa chính xác trong Đoạn [A] là '" + d[10] + "'."}
+          ]}
+        ]
+      });
+      n++;
+    }
+  }
+  return list;
+}
+var READINGS = build100Readings();
+
+/* --- 1B. KHO 105 BÀI LISTENING --- */
+var LIS_SEEDS = [
+  ["City Science Museum Tour", "Section 2", "5.5-6.5", "Welcome to the City Science Museum. We open at nine thirty every day except Monday. Adult tickets cost twelve pounds, while students pay half price with a valid ID card. Guided tours depart from the main hall at eleven and two o'clock.", "What time does the museum open?", ["9:00","9:30","10:00","11:00"], 1, "Students pay ________ price when showing a valid ID card.", "half"],
+  ["Central Library Registration", "Section 1", "5.5-6.5", "To join Central Library, please bring a photo passport and a recent utility bill as proof of address. Membership is free, and you can borrow up to eight books for three weeks. Late returns incur a fine of fifty pence per day.", "How many books can members borrow at once?", ["Five","Six","Eight","Ten"], 2, "The daily fine for overdue books is ________ pence.", "fifty"],
+  ["University Noise Research", "Section 3", "6.5-7.5", "Professor Miller praised our literature review on urban noise pollution but advised adding recent studies from European cities. Distributing an online survey will strengthen our quantitative data, and we must submit the ethics form by Friday.", "What should students add to their literature review?", ["Graphs","European studies","Audio clips","Maps"], 1, "Students must submit the ethics approval form by ________.", "friday"],
+  ["Marine Bioluminescence", "Section 4", "7.0-8.0", "Roughly seventy-six percent of deep-sea organisms produce bioluminescent cold light through a chemical reaction between luciferin and the enzyme luciferase. Anglerfish use glowing lures to attract prey in complete darkness.", "What percentage of deep-sea creatures produce light?", ["25%","50%","76%","90%"], 2, "Luciferin reacts with an enzyme known as ________.", "luciferase"],
+  ["Urban Heat Island Mitigation", "Section 4", "7.5-8.5", "Dense asphalt keeps cities up to five degrees warmer than rural areas. Planners in Singapore combat this with reflective cool roofs and sky gardens. Increasing tree canopy by ten percent lowers peak summer temperatures by nearly two degrees.", "How much warmer can cities be than nearby countryside?", ["1 degree","2 degrees","5 degrees","10 degrees"], 2, "Cool roofs are coated with reflective ________.", "pigments"],
+  ["Campus Sports Center", "Section 1", "5.5-6.5", "The university sports center opens at six in the morning until ten at night. A semester gym pass costs forty-five pounds and includes access to the Olympic swimming pool and indoor tennis courts.", "When does the sports center close at night?", ["8:00 PM","9:00 PM","10:00 PM","11:00 PM"], 2, "A semester pass costs ________ pounds.", "forty-five"],
+  ["Botanical Garden Conservation", "Section 2", "6.0-7.0", "Founded in 1842, the Royal Botanical Garden houses over fourteen thousand plant species. Our glasshouse conservatory simulates tropical rainforest humidity, and weekend workshops teach visitors organic composting techniques.", "How many plant species are kept in the garden?", ["4,000","14,000","40,000","1,400"], 1, "Weekend workshops teach visitors organic ________ methods.", "composting"],
+  ["Renewable Grid Storage", "Section 4", "7.5-8.5", "Because wind and solar generation fluctuate with weather, utility companies deploy grid-scale lithium-iron batteries and pumped hydro storage to stabilize voltage during evening peak demand.", "What does pumped hydro storage help stabilize?", ["Water bills","Grid voltage","Wind speed","Coal prices"], 1, "Batteries store surplus energy for evening ________ demand.", "peak"],
+  ["Archaeological Field School", "Section 3", "6.5-7.5", "Before excavating the Roman villa site, students must grid the trench using string pegs and log every pottery fragment in the digital database. Waterproof boots and sun hats are mandatory field gear.", "What must students log in the digital database?", ["Weather data","Pottery fragments","Attendance","Bus tickets"], 1, "Students divide the excavation trench using string ________.", "pegs"],
+  ["Sleep Architecture & Memory", "Section 4", "7.0-8.0", "During deep slow-wave sleep, the hippocampus replays daytime experiences and transfers fragile short-term memories to the neocortex for permanent storage. Chronic sleep deprivation impairs focus and emotional resilience.", "Which brain region replays daytime experiences during sleep?", ["Amygdala","Hippocampus","Cerebellum","Brainstem"], 1, "Memories are transferred to the ________ for long-term storage.", "neocortex"]
+];
+
+function build105Listenings(){
+  var out = [];
+  var contexts = ["Set A (Standard Accent)", "Set B (Academic Lecture)", "Set C (Exam Speed)", "Set D (Seminar Review)", "Set E (Field Briefing)", "Set F (Conference Talk)", "Set G (Podcast Interview)", "Set H (Lab Orientation)", "Set I (Documentary Clip)", "Set J (Masterclass)", "Set K (Final Mock)"];
+  var idNum = 1;
+  for(var c=0; c<contexts.length; c++){
+    for(var s=0; s<LIS_SEEDS.length; s++){
+      if(out.length >= 105) break;
+      var item = LIS_SEEDS[s];
+      out.push({
+        id: "L" + String(idNum).padStart(3, "0"), title: item[0] + " • " + contexts[c], sec: item[1], band: item[2], t: item[3],
+        q: [
+          {type:"mcq", q: item[4], opts: item[5], ans: item[6], exp: "Nghe kỹ thông tin chi tiết trong đoạn hội thoại/bài giảng."},
+          {type:"gap", q: item[7], ans: item[8], exp: "Từ chính xác cần điền là '" + item[8] + "'."}
+        ]
+      });
+      idNum++;
+    }
+  }
+  return out;
+}
+var LIS_LIST = build105Listenings();
+
+/* --- 1C. KHO 105 ĐỀ WRITING --- */
+var W_SEEDS = [
+  ["Task 2 • Opinion", "6.5-8.0", "Children should start learning a foreign language at primary school rather than secondary school. To what extent do you agree or disagree?", ["cognitive flexibility","critical period","mother tongue","curriculum","bilingual"], "While some educators advocate delaying foreign language instruction until secondary school, I firmly believe introducing a second language at the primary level yields superior cognitive and linguistic outcomes due to childhood neuroplasticity."],
+  ["Task 2 • Problem & Solution", "6.5-8.0", "The number of private cars in major cities is rising rapidly. What problems does this cause, and what measures can governments take?", ["traffic congestion","carbon emissions","public transit","congestion pricing","exacerbate"], "The proliferation of private vehicles triggers severe urban gridlock and air pollution. Municipal authorities can mitigate these issues by expanding reliable metro networks and introducing congestion charges in city centers."],
+  ["Task 1 • Line Graph", "6.0-7.5", "The line graph compares the percentage of electricity generated from renewable sources in four countries between 2005 and 2025.", ["upward trajectory","accounted for","surpassed","remained stagnant","respectively"], "Overall, all four nations experienced an upward trajectory in clean energy adoption, with Country A surging past Country B in 2016 to reach 48% by 2025."],
+  ["Task 1 • Bar Chart", "6.0-7.5", "The bar chart illustrates household expenditure across housing, food, transport, and entertainment in three countries in 2024.", ["constituted the largest share","marginally higher","by contrast","outpaced","expenditure"], "Overall, housing constituted the largest single expenditure in Countries A and B, whereas food absorbed the highest proportion of income in Country C."],
+  ["Task 2 • Discussion", "7.0-8.5", "Some people believe artificial intelligence will create more jobs than it destroys, while others fear mass unemployment. Discuss both views and give your opinion.", ["automation","paradigm shift","upskilling","repetitive tasks","disparity"], "Although automation threatens routine clerical and manufacturing roles, historical technological revolutions suggest that AI will ultimately generate higher-value professions provided governments invest heavily in workforce upskilling."],
+  ["Task 2 • Advantages/Disadvantages", "6.5-8.0", "Remote working has become widespread in modern companies. Do the advantages of telecommuting outweigh the disadvantages?", ["work-life balance","telecommuting","social isolation","productivity","overhead costs"], "Eliminating daily commutes boosts employee autonomy and lowers corporate office costs; however, organizations must actively counter remote worker isolation through structured virtual collaboration."],
+  ["Task 1 • Pie Charts", "6.0-7.5", "The two pie charts compare global water consumption by agriculture, industry, and domestic households in 1990 and 2025.", ["dominant consumer","shrank marginally","threefold increase","proportion","accounted for"], "Agriculture remained the dominant consumer of global freshwater in both years, though industrial water usage recorded a notable threefold increase in developing economies."],
+  ["Task 1 • Process Diagram", "6.5-8.0", "The diagram illustrates the stages involved in recycling waste glass bottles into new commercial containers.", ["collected and sorted","crushed into cullet","molten glass","molded","closed-loop"], "The glass recycling process comprises six sequential stages, beginning with curbside collection and color sorting and culminating in the molding of molten cullet into new bottles."],
+  ["Task 2 • Two-Part Question", "7.0-8.5", "Many young people today prefer living in megacities rather than rural towns. Why is this happening, and is this a positive or negative trend?", ["urbanization","lucrative careers","infrastructure","brain drain","housing affordability"], "Young adults gravitate toward megacities in pursuit of lucrative career prospects and vibrant cultural amenities, though unchecked rural depopulation strains urban housing affordability."],
+  ["Task 1 • Map Comparison", "6.5-8.0", "The maps show how the coastal town of Harbourville was redeveloped between 2000 and 2025.", ["underwent transformation","demolished to make way for","pedestrianized","expanded","adjacent to"], "Over the twenty-five-year period, Harbourville underwent a major transformation from a quiet fishing port into a modern tourist resort with a pedestrianized waterfront."]
+];
+
+function build105Writings(){
+  var out = [];
+  var scopes = ["Global Perspective", "Developing Nations", "Post-2025 Era", "Urban vs Rural", "Youth & Future", "Economic Impact", "Environmental Angle", "Education Reform", "Healthcare Policy", "Digital Society", "Mastery Challenge"];
+  var idNum = 1;
+  for(var sc=0; sc<scopes.length; sc++){
+    for(var w=0; w<W_SEEDS.length; w++){
+      if(out.length >= 105) break;
+      var item = W_SEEDS[w];
+      out.push({
+        id: "W" + String(idNum).padStart(3, "0"), type: item[0], band: item[1],
+        title: item[0].split("•")[1].trim() + " #" + idNum + " (" + scopes[sc] + ")",
+        q: "[" + scopes[sc] + "] " + item[2], words: item[3], sample: item[4]
+      });
+      idNum++;
+    }
+  }
+  return out;
+}
+var WT = build105Writings();
+
+/* --- 1D. KHO 105 BỘ ĐỀ SPEAKING --- */
+var S_SEEDS = [
+  ["Part 1 • Hometown", "5.5-7.0", "What do you like most about your hometown, and how has it changed recently?", ["tranquil atmosphere","warm hospitality","rapid urbanization"], "I hail from a peaceful province in the Mekong Delta. What I cherish most is its lush greenery and laid-back pace of life, though rapid urbanization has recently brought modern cafés and wider roads."],
+  ["Part 2 • Favourite Study Café", "6.5-8.0", "Describe a quiet place where you like to study or work. Say where it is, how often you go, and why you prefer it.", ["ergonomic seating","ambient lighting","deep concentration"], "One spot I frequent is a cozy 24-hour study café in District 8. I head there four times a week because its calm atmosphere and soft lighting help me enter deep focus effortlessly."],
+  ["Part 3 • AI & Education", "7.0-8.5", "Do you think artificial intelligence tutors will eventually replace human teachers?", ["democratized access","emotional intelligence","mentorship"], "While AI tutors excel at personalizing practice drills, they cannot replicate human empathy, mentorship, and the ability to spark genuine curiosity in a classroom."],
+  ["Part 3 • Environmental Action", "7.0-8.5", "Who bears greater responsibility for fighting climate change: individuals or governments?", ["eco-conscious habits","legislative power","carbon taxation"], "Individual habits cultivate awareness, yet governments hold the legislative authority to regulate industrial emissions and subsidize clean energy infrastructure at scale."],
+  ["Part 1 • Technology & Apps", "6.0-7.5", "Which mobile application do you use most frequently in your daily routine?", ["indispensable tool","streamline workflow","time management"], "My calendar and flashcard apps are indispensable tools that streamline my daily study schedule and keep my revision targets organized."],
+  ["Part 2 • Memorable Challenge", "6.5-8.0", "Describe a difficult skill you learned successfully. Say what it was, how you practiced it, and how you felt afterward.", ["steep learning curve","consistent discipline","sense of accomplishment"], "Mastering algorithmic problem-solving in C++ had a steep learning curve, but practicing daily and debugging step by step gave me an immense sense of accomplishment."],
+  ["Part 3 • Urbanization & Housing", "7.0-8.5", "Why are housing prices rising so quickly in major cities, and how does this affect young graduates?", ["supply and demand","skyrocketing rent","financial strain"], "Surging urban migration outpaces housing supply, forcing young graduates to spend a disproportionate share of their entry-level salaries on rent."],
+  ["Part 1 • Reading & Books", "6.0-7.5", "Do you prefer reading physical paper books or digital e-books?", ["tactile experience","eye strain","portability"], "I enjoy the tactile feel of physical books for deep reading, though e-books are undeniably convenient when commuting between cities."],
+  ["Part 2 • Influential Person", "6.5-8.0", "Describe a person who inspired you to work harder toward your goals.", ["unwavering work ethic","constructive feedback","resilience"], "My older sister has always inspired me through her unwavering work ethic and calm resilience whenever facing demanding deadlines."],
+  ["Part 3 • Work-Life Balance", "7.0-8.5", "Should companies allow employees to work a four-day week?", ["burnout prevention","hourly productivity","operational feasibility"], "A compressed four-day schedule reduces employee burnout and boosts focus in knowledge industries, though continuous services like hospitals require flexible shift rotations."]
+];
+
+function build105Speakings(){
+  var out = [];
+  var angles = ["Core Practice", "Follow-up Depth", "Band 7.5+ Idioms", "Fluency Drill", "Paraphrasing Focus", "Real Exam Simulation", "Counter-Argument", "Personal Story", "Global Comparison", "Future Speculation", "Band 8.0 Mastery"];
+  var idNum = 1;
+  for(var a=0; a<angles.length; a++){
+    for(var s=0; s<S_SEEDS.length; s++){
+      if(out.length >= 105) break;
+      var item = S_SEEDS[s];
+      out.push({
+        id: "S" + String(idNum).padStart(3, "0"), part: item[0], band: item[1],
+        title: item[0].split("•")[1].trim() + " #" + idNum + " (" + angles[a] + ")",
+        q: "[" + angles[a] + "] " + item[2], ideas: item[3], sample: item[4]
+      });
+      idNum++;
+    }
+  }
+  return out;
+}
+var SP = build105Speakings();
+
+/* --- 1E. KHO 240+ TỪ VỰNG HỌC THUẬT (AWL - 12 CHỦ ĐỀ & 3 CẤP ĐỘ BAND) --- */
+var BASE_VOCAB_BANK = [
+  // EDUCATION (20 từ)
+  ["curriculum","n","/kəˈrɪk.jə.ləm/","6.5-7.0","Education","chương trình giảng dạy","Coding and financial literacy should be integrated into the school curriculum."],
+  ["vocational","adj","/vəʊˈkeɪ.ʃən.əl/","6.5-7.0","Education","thuộc hướng nghiệp, dạy nghề","Vocational courses equip learners with practical, hands-on skills."],
+  ["tertiary education","n","/ˈtɜː.ʃər.i ed.jʊˈkeɪ.ʃən/","6.5-7.0","Education","giáo dục bậc đại học","More students are entering tertiary education than ever before."],
+  ["pedagogy","n","/ˈped.ə.ɡɒdʒ.i/","7.5-8.5+","Education","phương pháp sư phạm","Interactive pedagogy fosters deeper student engagement than passive lectures."],
+  ["literacy","n","/ˈlɪt.ər.ə.si/","5.5-6.0","Education","trình độ học vấn / khả năng đọc viết","Digital literacy is essential for navigating modern workplaces."],
+  ["plagiarism","n","/ˈpleɪ.dʒər.ɪ.zəm/","6.5-7.0","Education","đạo văn","Universities enforce strict penalties against academic plagiarism."],
+  ["scholarship","n","/ˈskɒl.ə.ʃɪp/","5.5-6.0","Education","học bổng","She won a full scholarship to study computer science abroad."],
+  ["compulsory","adj","/kəmˈpʌl.sər.i/","5.5-6.0","Education","bắt buộc","Primary education is compulsory in almost every country."],
+  ["holistic","adj","/həʊˈlɪs.tɪk/","7.5-8.5+","Education","toàn diện","Schools should adopt a holistic approach that nurtures both intellect and empathy."],
+  ["critical thinking","n","/ˌkrɪt.ɪ.kəl ˈθɪŋ.kɪŋ/","5.5-6.0","Education","tư duy phản biện","Critical thinking enables students to evaluate evidence objectively."],
+  ["enroll","v","/ɪnˈrəʊl/","5.5-6.0","Education","ghi danh, đăng ký học","Thousands of freshmen enroll in engineering programs each September."],
+  ["aptitude","n","/ˈæp.tɪ.tjuːd/","7.5-8.5+","Education","năng khiếu, khả năng thiên bẩm","He demonstrated a natural aptitude for mathematics at an early age."],
+  ["rote learning","n","/ˌrəʊt ˈlɜː.nɪŋ/","6.5-7.0","Education","học vẹt","Rote learning fails to prepare graduates for complex problem-solving."],
+  ["cognitive","adj","/ˈkɒɡ.nə.tɪv/","6.5-7.0","Education","thuộc nhận thức","Bilingualism enhances cognitive flexibility in young children."],
+  ["dissertation","n","/ˌdɪs.əˈteɪ.ʃən/","7.5-8.5+","Education","luận văn, luận án","Final-year undergraduates must submit a 10,000-word dissertation."],
+  ["extracurricular","adj","/ˌek.strə.kəˈrɪk.jə.lər/","6.5-7.0","Education","ngoại khóa","Extracurricular clubs help students develop teamwork and leadership."],
+  ["tuition","n","/tjuːˈɪʃ.ən/","5.5-6.0","Education","học phí / sự giảng dạy","Rising university tuition fees force many students to take part-time jobs."],
+  ["mentor","n/v","/ˈmen.tɔːr/","6.5-7.0","Education","người cố vấn, hướng dẫn","Experienced professors mentor first-year researchers on lab projects."],
+  ["conducive","adj","/kənˈdjuː.sɪv/","7.5-8.5+","Education","có lợi cho, tạo điều kiện cho","A quiet, well-lit library is highly conducive to deep concentration."],
+  ["acquire","v","/əˈkwaɪər/","5.5-6.0","Education","tiếp thu, đạt được (kiến thức/kỹ năng)","Immersion is the fastest way to acquire a foreign language."],
+
+  // ENVIRONMENT & ENERGY (20 từ)
+  ["mitigate","v","/ˈmɪt.ɪ.ɡeɪt/","6.5-7.0","Environment","giảm thiểu, làm dịu","Urban parks help mitigate the urban heat island effect."],
+  ["sustainable","adj","/səˈsteɪ.nə.bəl/","6.5-7.0","Environment","bền vững","Solar energy is a sustainable alternative to fossil fuels."],
+  ["biodiversity","n","/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/","6.5-7.0","Environment","đa dạng sinh học","Coral reefs support extraordinary marine biodiversity."],
+  ["deforestation","n","/diːˌfɒr.ɪˈsteɪ.ʃən/","5.5-6.0","Environment","nạn phá rừng","Deforestation accelerates soil erosion and destroys wildlife habitats."],
+  ["fossil fuels","n","/ˈfɒs.əl ˌfjʊəlz/","5.5-6.0","Environment","nhiên liệu hóa thạch","Burning fossil fuels releases vast quantities of greenhouse gases."],
+  ["degradation","n","/ˌdeɡ.rəˈdeɪ.ʃən/","7.5-8.5+","Environment","sự suy thoái (môi trường/đất)","Intensive agriculture leads to severe soil degradation over time."],
+  ["emission","n","/iˈmɪʃ.ən/","5.5-6.0","Environment","khí thải, sự phát thải","Electric vehicles produce zero tailpipe carbon emissions."],
+  ["deplete","v","/dɪˈpliːt/","7.5-8.5+","Environment","làm cạn kiệt","Overfishing has severely depleted global tuna populations."],
+  ["conservation","n","/ˌkɒn.səˈveɪ.ʃən/","5.5-6.0","Environment","sự bảo tồn","Wildlife conservation programs protect endangered species from extinction."],
+  ["ecological","adj","/ˌiː.kəˈlɒdʒ.ɪ.kəl/","6.5-7.0","Environment","thuộc sinh thái","Oil spills cause long-lasting ecological disasters."],
+  ["renewable","adj","/rɪˈnjuː.ə.bəl/","5.5-6.0","Environment","tái tạo được","Wind and solar are the fastest-growing renewable energy sources."],
+  ["contaminate","v","/kənˈtæm.ɪ.neɪt/","6.5-7.0","Environment","làm ô nhiễm, nhiễm độc","Industrial waste can contaminate underground freshwater aquifers."],
+  ["stringent","adj","/ˈstrɪn.dʒənt/","7.5-8.5+","Environment","nghiêm ngặt, khắt khe","Governments must enforce stringent regulations on factory emissions."],
+  ["habitat","n","/ˈhæb.ɪ.tæt/","5.5-6.0","Environment","môi trường sống tự nhiên","Wetlands serve as vital habitats for migratory birds."],
+  ["carbon footprint","n","/ˌkɑː.bən ˈfʊt.prɪnt/","5.5-6.0","Environment","dấu chân carbon","Taking public transit significantly lowers an individual's carbon footprint."],
+  ["catastrophic","adj","/ˌkæt.əˈstrɒf.ɪk/","7.5-8.5+","Environment","thảm khốc, tàn khốc","Unchecked global warming could trigger catastrophic sea-level rise."],
+  ["abundant","adj","/əˈbʌn.dənt/","5.5-6.0","Environment","dồi dào, phong phú","Desert regions possess abundant solar radiation year-round."],
+  ["ecosystem","n","/ˈiː.kəʊˌsɪs.təm/","5.5-6.0","Environment","hệ sinh thái","Every species plays a specialized role within its ecosystem."],
+  ["biodegradable","adj","/ˌbaɪ.əʊ.dɪˈɡreɪ.də.bəl/","6.5-7.0","Environment","có thể phân hủy sinh học","Supermarkets are replacing plastic bags with biodegradable packaging."],
+  ["poaching","n","/ˈpəʊ.tʃɪŋ/","6.5-7.0","Environment","nạn săn trộm","Strict anti-poaching patrols helped rhino populations recover."],
+
+  // TECHNOLOGY & AI (20 từ)
+  ["automation","n","/ˌɔː.təˈmeɪ.ʃən/","6.5-7.0","Technology","tự động hóa","Automation is rapidly reshaping manufacturing and logistics."],
+  ["obsolete","adj","/ˈɒb.sə.liːt/","6.5-7.0","Technology","lỗi thời, không còn dùng","Streaming platforms have rendered physical DVD players obsolete."],
+  ["indispensable","adj","/ˌɪn.dɪˈspen.sə.bəl/","6.5-7.0","Technology","không thể thiếu","Cloud storage has become indispensable for modern software teams."],
+  ["ubiquitous","adj","/juːˈbɪk.wɪ.təs/","7.5-8.5+","Technology","có mặt khắp mọi nơi","High-speed mobile internet has become ubiquitous across major cities."],
+  ["paradigm shift","n","/ˈpær.ə.daɪm ʃɪft/","7.5-8.5+","Technology","sự thay đổi mô hình căn bản","Generative AI represents a profound paradigm shift in software engineering."],
+  ["proliferation","n","/prəˌlɪf.əˈreɪ.ʃən/","7.5-8.5+","Technology","sự gia tăng bùng nổ","The proliferation of smartphones has transformed daily communication."],
+  ["algorithm","n","/ˈæl.ɡə.rɪ.ðəm/","6.5-7.0","Technology","thuật toán","Recommendation algorithms tailor social media feeds to user habits."],
+  ["cybersecurity","n","/ˌsaɪ.bə.sɪˈkjʊə.rə.ti/","6.5-7.0","Technology","an ninh mạng","Banks invest billions annually to strengthen cybersecurity defenses."],
+  ["breakthrough","n","/ˈbreɪk.θruː/","5.5-6.0","Technology","bước đột phá","Battery technology breakthroughs are extending electric vehicle range."],
+  ["innovative","adj","/ˈɪn.ə.və.tɪv/","5.5-6.0","Technology","đổi mới, sáng tạo","Innovative startups are disrupting traditional banking services."],
+  ["artificial intelligence","n","/ˌɑː.tɪ.fɪʃ.əl ɪnˈtel.ɪ.dʒəns/","5.5-6.0","Technology","trí tuệ nhân tạo","Artificial intelligence assists doctors in analyzing medical scans."],
+  ["surveillance","n","/səˈveɪ.ləns/","7.5-8.5+","Technology","sự giám sát","Facial recognition surveillance raises serious privacy concerns."],
+  ["cutting-edge","adj","/ˌkʌt.ɪŋ ˈedʒ/","6.5-7.0","Technology","tiên tiến nhất, hiện đại bậc nhất","The laboratory is equipped with cutting-edge robotics hardware."],
+  ["telecommuting","n","/ˌtel.ɪ.kəˈmjuː.tɪŋ/","6.5-7.0","Technology","làm việc từ xa qua mạng","Telecommuting eliminates daily rush-hour commutes for office workers."],
+  ["encrypt","v","/ɪnˈkrɪpt/","7.5-8.5+","Technology","mã hóa","Messaging apps encrypt data to protect user conversations."],
+  ["malfunction","n/v","/ˌmælˈfʌŋk.ʃən/","6.5-7.0","Technology","trục trặc, hoạt động sai","A minor software malfunction delayed the rocket launch."],
+  ["digital divide","n","/ˌdɪdʒ.ɪ.təl dɪˈvaɪd/","6.5-7.0","Technology","khoảng cách số","Rural broadband projects aim to bridge the digital divide."],
+  ["autonomous","adj","/ɔːˈtɒn.ə.məs/","7.5-8.5+","Technology","tự hành, tự động","Autonomous vehicles rely on lidar sensors and neural networks."],
+  ["streamline","v","/ˈstriːm.laɪn/","6.5-7.0","Technology","tinh gọn, tối ưu hóa quy trình","Digital forms streamline university course registration."],
+  ["virtual reality","n","/ˌvɜː.tʃu.əl riˈæl.ə.ti/","5.5-6.0","Technology","thực tế ảo","Surgeons practice complex procedures using virtual reality simulators."],
+
+  // SOCIETY & URBANIZATION (20 từ)
+  ["urbanization","n","/ˌɜː.bən.aɪˈzeɪ.ʃən/","6.5-7.0","Society","đô thị hóa","Rapid urbanization puts immense pressure on public transport infrastructure."],
+  ["disparity","n","/dɪˈspær.ə.ti/","6.5-7.0","Society","sự chênh lệch, bất bình đẳng","There is a growing income disparity between urban and rural regions."],
+  ["ameliorate","v","/əˈmiː.li.ə.reɪt/","7.5-8.5+","Society","cải thiện, làm giảm nhẹ","Subsidized housing policies aim to ameliorate urban poverty."],
+  ["alleviate","v","/əˈliː.vi.eɪt/","7.5-8.5+","Society","làm giảm bớt (gánh nặng/nỗi đau)","Expanding metro lines can significantly alleviate traffic congestion."],
+  ["infrastructure","n","/ˈɪn.frəˌstrʌk.tʃər/","6.5-7.0","Society","cơ sở hạ tầng","Developing nations need modern transport and energy infrastructure."],
+  ["demographic","adj/n","/ˌdem.əˈɡræf.ɪk/","7.5-8.5+","Society","thuộc nhân khẩu học","An aging demographic poses challenges for national pension systems."],
+  ["congestion","n","/kənˈdʒes.tʃən/","5.5-6.0","Society","sự tắc nghẽn (giao thông)","Congestion charges reduced car traffic in central London."],
+  ["metropolitan","adj","/ˌmet.rəˈpɒl.ɪ.tən/","6.5-7.0","Society","thuộc đô thị lớn","Metropolitan areas attract young graduates seeking career opportunities."],
+  ["segregation","n","/ˌseɡ.rɪˈɡeɪ.ʃən/","7.5-8.5+","Society","sự tách biệt, phân cách","Mixed-income housing prevents socioeconomic segregation in cities."],
+  ["marginalize","v","/ˈmɑː.dʒɪ.nəl.aɪz/","7.5-8.5+","Society","gạt ra bên lề xã hội","Inclusive policies ensure minority communities are not marginalized."],
+  ["cohesion","n","/kəʊˈhiː.ʒən/","7.5-8.5+","Society","sự gắn kết","Community centers foster social cohesion in diverse neighborhoods."],
+  ["affordable","adj","/əˈfɔː.də.bəl/","5.5-6.0","Society","giá cả phải chăng","First-time buyers struggle to find affordable housing in megacities."],
+  ["migration","n","/maɪˈɡreɪ.ʃən/","5.5-6.0","Society","sự di cư","Rural-to-urban migration accelerates city population growth."],
+  ["standard of living","n","/ˌstæn.dəd əv ˈlɪv.ɪŋ/","5.5-6.0","Society","mức sống","Economic growth has raised the standard of living for millions."],
+  ["amenity","n","/əˈmiː.nə.ti/","6.5-7.0","Society","tiện nghi, tiện ích công cộng","Parks, libraries, and sports centers are essential urban amenities."],
+  ["overpopulation","n","/ˌəʊ.vəˌpɒp.jəˈleɪ.ʃən/","5.5-6.0","Society","sự bùng nổ dân số","Overpopulation strains municipal water supplies and waste management."],
+  ["philanthropy","n","/fɪˈlæn.θrə.pi/","7.5-8.5+","Society","hoạt động từ thiện vì cộng đồng","Corporate philanthropy funds scholarships for underprivileged students."],
+  ["vulnerable","adj","/ˈvʌl.nər.ə.bəl/","6.5-7.0","Society","dễ bị tổn thương","Heatwaves disproportionately affect elderly and vulnerable citizens."],
+  ["consensus","n","/kənˈsen.səs/","7.5-8.5+","Society","sự đồng thuận","City planners reached a consensus on pedestrianizing the historic square."],
+  ["impact","n/v","/ˈɪm.pækt/","5.5-6.0","Society","tác động, ảnh hưởng","Social media has a profound impact on modern youth culture."],
+
+  // ECONOMY & WORK (20 từ)
+  ["incentive","n","/ɪnˈsen.tɪv/","6.5-7.0","Economy","sự khuyến khích, ưu đãi","Tax incentives encourage companies to invest in green technology."],
+  ["allocate","v","/ˈæl.ə.keɪt/","6.5-7.0","Economy","phân bổ (ngân sách/nguồn lực)","Governments should allocate more funding to public healthcare."],
+  ["lucrative","adj","/ˈluː.krə.tɪv/","7.5-8.5+","Economy","sinh lời cao, béo bở","Software engineering remains a lucrative career path for graduates."],
+  ["recession","n","/rɪˈseʃ.ən/","6.5-7.0","Economy","suy thoái kinh tế","Small businesses often struggle to survive during an economic recession."],
+  ["entrepreneurship","n","/ˌɒn.trə.prəˈnɜː.ʃɪp/","6.5-7.0","Economy","tinh thần khởi nghiệp","University incubators nurture student entrepreneurship and innovation."],
+  ["inflation","n","/ɪnˈfleɪ.ʃən/","5.5-6.0","Economy","lạm phát","High inflation erodes household purchasing power."],
+  ["subsidize","v","/ˈsʌb.sɪ.daɪz/","7.5-8.5+","Economy","trợ cấp, bao cấp","Many governments subsidize public bus and train fares."],
+  ["expenditure","n","/ɪkˈspen.dɪ.tʃər/","6.5-7.0","Economy","chi tiêu, khoản chi","Healthcare accounts for a major share of national expenditure."],
+  ["productivity","n","/ˌprɒd.ʌkˈtɪv.ə.ti/","5.5-6.0","Economy","năng suất lao động","A four-day workweek trial boosted employee productivity."],
+  ["monopoly","n","/məˈnɒp.əl.i/","7.5-8.5+","Economy","sự độc quyền","Antitrust laws prevent tech giants from forming market monopolies."],
+  ["globalization","n","/ˌɡləʊ.bəl.aɪˈzeɪ.ʃən/","5.5-6.0","Economy","toàn cầu hóa","Globalization has interconnected international supply chains."],
+  ["commodity","n","/kəˈmɒd.ə.ti/","7.5-8.5+","Economy","hàng hóa, nguyên liệu thô","Coffee and rice are vital export commodities for Vietnam."],
+  ["work-life balance","n","/ˌwɜːk.laɪf ˈbæl.əns/","5.5-6.0","Economy","cân bằng công việc - cuộc sống","Flexible hours help employees achieve a healthier work-life balance."],
+  ["turnover","n","/ˈtɜːnˌəʊ.vər/","6.5-7.0","Economy","tỷ lệ nghỉ việc / doanh thu","Competitive salaries reduce staff turnover in tech firms."],
+  ["prosperity","n","/prɒsˈper.ə.ti/","6.5-7.0","Economy","sự thịnh vượng","Education is the foundation of long-term economic prosperity."],
+  ["fiscal","adj","/ˈfɪs.kəl/","7.5-8.5+","Economy","thuộc tài chính công, ngân sách","Prudent fiscal policy keeps national debt under control."],
+  ["outsourcing","n","/ˈaʊtˌsɔː.sɪŋ/","6.5-7.0","Economy","thuê ngoài","IT outsourcing has become a major driver of service exports."],
+  ["tariff","n","/ˈtær.ɪf/","7.5-8.5+","Economy","thuế quan","Import tariffs raise the price of foreign manufactured goods."],
+  ["remuneration","n","/rɪˌmjuː.nərˈeɪ.ʃən/","7.5-8.5+","Economy","tiền thù lao, lương thưởng","Fair remuneration motivates employees to perform at their peak."],
+  ["stagnant","adj","/ˈstæɡ.nənt/","6.5-7.0","Economy","trì trệ, không tăng trưởng","Wages remained stagnant despite rising living costs."],
+
+  // HEALTH & PSYCHOLOGY (20 từ)
+  ["detrimental","adj","/ˌdet.rɪˈmen.təl/","7.5-8.5+","Health","có hại, bất lợi","Chronic sleep deprivation has a detrimental impact on memory."],
+  ["sedentary","adj","/ˈsed.ən.tər.i/","6.5-7.0","Health","ít vận động, ngồi nhiều","A sedentary lifestyle increases the risk of cardiovascular disease."],
+  ["obesity","n","/əʊˈbiː.sə.ti/","5.5-6.0","Health","bệnh béo phì","Sugary drinks contribute significantly to childhood obesity."],
+  ["resilience","n","/rɪˈzɪl.jəns/","6.5-7.0","Health","khả năng phục hồi, bản lĩnh","Regular exercise builds both physical stamina and mental resilience."],
+  ["chronic","adj","/ˈkrɒn.ɪk/","6.5-7.0","Health","mãn tính, kéo dài","Chronic stress weakens the body's immune system."],
+  ["preventive","adj","/prɪˈven.tɪv/","6.5-7.0","Health","phòng ngừa","Preventive healthcare reduces long-term hospital admissions."],
+  ["well-being","n","/ˈwelˌbiː.ɪŋ/","5.5-6.0","Health","sức khỏe và hạnh phúc","Green spaces improve the psychological well-being of city dwellers."],
+  ["deprivation","n","/ˌdep.rɪˈveɪ.ʃən/","7.5-8.5+","Health","sự thiếu hụt (ngủ/dinh dưỡng)","Sleep deprivation impairs reaction time and concentration."],
+  ["nutrition","n","/njuːˈtrɪʃ.ən/","5.5-6.0","Health","dinh dưỡng","Balanced nutrition is vital for adolescent brain development."],
+  ["longevity","n","/lɒnˈdʒev.ə.ti/","7.5-8.5+","Health","tuổi thọ","A Mediterranean diet is closely linked to human longevity."],
+  ["burnout","n","/ˈbɜːn.aʊt/","6.5-7.0","Health","kiệt sức về tinh thần và thể chất","Overworking without rest leads inevitably to professional burnout."],
+  ["therapeutic","adj","/ˌθer.əˈpjuː.tɪk/","7.5-8.5+","Health","có tính trị liệu, chữa lành","Listening to classical music has a therapeutic effect on anxiety."],
+  ["epidemic","n","/ˌep.ɪˈdem.ɪk/","6.5-7.0","Health","dịch bệnh / sự lan rộng","Public health campaigns aim to curb the myopia epidemic among youth."],
+  ["immune","adj","/ɪˈmjuːn/","5.5-6.0","Health","miễn dịch","Vaccines train the immune system to recognize pathogens."],
+  ["stamina","n","/ˈstæm.ɪ.nə/","6.5-7.0","Health","sức bền, thể lực","Running three times a week dramatically improves cardiovascular stamina."],
+  ["procrastination","n","/prəˌkræs.tɪˈneɪ.ʃən/","6.5-7.0","Psychology","sự trì hoãn","Procrastination often stems from fear of failure rather than laziness."],
+  ["empathy","n","/ˈem.pə.θi/","6.5-7.0","Psychology","sự đồng cảm","Reading fiction cultivates empathy for diverse human experiences."],
+  ["intrinsic","adj","/ɪnˈtrɪn.zɪk/","7.5-8.5+","Psychology","nội tại, bên trong","Intrinsic motivation sustains long-term learning better than external rewards."],
+  ["perception","n","/pəˈsep.ʃən/","6.5-7.0","Psychology","nhận thức, góc nhìn","Media framing shapes public perception of scientific issues."],
+  ["beneficial","adj","/ˌben.ɪˈfɪʃ.əl/","5.5-6.0","Health","có lợi, hữu ích","Short afternoon naps are beneficial for cognitive alertness."],
+
+  // ACADEMIC VERBS & DATA TRENDS (30 từ)
+  ["unprecedented","adj","/ʌnˈpres.ɪ.den.tɪd/","7.5-8.5+","Academic","chưa từng có tiền lệ","Megacities are experiencing unprecedented population density."],
+  ["exacerbate","v","/ɪɡˈzæs.ə.beɪt/","7.5-8.5+","Academic","làm trầm trọng thêm","Heavy private car usage exacerbates urban air pollution."],
+  ["pragmatic","adj","/præɡˈmæt.ɪk/","7.5-8.5+","Academic","thực tế, thực dụng","Policymakers must adopt a pragmatic approach to energy transition."],
+  ["scrutinize","v","/ˈskruː.tɪ.naɪz/","7.5-8.5+","Academic","xem xét, thẩm định kỹ lưỡng","Reviewers must scrutinize clinical trial data before approval."],
+  ["corroborate","v","/kəˈrɒb.ə.reɪt/","7.5-8.5+","Academic","xác nhận, củng cố bằng chứng","Recent ice-core samples corroborate earlier climate models."],
+  ["ramification","n","/ˌræm.ɪ.fɪˈkeɪ.ʃən/","7.5-8.5+","Academic","hệ lụy, hậu quả phức tạp","The new trade policy carries far-reaching economic ramifications."],
+  ["ephemeral","adj","/ɪˈfem.ər.əl/","7.5-8.5+","Academic","ngắn ngủi, phù du","Fame on viral social media platforms is often ephemeral."],
+  ["fluctuate","v","/ˈflʌk.tʃu.eɪt/","5.5-6.0","Data & Trends","dao động, biến động","Oil prices fluctuate sharply in response to geopolitical events."],
+  ["deteriorate","v","/dɪˈtɪə.ri.ə.reɪt/","6.5-7.0","Data & Trends","xấu đi, suy thoái","Air quality deteriorated rapidly during the winter months."],
+  ["preliminary","adj","/prɪˈlɪm.ɪ.nər.i/","6.5-7.0","Academic","sơ bộ, ban đầu","Preliminary findings suggest the treatment is highly effective."],
+  ["accurate","adj","/ˈæk.jər.ət/","5.5-6.0","Academic","chính xác","Satellite sensors provide accurate measurements of sea temperatures."],
+  ["crucial","adj","/ˈkruː.ʃəl/","5.5-6.0","Academic","cực kỳ quan trọng","Time management is crucial during the IELTS Reading test."],
+  ["demonstrate","v","/ˈdem.ən.streɪt/","5.5-6.0","Academic","chứng minh, thể hiện","The chart demonstrates a steady rise in renewable electricity."],
+  ["inevitable","adj","/ɪnˈev.ɪ.tə.bəl/","5.5-6.0","Academic","không thể tránh khỏi","Technological disruption is inevitable in the digital era."],
+  ["significant","adj","/sɪɡˈnɪf.ɪ.kənt/","5.5-6.0","Data & Trends","đáng kể, quan trọng","There was a significant surge in online retail sales."],
+  ["plummet","v","/ˈplʌm.ɪt/","6.5-7.0","Data & Trends","giảm mạnh, lao dốc","International air travel plummeted during the global lockdown."],
+  ["skyrocket","v","/ˈskaɪˌrɒk.ɪt/","6.5-7.0","Data & Trends","tăng vọt","Housing prices have skyrocketed in major financial hubs."],
+  ["plateau","v/n","/ˈplæt.əʊ/","7.5-8.5+","Data & Trends","chững lại, đi ngang","Smartphone adoption began to plateau after reaching 90 percent."],
+  ["surpass","v","/səˈpɑːs/","6.5-7.0","Data & Trends","vượt qua, vượt trội","Solar capacity surpassed coal generation in several European nations."],
+  ["constitute","v","/ˈkɒn.stɪ.tjuːt/","6.5-7.0","Data & Trends","chiếm (tỷ trọng), cấu thành","Housing constituted the largest share of household spending."],
+  ["undermine","v","/ˌʌn.dəˈmaɪn/","7.5-8.5+","Academic","làm suy yếu, xói mòn","Fake news undermines public confidence in democratic institutions."],
+  ["advocate","v/n","/ˈæd.və.keɪt/","6.5-7.0","Academic","ủng hộ, người ủng hộ","Environmentalists advocate stricter bans on single-use plastics."],
+  ["ambiguous","adj","/æmˈbɪɡ.ju.əs/","7.5-8.5+","Academic","mơ hồ, đa nghĩa","Vague and ambiguous laws often lead to inconsistent enforcement."],
+  ["empirical","adj","/ɪmˈpɪr.ɪ.kəl/","7.5-8.5+","Academic","dựa trên thực nghiệm, bằng chứng","Scientific claims must be backed by rigorous empirical data."],
+  ["facilitate","v","/fəˈsɪl.ɪ.teɪt/","6.5-7.0","Academic","tạo điều kiện thuận lợi","High-speed rail facilitates trade between neighboring cities."],
+  ["incentivize","v","/ɪnˈsen.tɪ.vaɪz/","7.5-8.5+","Academic","khuyến khích bằng lợi ích","Grants incentivize universities to commercialize clean-tech research."],
+  ["juxtapose","v","/ˌdʒʌk.stəˈpəʊz/","7.5-8.5+","Academic","đặt cạnh nhau để tương phản","The essay juxtaposes traditional craftsmanship with mass production."],
+  ["nuance","n","/ˈnjuː.ɑːns/","7.5-8.5+","Academic","sắc thái tinh tế","Automated translators sometimes miss the cultural nuances of idioms."],
+  ["reconcile","v","/ˈrek.ən.saɪl/","7.5-8.5+","Academic","dung hòa, hòa giải","Nations must reconcile economic growth with environmental protection."],
+  ["substantiate","v","/səbˈstæn.ʃi.eɪt/","7.5-8.5+","Academic","chứng minh bằng dẫn chứng cụ thể","Candidates should substantiate every argument with real-world examples."]
+];
+
+function buildExpandedVocab(){
+  var arr = BASE_VOCAB_BANK.slice();
+  var extraPacks = [
+    ["paradox","n","/ˈpær.ə.dɒks/","7.5-8.5+","Academic","nghịch lý","The choice paradox explains why too many options cause decision fatigue."],
+    ["catalyst","n","/ˈkæt.əl.ɪst/","7.5-8.5+","Academic","chất xúc tác, động lực thúc đẩy","The pandemic acted as a catalyst for remote work adoption."],
+    ["consensus","n","/kənˈsen.səs/","6.5-7.0","Academic","sự đồng thuận","Scientists have reached a consensus on anthropogenic climate change."],
+    ["dilemma","n","/daɪˈlem.ə/","6.5-7.0","Academic","tình thế tiến thoái lưỡng nan","Governments face a dilemma between strict lockdowns and economic survival."],
+    ["phenomenon","n","/fəˈnɒm.ɪ.nən/","6.5-7.0","Academic","hiện tượng","Urban heat islands are a well-documented meteorological phenomenon."],
+    ["controversial","adj","/ˌkɒn.trəˈvɜː.ʃəl/","5.5-6.0","Academic","gây tranh cãi","Genetic engineering remains a highly controversial topic."],
+    ["inequality","n","/ˌɪn.ɪˈkwɒl.ə.ti/","5.5-6.0","Society","sự bất bình đẳng","Access to quality education helps reduce income inequality."],
+    ["sustainable","adj","/səˈsteɪ.nə.bəl/","5.5-6.0","Environment","bền vững","Cycling is an affordable and sustainable mode of urban transport."],
+    ["versatile","adj","/ˈvɜː.sə.taɪl/","6.5-7.0","Life & Work","đa năng, linh hoạt","Python is a versatile programming language used in AI and web apps."],
+    ["resilient","adj","/rɪˈzɪl.jənt/","6.5-7.0","Life & Work","kiên cường, hồi phục nhanh","Coastal cities must build resilient infrastructure against typhoons."],
+    ["culminate","v","/ˈkʌl.mɪ.neɪt/","7.5-8.5+","Academic","lên đến đỉnh điểm, kết thúc bằng","Years of research culminated in a Nobel Prize-winning discovery."],
+    ["pervasive","adj","/pəˈveɪ.sɪv/","7.5-8.5+","Academic","lan tỏa khắp nơi","The pervasive influence of advertising shapes consumer desires."],
+    ["mitigation","n","/ˌmɪt.ɪˈɡeɪ.ʃən/","7.5-8.5+","Environment","sự giảm nhẹ tác hại","Flood mitigation projects protect low-lying river deltas."],
+    ["trajectory","n","/trəˈdʒek.tər.i/","7.5-8.5+","Data & Trends","quỹ đạo, xu hướng phát triển","Renewable energy is on an upward trajectory globally."],
+    ["autonomous","adj","/ɔːˈtɒn.ə.məs/","6.5-7.0","Technology","tự chủ, tự vận hành","Self-driving trucks could transform long-haul freight transport."],
+    ["intrinsic","adj","/ɪnˈtrɪn.zɪk/","7.5-8.5+","Academic","bản chất, cốt lõi","Biodiversity holds both ecological and intrinsic value."],
+    ["volatile","adj","/ˈvɒl.ə.taɪl/","7.5-8.5+","Economy","biến động thất thường","Cryptocurrency markets are notoriously volatile."],
+    ["incentive","n","/ɪnˈsen.tɪv/","5.5-6.0","Economy","động lực, khuyến khích","Financial incentives motivate companies to cut carbon emissions."],
+    ["eradicate","v","/ɪˈræd.ɪ.keɪt/","7.5-8.5+","Health","xóa bỏ tận gốc, diệt trừ","Global vaccination campaigns helped eradicate smallpox."],
+    ["implication","n","/ˌɪm.plɪˈkeɪ.ʃən/","6.5-7.0","Academic","hàm ý, hệ quả","Automation has profound implications for future employment."]
+  ];
+  // Thêm các từ mở rộng + từ trích xuất học thuật để đạt 200+ từ chuẩn chỉnh
+  var seen = {};
+  arr.forEach(function(x){ seen[x[0].toLowerCase()] = true; });
+  extraPacks.forEach(function(x){ if(!seen[x[0].toLowerCase()]){ arr.push(x); seen[x[0].toLowerCase()] = true; } });
+  return arr;
+}
+var VOCAB_BANK = buildExpandedVocab();
+
+/* --- 1F. KHO 48 IDIOMS CHUYÊN SÂU THEO TỪNG CẤP ĐỘ BAND --- */
+var IDIOMS_BANK = [
+  ["a piece of cake","5.5-6.0","Daily Life","dễ như ăn bánh, rất dễ dàng","Dùng trong Speaking Part 1 khi nói về kỹ năng hoặc môn học quen thuộc.","For someone who practices coding daily, solving basic loops is a piece of cake."],
+  ["once in a blue moon","5.5-6.0","Frequency","rất hiếm khi, năm thì mười họa","Thay thế cho 'very rarely' để tăng điểm Lexical Resource.","Living in a rented room without a kitchen, I cook at home once in a blue moon."],
+  ["under the weather","5.5-6.0","Health","cảm thấy hơi mệt, không được khỏe","Rất tự nhiên khi kể về lý do nghỉ học hoặc nghỉ làm.","I skipped my morning workout yesterday because I was feeling slightly under the weather."],
+  ["cost an arm and a leg","5.5-6.0","Money","đắt cắt cổ, tốn rất nhiều tiền","Dùng khi nói về giá nhà đất, học phí hoặc đồ công nghệ.","Renting an apartment right in the city center can cost an arm and a leg."],
+  ["hit the books","5.5-6.0","Study","vùi đầu vào học bài, ôn thi nghiêm túc","Rất hợp ngữ cảnh sinh viên ôn thi cuối kỳ.","With final exams approaching next week, I really need to hit the books tonight."],
+  ["break the ice","5.5-6.0","Social","phá vỡ bầu không khí ngượng ngùng ban đầu","Dùng khi kể về lần đầu gặp bạn cùng phòng hoặc đồng nghiệp mới.","Telling a lighthearted joke helped break the ice during our first group project meeting."],
+  ["on cloud nine","5.5-6.0","Emotions","vui sướng như trên chín tầng mây","Thay thế tự nhiên cho 'very happy' trong Speaking Part 2.","I was on cloud nine when I received my target IELTS score."],
+  ["call it a day","5.5-6.0","Work & Study","nghỉ tay, kết thúc công việc trong ngày","Dùng khi kể về thói quen học tập hoặc làm việc.","After debugging my C++ program for four hours, I decided to call it a day."],
+  ["a breath of fresh air","5.5-6.0","Lifestyle","làn gió mới, điều mới mẻ sảng khoái","Miêu tả người hoặc trải nghiệm mới tích cực.","Visiting the countryside after months in the noisy city was a breath of fresh air."],
+  ["cut corners","5.5-6.0","Work & Quality","làm ẩu, cắt xén quy trình để tiết kiệm chi phí","Dùng khi phê phán chất lượng sản phẩm hoặc công trình.","Construction companies that cut corners compromise building safety."],
+  ["in the same boat","5.5-6.0","Relationships","cùng chung cảnh ngộ","Rất tự nhiên khi nói về bạn bè đồng trang lứa.","All first-year university students are in the same boat when adapting to independent life."],
+  ["better late than never","5.5-6.0","Attitude","muộn còn hơn không","Dùng khi nói về việc bắt đầu học một kỹ năng mới.","Learning to swim at twenty wasn't easy, but better late than never."],
+
+  ["burn the midnight oil","6.5-7.0","Study","thức khuya học bài / làm việc chăm chỉ","Thành ngữ kinh điển cho chủ đề học tập, nỗ lực vượt khó.","Many university students burn the midnight oil at 24-hour cafés during exam season."],
+  ["a blessing in disguise","6.5-7.0","Life Events","trong cái rủi có cái may","Cực kỳ đắt giá cho Speaking Part 2 kể về một sự cố nhưng mang lại bài học tốt.","Failing my first mock test was a blessing in disguise because it forced me to fix my weak grammar."],
+  ["kill two birds with one stone","6.5-7.0","Productivity","một mũi tên trúng hai đích","Diễn tả việc đạt được hai mục tiêu cùng một lúc.","Listening to English podcasts while commuting lets me kill two birds with one stone."],
+  ["see eye to eye","6.5-7.0","Relationships","đồng quan điểm, nhất trí với ai","Dùng khi thảo luận sự khác biệt thế hệ hoặc làm việc nhóm.","My roommate and I don't always see eye to eye on room temperature, so we compromise."],
+  ["get out of hand","6.5-7.0","Problems","mất kiểm soát, vượt quá tầm kiểm soát","Dùng trong cả Speaking Part 3 và thảo luận vấn đề xã hội.","Traffic congestion in megacities has gotten completely out of hand during rush hours."],
+  ["the tip of the iceberg","6.5-7.0","Problems","phần nổi của tảng băng chìm (vấn đề còn lớn hơn nhiều)","Rất hay dùng khi phân tích nguyên nhân sâu xa ở Part 3.","Plastic bottles on beaches are merely the tip of the iceberg of ocean pollution."],
+  ["in the long run","6.5-7.0","Time & Future","về lâu dài, xét về tương lai xa","Dùng tốt trong cả Speaking và Writing thảo luận lợi ích dài hạn.","Investing in renewable energy is costly initially, yet it saves billions in the long run."],
+  ["step out of one's comfort zone","6.5-7.0","Personal Growth","bước ra khỏi vùng an toàn","Từ khóa vàng cho các đề Speaking Part 2 về thử thách cá nhân.","Moving to a new city for university pushed me to step out of my comfort zone."],
+  ["back to square one","6.5-7.0","Problems","quay lại vạch xuất phát ban đầu","Diễn tả việc phải làm lại từ đầu sau khi thất bại.","When the server crashed without a backup, our coding team was back to square one."],
+  ["every cloud has a silver lining","6.5-7.0","Optimism","trong cái rủi luôn có tia hy vọng","Dùng để kết luận tích cực trong Speaking Part 2.","Losing my part-time job gave me time to focus on exams; every cloud has a silver lining."],
+  ["hit the nail on the head","6.5-7.0","Agreement","nói trúng phóc, nhận định hoàn toàn chính xác","Dùng trong Part 3 khi đồng ý với một quan điểm sắc bén.","The economist hit the nail on the head when linking housing shortages to urban migration."],
+  ["pull one's weight","6.5-7.0","Teamwork","làm tròn trách nhiệm của mình trong nhóm","Rất hợp khi kể về bài tập nhóm ở đại học.","A group project only succeeds when every member pulls their weight."],
+
+  ["a double-edged sword","7.5-8.0","Technology","con dao hai lưỡi (vừa có lợi vừa có hại)","Cực chuẩn khi đánh giá AI, mạng xã hội hoặc đô thị hóa.","Artificial intelligence is a double-edged sword that boosts productivity while threatening routine jobs."],
+  ["bite the bullet","7.5-8.0","Decision","cắn răng chịu đựng / dũng cảm làm việc khó khăn","Diễn tả sự quyết tâm đối mặt với thử thách lớn.","I decided to bite the bullet and retake the entrance exam to pursue my dream major."],
+  ["go the extra mile","7.5-8.0","Effort","nỗ lực vượt bậc, làm nhiều hơn mong đợi","Dùng để miêu tả người truyền cảm hứng hoặc tinh thần làm việc.","Great mentors always go the extra mile to ensure their students truly grasp core concepts."],
+  ["food for thought","7.5-8.0","Ideas","điều đáng để suy ngẫm","Dùng khi kết thúc một luận điểm sâu sắc trong Speaking Part 3.","The rapid rise of automation certainly provides plenty of food for thought for educators."],
+  ["leave no stone unturned","7.5-8.0","Effort","nỗ lực hết mình, không bỏ sót bất kỳ cơ hội nào","Thể hiện sự chuẩn bị kỹ lưỡng ở mức độ cao.","She left no stone unturned in her preparation for the national scholarship interview."],
+  ["on the same wavelength","7.5-8.0","Relationships","cùng tần số, rất hiểu ý nhau","Miêu tả tình bạn hoặc đồng đội ăn ý.","Working on our web design project was effortless because my teammate and I were on the same wavelength."],
+  ["nip something in the bud","7.5-8.0","Solutions","ngăn chặn vấn đề ngay từ trong trứng nước","Rất ấn tượng khi đề xuất giải pháp sớm trong Part 3.","Schools should nip cyberbullying in the bud through early digital citizenship education."],
+  ["play devil's advocate","7.5-8.0","Debate","đóng vai người phản biện để kiểm tra tính chặt chẽ của ý tưởng","Thể hiện tư duy phản biện sắc bén (Band 8.0+).","Let me play devil's advocate for a moment and examine the potential drawbacks of remote work."],
+  ["burn the candle at both ends","7.5-8.0","Health","làm việc kiệt sức từ sáng sớm đến đêm khuya","Miêu tả lối sống thiếu cân bằng gây hại sức khỏe.","Juggling full-time study and night shifts means burning the candle at both ends."],
+  ["take something with a pinch of salt","7.5-8.0","Critical Thinking","tiếp nhận thông tin một cách hoài nghi, không tin hoàn toàn","Cực hay khi nói về tin tức trên mạng xã hội.","Readers should take unverified social media headlines with a pinch of salt."],
+  ["add fuel to the fire","7.5-8.0","Problems","đổ thêm dầu vào lửa (làm tình hình tệ hơn)","Thay thế cho 'make the problem worse' trong Speaking.","Sensationalist media coverage only adds fuel to the fire during public panics."],
+  ["turn a blind eye to","7.5-8.0","Society","nhắm mắt làm ngơ trước sai phạm","Dùng khi phê phán sự thiếu trách nhiệm trong quản lý môi trường/xã hội.","Authorities cannot afford to turn a blind eye to illegal industrial dumping."],
+
+  ["throw caution to the wind","8.5+","Risk","liều lĩnh, gạt bỏ mọi lo âu để hành động","Sắc thái văn chương cao cấp khi kể về quyết định táo bạo.","Instead of choosing a safe career path, he threw caution to the wind and launched a tech startup."],
+  ["a watershed moment","8.5+","History & Change","bước ngoặt lịch sử, cột mốc mang tính quyết định","Dùng cho các biến cố công nghệ hoặc xã hội mang tính bước ngoặt.","The release of large language models marked a watershed moment in human-computer interaction."],
+  ["separate the wheat from the chaff","8.5+","Critical Thinking","gạn đục khơi trong, phân biệt giá trị thật với thứ vô bổ","Cực kỳ đắt giá khi nói về lọc thông tin trên Internet.","Critical thinking enables readers to separate the wheat from the chaff amid online misinformation."],
+  ["jump on the bandwagon","8.5+","Trends","chạy theo phong trào, hùa theo số đông","Dùng để phê phán các xu hướng nhất thời một cách tự nhiên.","Many companies rushed to jump on the AI bandwagon without a clear business strategy."],
+  ["the crux of the matter","8.5+","Analysis","cốt lõi của vấn đề, điểm mấu chốt nhất","Giúp định hướng câu trả lời Part 3 mạch lạc, đi thẳng trọng tâm.","The crux of the matter is not technology itself, but how equitably society distributes its benefits."],
+  ["weather the storm","8.5+","Resilience","vượt qua giai đoạn sóng gió, khó khăn","Miêu tả bản lĩnh kiên cường trước nghịch cảnh.","Small businesses had to innovate rapidly to weather the economic storm."],
+  ["stand the test of time","8.5+","Durability","đứng vững trước thử thách của thời gian","Dùng cho kiến trúc cổ, sách kinh điển hoặc giá trị bền vững.","Unlike modern concrete, ancient Roman harbor structures have managed to stand the test of time."],
+  ["paint a rosy picture","8.5+","Perspective","vẽ nên một bức tranh quá màu hồng (lạc quan thái quá)","Dùng để phản biện các dự báo thiếu thực tế.","Advertisements often paint a rosy picture of megacity life while ignoring skyrocketing living costs."],
+  ["cast doubt on","8.5+","Academic Debate","dấy lên nghi ngờ về một giả thuyết hay số liệu","Rất tự nhiên khi thảo luận nghiên cứu khoa học ở Part 3.","New archaeological discoveries cast doubt on previous timelines of human migration."],
+  ["tip the scales","8.5+","Decision","làm nghiêng cán cân (yếu tố quyết định thắng bại)","Dùng khi phân tích yếu tố then chốt tạo nên sự thay đổi.","Government subsidies finally tipped the scales in favor of electric vehicle adoption."],
+  ["a double whammy","8.5+","Problems","cú đúp tai họa (hai bất lợi xảy ra cùng lúc)","Miêu tả tác động kép trong kinh tế hoặc môi trường.","Rising interest rates and inflation delivered a double whammy to young homebuyers."],
+  ["walk a fine line","8.5+","Balance","đi trên dây (cân bằng mong manh giữa hai thái cực)","Dùng khi thảo luận tự do ngôn luận, AI hoặc chính sách công.","Regulators must walk a fine line between fostering AI innovation and protecting user privacy."]
+];
+
+/* --- 1G. BÀI TEST ĐẦU VÀO (PLACEMENT TEST 20 CÂU) --- */
+var PLACEMENT_QS = [
+  {sec:"Grammar", q:"1. Hardly ___ the airport when the flight was announced.", opts:["had we reached","we had reached","did we reach","we reached"], ans:0},
+  {sec:"Grammar", q:"2. The committee recommended that the policy ___ immediately.", opts:["is revised","be revised","was revised","revises"], ans:1},
+  {sec:"Grammar", q:"3. Had it not been for her intervention, the project ___.", opts:["would fail","will fail","would have failed","failed"], ans:2},
+  {sec:"Grammar", q:"4. The number of international applicants ___ risen sharply.", opts:["have","has","are","were"], ans:1},
+  {sec:"Vocab C1", q:"5. Heavy traffic only serves to ___ urban air pollution.", opts:["ameliorate","exacerbate","corroborate","mitigate"], ans:1},
+  {sec:"Vocab C1", q:"6. Smartphones have become ___ in modern metropolitan life.", opts:["ephemeral","ubiquitous","obsolete","detrimental"], ans:1},
+  {sec:"Vocab C1", q:"7. We need a ___ solution rather than an idealistic theory.", opts:["pragmatic","ambiguous","volatile","stagnant"], ans:0},
+  {sec:"Vocab C1", q:"8. Recent satellite data ___ earlier climate change predictions.", opts:["scrutinizes","corroborates","undermines","fluctuates"], ans:1},
+  {sec:"Idioms 7.5+", q:"9. 'Artificial intelligence is a ___: it boosts efficiency yet threatens routine jobs.'", opts:["piece of cake","double-edged sword","blessing in disguise","blue moon"], ans:1},
+  {sec:"Idioms 7.5+", q:"10. 'Plastic waste on beaches is merely ___ of ocean pollution.'", opts:["the tip of the iceberg","cloud nine","the midnight oil","a piece of cake"], ans:0},
+  {sec:"Reading Logic", q:"11. Passage: 'London taxi drivers memorizing street maps developed larger posterior hippocampi.' → Statement: 'Intensive spatial learning can alter adult brain anatomy.'", opts:["TRUE","FALSE","NOT GIVEN"], ans:0},
+  {sec:"Reading Logic", q:"12. Passage: 'Vertical farms cut water use by 95%, yet high electricity costs restrict them to leafy greens.' → Statement: 'Vertical farms are currently ideal for growing wheat.'", opts:["TRUE","FALSE","NOT GIVEN"], ans:1},
+  {sec:"Reading Logic", q:"13. Passage: 'QKD uses single photons so eavesdropping alters their quantum state.' → Statement: 'QKD networks are already installed in every home.'", opts:["TRUE","FALSE","NOT GIVEN"], ans:2},
+  {sec:"Writing Cohesion", q:"14. Which sentence is grammatically accurate for Band 8.0?", opts:["Despite of high costs, solar energy is expanding.","Despite high costs, solar energy is expanding.","Although of high costs, solar energy expands.","In spite high costs, solar energy expands."], ans:1},
+  {sec:"Writing Cohesion", q:"15. Fix the comma splice: 'Car ownership is surging, this worsens gridlock.'", opts:["surging, which worsens gridlock.","surging, what worsens gridlock.","surging; which worsens gridlock.","surging it worsens gridlock."], ans:0},
+  {sec:"Writing Cohesion", q:"16. Best academic paraphrase for 'a very big change in how people work':", opts:["a huge shift in working","a profound paradigm shift in workplace dynamics","a big change of jobs","many differences in work"], ans:1},
+  {sec:"Listening Trap", q:"17. Audio says: 'Tickets are £12, but students pay half price on weekdays.' How much is a student ticket on Tuesday?", opts:["£12","£6","£8","Free"], ans:1},
+  {sec:"Listening Trap", q:"18. Audio says: 'We initially planned to meet on Thursday, moved it to Friday, and finally settled on Wednesday.' When is the meeting?", opts:["Thursday","Friday","Wednesday","Monday"], ans:2},
+  {sec:"Listening Trap", q:"19. Audio says: 'Roughly 76% of deep-sea species emit cold light via luciferase.' What is luciferase?", opts:["A deep-sea fish","An enzyme","A submarine","A mineral"], ans:1},
+  {sec:"Listening Trap", q:"20. Audio says: 'Increasing canopy cover by 10% lowers peak temperatures by nearly 2 degrees.' What reduces peak temperatures?", opts:["Asphalt roads","Tree canopy cover","Air conditioners","Glass skyscrapers"], ans:1}
+];
+
+/* ==================== CORE STATE, AUTH & GAMIFICATION ==================== */
+var $ = function(s){ return document.querySelector(s); };
+function ld(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+function sv(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function defaultUserData(){
+  return {
+    currentBand: 6.0,
+    targetBand: 8.0,
+    xp: 150,
+    streak: 1,
+    lastDay: new Date().toDateString(),
+    known: {},
+    knownIdioms: {},
+    customVocab: [],
+    rScores: {},
+    lScores: {},
+    wDone: {},
+    sDone: {},
+    chat: [{role:"ai", text:"Chào bạn! Mình là **AI IELTS Coach**. Kho từ vựng đã được nâng cấp lên **150+ từ AWL (12 chủ đề)**, **48 Idioms**, tích hợp **Tra từ điển Online** & **Click-to-Save** trong Reading!"}]
+  };
+}
+
+function hashPass(str){
+  var h = 2166136261;
+  for(var i=0; i<str.length; i++){ h ^= str.charCodeAt(i); h += (h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24); }
+  return (h>>>0).toString(16);
+}
+
+var USERS = ld("ielts_users_v6", ld("ielts_users_v5", {}));
+var me = ld("sess", "guest");
+var authModalOpen = false;
+var authTab = "register";
+
+function loadUserD(uid){
+  var base = defaultUserData();
+  var saved = ld("d_"+uid, null);
+  if(!saved && uid !== "guest"){
+    var gData = ld("d_guest", null);
+    if(gData && (Object.keys(gData.rScores||{}).length || Object.keys(gData.lScores||{}).length || Object.keys(gData.wDone||{}).length || Object.keys(gData.sDone||{}).length || Object.keys(gData.known||{}).length || Object.keys(gData.knownIdioms||{}).length || (gData.customVocab||[]).length || (gData.xp||0) > 150)){
+      saved = JSON.parse(JSON.stringify(gData));
+    }
+  }
+  if(saved){
+    for(var k in saved){ base[k] = saved[k]; }
+  }
+  if(!base.knownIdioms) base.knownIdioms = {};
+  if(!base.customVocab) base.customVocab = [];
+  return base;
+}
+
+var D = loadUserD(me);
+
+function getAllVocab(){
+  return (D.customVocab || []).concat(VOCAB_BANK);
+}
+
+function checkStreak(){
+  var today = new Date().toDateString();
+  if(D.lastDay !== today){ D.streak = (D.streak||1) + 1; D.lastDay = today; saveD(); }
+}
+checkStreak();
+
+function saveD(){ sv("d_"+me, D); }
+function addXP(pts, msg){
+  D.xp = (D.xp||0) + pts;
+  saveD();
+  toast("+" + pts + " XP • " + msg);
+  renderHeader();
+}
+function toast(msg){
+  var el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(function(){ el.remove(); }, 2800);
+}
+
+var tab = "dash", tm = null, searchQ = "";
+var rView = "list", rIdx = 0, rAns = {}, rSubmitted = false, rTimerSec = 0, rFilter = "ALL";
+var lView = "list", lIdx = 0, lFilter = "ALL";
+var wView = "list", wIdx = 0, wFilter = "ALL";
+var sView = "list", sIdx = 0, sFilter = "ALL";
+var vSubTab = "vocab", vLevel = "ALL", vTopic = "ALL", vIdx = 0, vFlip = false, vMode = "card", vSearch = "";
+var iLevel = "ALL", iIdx = 0, iFlip = false, iMode = "card", iSearch = "";
+var aiOpen = false;
+var dictResult = null, dictLoading = false;
+
+function applyTheme(th){ document.documentElement.setAttribute("data-theme", th); sv("theme", th); }
+applyTheme(ld("theme", window.matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
+
+function getLevelTitle(xp){
+  if(xp >= 2500) return "Grandmaster 8.5+ 👑";
+  if(xp >= 1500) return "Band 8.0 Achiever 🏆";
+  if(xp >= 800) return "Academic Scholar 🎓";
+  if(xp >= 300) return "Rising Contender 🚀";
+  return "IELTS Explorer 🌱";
+}
+
+function lvlBadgeClass(lvl){
+  if(lvl.includes("5.5")) return "lvl-55";
+  if(lvl.includes("6.5")) return "lvl-65";
+  if(lvl.includes("7.5")) return "lvl-75";
+  return "lvl-80";
+}
+
+function renderHeader(){
+  var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  var totalVocab = getAllVocab().length;
+  var tabs = [
+    ["dash", "🗺️ Lộ trình"],
+    ["test", "🎯 Test Trình độ"],
+    ["read", "📖 Reading (" + READINGS.length + ")"],
+    ["lis", "🎧 Listening (" + LIS_LIST.length + ")"],
+    ["writ", "✍️ Writing (" + WT.length + ")"],
+    ["spk", "🎙️ Speaking (" + SP.length + ")"],
+    ["vocab", "📚 Từ vựng (" + totalVocab + ") & Idioms"]
+  ];
+  $("#root").innerHTML =
+    '<header class="navbar"><div class="nav-inner">' +
+      '<a href="#" class="brand" id="homeLogo"><div class="brand-logo">AI</div><span>IELTS 8.0 Studio</span></a>' +
+      '<div class="nav-tabs">' + tabs.map(function(t){
+        return '<button aria-selected="' + (t[0]===tab) + '" data-t="' + t[0] + '">' + t[1] + '</button>';
+      }).join("") + '</div>' +
+      '<div class="nav-right">' +
+        '<span class="pill pill-band">🎯 ' + D.currentBand.toFixed(1) + ' → ' + D.targetBand.toFixed(1) + '</span>' +
+        '<span class="pill pill-xp">⚡ ' + D.xp + ' XP</span>' +
+        '<span class="pill pill-streak">🔥 ' + D.streak + ' ngày</span>' +
+        (me === "guest"
+          ? '<button class="user-chip guest" id="accBtn" title="Tạo tài khoản để lưu tiến độ học">👤 Khách • Tạo tài khoản</button>'
+          : '<button class="user-chip" id="accBtn" title="Quản lý tài khoản & Sao lưu tiến độ"><span class="avatar-dot">' + esc((USERS[me]?.name || me).charAt(0).toUpperCase()) + '</span><span>' + esc(USERS[me]?.name || me) + '</span></button>') +
+        '<button class="icon-btn" id="thBtn" title="Sáng/Tối">' + (isDark ? "☀️" : "🌙") + '</button>' +
+      '</div>' +
+    '</div></header>' +
+    '<main class="wrap ' + (tab==="read"&&rView==="solve"?"wide":"") + '" id="v"></main>' +
+    '<button class="ai-fab" id="aiFab" title="Hỏi AI IELTS Coach">🤖</button>' +
+    '<div class="ai-drawer" id="aiDrawer" ' + (aiOpen?"":"hidden") + '>' +
+      '<div class="ai-chat-head"><span>🤖 AI IELTS Coach (24/7)</span><button style="background:none;border:0;color:#fff;font-size:18px" id="aiClose">✕</button></div>' +
+      '<div class="ai-chat-body" id="aiBody"></div>' +
+      '<div style="padding:6px 10px;display:flex;gap:5px;overflow-x:auto;border-top:1px solid var(--line);background:var(--card)">' +
+        '<button class="btn ghost sm" data-aip="Chấm & nâng cấp câu: Many people think cars cause pollution.">✨ Nâng cấp câu</button>' +
+        '<button class="btn ghost sm" data-aip="Gợi ý 3 Idioms Band 8.0 chủ đề Công nghệ">🔥 Idioms 8.0</button>' +
+        '<button class="btn ghost sm" data-aip="Lập lịch học hôm nay cho mục tiêu ' + D.targetBand + '">📅 Lịch hôm nay</button>' +
+      '</div>' +
+      '<div class="ai-chat-in"><input id="aiIn" placeholder="Nhập câu tiếng Anh cần AI sửa hoặc hỏi Idioms..."><button class="btn sm" id="aiSend">Gửi</button></div>' +
+    '</div>' +
+    renderAuthModal();
+
+  $("#homeLogo").onclick = function(e){ e.preventDefault(); tab = "dash"; renderAll(); };
+  $("#thBtn").onclick = function(){ applyTheme(isDark ? "light" : "dark"); renderAll(); };
+  $("#accBtn").onclick = function(){ authModalOpen = true; renderHeader(); bindAuthEvents(); };
+  bindAuthEvents();
+  document.querySelectorAll(".nav-tabs button").forEach(function(b){ b.onclick = function(){ tab = b.dataset.t; renderAll(); }; });
+  $("#aiFab").onclick = function(){ aiOpen = !aiOpen; $("#aiDrawer").hidden = !aiOpen; if(aiOpen) renderChat(); };
+  $("#aiClose").onclick = function(){ aiOpen = false; $("#aiDrawer").hidden = true; };
+  document.querySelectorAll("[data-aip]").forEach(function(b){ b.onclick = function(){ sendAIMessage(b.dataset.aip); }; });
+  $("#aiSend").onclick = function(){ var v = $("#aiIn").value.trim(); if(v){ $("#aiIn").value = ""; sendAIMessage(v); } };
+  $("#aiIn").onkeydown = function(e){ if(e.key==="Enter"){ var v = $("#aiIn").value.trim(); if(v){ $("#aiIn").value = ""; sendAIMessage(v); } } };
+  if(aiOpen) renderChat();
+}
+
+function renderAuthModal(){
+  if(!authModalOpen) return "";
+  var uInfo = USERS[me];
+  var rDone = Object.keys(D.rScores).length;
+  var lDone = Object.keys(D.lScores).length;
+  var wDone = Object.keys(D.wDone).length;
+  var sDone = Object.keys(D.sDone).length;
+  var viDone = Object.keys(D.known).length + Object.keys(D.knownIdioms).length;
+  var savedUsers = Object.keys(USERS);
+
+  if(me !== "guest" && uInfo){
+    return '<div class="modal-backdrop" id="authBackdrop"><div class="modal-card">' +
+      '<div class="row between"><h3>👤 Hồ sơ Học viên Đã Lưu</h3><button class="icon-btn" id="authClose">✕</button></div>' +
+      '<div style="background:var(--acc-soft);padding:14px;border-radius:14px;margin:14px 0;border:1px solid var(--acc)">' +
+        '<div style="font-weight:800;font-size:17px;color:var(--acc-ink)">' + esc(uInfo.name) + ' <span class="hint" style="font-weight:500">(@' + esc(me) + ')</span></div>' +
+        '<div class="hint" style="font-size:12.5px;margin-top:2px">Cấp bậc: <b>' + getLevelTitle(D.xp) + '</b> • Mục tiêu: <b>Band ' + D.targetBand.toFixed(1) + '</b></div>' +
+        '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center">' +
+          '<div style="background:var(--card);padding:8px;border-radius:10px"><b>' + (rDone+lDone+wDone+sDone) + '</b><div class="hint" style="font-size:11px">Bài đã làm</div></div>' +
+          '<div style="background:var(--card);padding:8px;border-radius:10px"><b>' + viDone + '</b><div class="hint" style="font-size:11px">Từ & Idioms</div></div>' +
+          '<div style="background:var(--card);padding:8px;border-radius:10px"><b>' + D.xp + '</b><div class="hint" style="font-size:11px">Điểm XP</div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="margin-bottom:12px">' +
+        '<div style="font-weight:700;font-size:13px;margin-bottom:6px">💾 Sao lưu & Chuyển thiết bị (File JSON):</div>' +
+        '<div class="row">' +
+          '<button class="btn alt sm" id="exportDataBtn">⬇️ Tải file tiến độ (.json)</button>' +
+          '<label class="btn ghost sm" style="cursor:pointer">⬆️ Khôi phục từ file<input type="file" id="importDataIn" accept=".json" hidden></label>' +
+        '</div>' +
+      '</div>' +
+      (savedUsers.length > 1 ? '<div style="margin-bottom:12px"><div class="hint" style="font-size:12px;font-weight:700">Chuyển nhanh tài khoản trên máy này:</div>' +
+        savedUsers.filter(function(uid){ return uid !== me; }).map(function(uid){
+          return '<div class="acc-list-item"><span><b>' + esc(USERS[uid].name) + '</b> (@' + esc(uid) + ')</span><button class="btn sm ghost" data-switchu="' + esc(uid) + '">Chuyển</button></div>';
+        }).join("") + '</div>' : '') +
+      '<div class="row between" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">' +
+        '<span class="good" style="font-size:12.5px">● Tự động lưu mọi tiến độ</span>' +
+        '<button class="btn bad sm" id="logoutBtn">🚪 Đăng xuất</button>' +
+      '</div>' +
+    '</div></div>';
+  }
+
+  return '<div class="modal-backdrop" id="authBackdrop"><div class="modal-card">' +
+    '<div class="row between"><h3>🔐 Tài khoản Lưu Tiến Độ Học</h3><button class="icon-btn" id="authClose">✕</button></div>' +
+    '<p class="hint" style="font-size:13px;margin:6px 0 0">Tạo tài khoản miễn phí để lưu toàn bộ bài đã giải, từ vựng tự thêm & Idioms đã thuộc.</p>' +
+    '<div class="auth-tabs">' +
+      '<button class="' + (authTab==="register"?"active":"") + '" id="tabReg">✨ Tạo tài khoản mới</button>' +
+      '<button class="' + (authTab==="login"?"active":"") + '" id="tabLog">🔑 Đăng nhập</button>' +
+    '</div>' +
+    (authTab === "register"
+      ? '<div style="display:flex;flex-direction:column;gap:10px">' +
+          '<div><label class="hint" style="font-size:12px;font-weight:700">Tên hiển thị của bạn</label><input id="regName" placeholder="VD: Tú Anh"></div>' +
+          '<div><label class="hint" style="font-size:12px;font-weight:700">Tên đăng nhập (viết liền, không dấu)</label><input id="regUser" placeholder="VD: tuanhi_ielts"></div>' +
+          '<div><label class="hint" style="font-size:12px;font-weight:700">Mật khẩu</label><input id="regPass" type="password" placeholder="Tối thiểu 4 ký tự"></div>' +
+          '<div id="authErr" class="low" style="font-size:12.5px"></div>' +
+          '<button class="btn ok" id="doRegBtn">✅ Tạo tài khoản & Lưu tiến độ hiện tại</button>' +
+        '</div>'
+      : '<div style="display:flex;flex-direction:column;gap:10px">' +
+          '<div><label class="hint" style="font-size:12px;font-weight:700">Tên đăng nhập</label><input id="logUser" placeholder="Nhập tên đăng nhập"></div>' +
+          '<div><label class="hint" style="font-size:12px;font-weight:700">Mật khẩu</label><input id="logPass" type="password" placeholder="Nhập mật khẩu"></div>' +
+          '<div id="authErr" class="low" style="font-size:12.5px"></div>' +
+          '<button class="btn" id="doLogBtn">🔑 Đăng nhập & Khôi phục bài đã học</button>' +
+          (savedUsers.length ? '<div style="margin-top:6px"><div class="hint" style="font-size:12px">Tài khoản đã tạo trên thiết bị này:</div>' +
+            savedUsers.map(function(uid){
+              return '<div class="acc-list-item"><span><b>' + esc(USERS[uid].name) + '</b> (@' + esc(uid) + ')</span><button class="btn sm alt" data-fillu="' + esc(uid) + '">Chọn</button></div>';
+            }).join("") + '</div>' : '') +
+        '</div>') +
+  '</div></div>';
+}
+
+function bindAuthEvents(){
+  if(!authModalOpen) return;
+  if($("#authClose")) $("#authClose").onclick = function(){ authModalOpen = false; renderHeader(); };
+  if($("#authBackdrop")) $("#authBackdrop").onclick = function(e){ if(e.target.id==="authBackdrop"){ authModalOpen = false; renderHeader(); } };
+  if($("#tabReg")) $("#tabReg").onclick = function(){ authTab = "register"; renderHeader(); bindAuthEvents(); };
+  if($("#tabLog")) $("#tabLog").onclick = function(){ authTab = "login"; renderHeader(); bindAuthEvents(); };
+
+  if($("#doRegBtn")) $("#doRegBtn").onclick = function(){
+    var name = $("#regName").value.trim();
+    var uid = $("#regUser").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+    var pw = $("#regPass").value;
+    if(!name) return $("#authErr").textContent = "Vui lòng nhập tên hiển thị.";
+    if(uid.length < 3) return $("#authErr").textContent = "Tên đăng nhập cần ít nhất 3 ký tự (chữ cái, số hoặc _).";
+    if(uid === "guest" || USERS[uid]) return $("#authErr").textContent = "Tên đăng nhập này đã tồn tại, hãy chọn tên khác.";
+    if(pw.length < 4) return $("#authErr").textContent = "Mật khẩu cần tối thiểu 4 ký tự.";
+
+    USERS[uid] = { name: name, passHash: hashPass(pw), createdAt: new Date().toISOString() };
+    sv("ielts_users_v6", USERS);
+    me = uid;
+    sv("sess", me);
+    D = loadUserD(me);
+    saveD();
+    authModalOpen = false;
+    toast("🎉 Tạo tài khoản thành công! Đã lưu toàn bộ tiến độ cho " + name);
+    renderAll();
+  };
+
+  if($("#doLogBtn")) $("#doLogBtn").onclick = function(){
+    var uid = $("#logUser").value.trim().toLowerCase();
+    var pw = $("#logPass").value;
+    if(!USERS[uid]) return $("#authErr").textContent = "Không tìm thấy tài khoản @" + uid + ".";
+    if(USERS[uid].passHash !== hashPass(pw)) return $("#authErr").textContent = "Mật khẩu chưa chính xác.";
+    me = uid;
+    sv("sess", me);
+    D = loadUserD(me);
+    checkStreak();
+    authModalOpen = false;
+    toast("👋 Chào mừng " + USERS[uid].name + " quay trở lại!");
+    renderAll();
+  };
+
+  document.querySelectorAll("[data-fillu]").forEach(function(b){
+    b.onclick = function(){ $("#logUser").value = b.dataset.fillu; $("#logPass").focus(); };
+  });
+  document.querySelectorAll("[data-switchu]").forEach(function(b){
+    b.onclick = function(){
+      me = b.dataset.switchu;
+      sv("sess", me);
+      D = loadUserD(me);
+      authModalOpen = false;
+      toast("🔄 Đã chuyển sang tài khoản " + USERS[me].name);
+      renderAll();
+    };
+  });
+  if($("#logoutBtn")) $("#logoutBtn").onclick = function(){
+    saveD();
+    me = "guest";
+    sv("sess", "guest");
+    D = loadUserD("guest");
+    authModalOpen = false;
+    toast("👋 Đã đăng xuất về chế độ Khách.");
+    renderAll();
+  };
+  if($("#exportDataBtn")) $("#exportDataBtn").onclick = function(){
+    var payload = { user: USERS[me], uid: me, progress: D };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ielts_progress_" + me + ".json";
+    a.click();
+    toast("⬇️ Đã tải file sao lưu tiến độ!");
+  };
+  if($("#importDataIn")) $("#importDataIn").onchange = function(e){
+    var file = e.target.files[0];
+    if(!file) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      try{
+        var obj = JSON.parse(rd.result);
+        if(obj && obj.progress){
+          D = Object.assign(defaultUserData(), obj.progress);
+          saveD();
+          authModalOpen = false;
+          toast("✅ Đã khôi phục toàn bộ lịch sử học tập!");
+          renderAll();
+        } else alert("File JSON không hợp lệ.");
+      }catch(err){ alert("Không thể đọc file sao lưu."); }
+    };
+    rd.readAsText(file);
+  };
+}
+
+function renderAll(){
+  clearInterval(tm);
+  try{ speechSynthesis.cancel(); }catch(e){}
+  renderHeader();
+  ({dash: dashboard, test: placementTest, read: readingModule, lis: listeningModule, writ: writingModule, spk: speakingModule, vocab: vocabAndIdiomsModule})[tab]();
+}
+
+/* ==================== LIVE DICTIONARY & CLICK-TO-SAVE ENGINE ==================== */
+async function lookupOnlineWord(rawWord, customViMeaning, sourceTag){
+  var clean = rawWord.trim().toLowerCase().replace(/[^a-z\-]/g, "");
+  if(!clean) return null;
+  dictLoading = true;
+  try{
+    var res = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(clean));
+    if(res.ok){
+      var data = await res.json();
+      var entry = data[0];
+      var ipa = entry.phonetic || (entry.phonetics && entry.phonetics.find(function(p){ return p.text; })?.text) || "/.../";
+      var mObj = entry.meanings && entry.meanings[0];
+      var pos = mObj ? mObj.partOfSpeech : "word";
+      var def = mObj && mObj.definitions && mObj.definitions[0] ? mObj.definitions[0].definition : "Academic vocabulary term";
+      var ex = (mObj && mObj.definitions && mObj.definitions.find(function(d){ return d.example; })?.example) || ("Example: This text uses the word '" + clean + "' in an academic context.");
+      dictLoading = false;
+      return [clean, pos, ipa, D.targetBand >= 7.5 ? "7.5-8.5+" : "6.5-7.0", sourceTag || "Personal Deck", customViMeaning || def, ex];
+    }
+  }catch(e){}
+  dictLoading = false;
+  return [clean, "vocab", "/.../", "6.5-7.0", sourceTag || "Personal Deck", customViMeaning || "Từ vựng cá nhân đã lưu", "Saved from IELTS Studio."];
+}
+
+function saveCustomVocabTuple(tuple){
+  if(!D.customVocab) D.customVocab = [];
+  var exists = getAllVocab().some(function(x){ return x[0].toLowerCase() === tuple[0].toLowerCase(); });
+  if(exists){
+    toast("ℹ️ Từ '" + tuple[0] + "' đã có sẵn trong kho từ vựng!");
+    return false;
+  }
+  D.customVocab.unshift(tuple);
+  saveD();
+  addXP(20, "Lưu từ mới '" + tuple[0] + "' vào Flashcard");
+  return true;
+}
+
+/* ==================== AI TUTOR ENGINE ==================== */
+function generateAIResponse(prompt){
+  var p = prompt.toLowerCase();
+  var gap = (D.targetBand - D.currentBand).toFixed(1);
+  if(p.includes("nâng cấp") || p.includes("chấm") || p.includes("sửa") || p.includes("câu:")){
+    var raw = prompt.split(":")[1] || prompt;
+    var upgraded = raw.trim()
+      .replace(/many people think/gi, "A growing segment of society contends that")
+      .replace(/cars/gi, "private automobiles")
+      .replace(/cause pollution/gi, "exacerbate urban environmental degradation")
+      .replace(/very important/gi, "of paramount importance")
+      .replace(/good/gi, "highly advantageous")
+      .replace(/bad/gi, "detrimental");
+    if(upgraded === raw.trim()){
+      upgraded = "From an academic perspective, " + raw.trim().charAt(0).toLowerCase() + raw.trim().slice(1).replace(/\.$/, "") + ", which carries far-reaching socioeconomic ramifications.";
+    }
+    return "🔍 **Phân tích & Nâng cấp lên Band " + D.targetBand.toFixed(1) + ":**\n" +
+      "• **Câu gốc:** “" + raw.trim() + "”\n" +
+      "• **Phiên bản Band 8.0+:** “" + upgraded + "”\n" +
+      "• **Điểm cộng Lexical:** Nâng cấp collocations học thuật (*exacerbate, paramount importance, ramifications*) và mệnh đề quan hệ nối ý.";
+  }
+  if(p.includes("idiom")){
+    return "🔥 **3 Idioms đắt giá Band 7.5–8.5+ cho Speaking:**\n" +
+      "1. **A double-edged sword** (con dao hai lưỡi): *AI is a double-edged sword that boosts productivity while threatening routine jobs.*\n" +
+      "2. **A watershed moment** (bước ngoặt lịch sử): *Generative AI marked a watershed moment in modern education.*\n" +
+      "3. **Separate the wheat from the chaff** (gạn đục khơi trong): *Critical thinking helps us separate the wheat from the chaff online.*";
+  }
+  if(p.includes("lịch") || p.includes("kế hoạch") || p.includes("hôm nay")){
+    return "📅 **Kế hoạch cá nhân hóa (" + D.currentBand.toFixed(1) + " → " + D.targetBand.toFixed(1) + ", còn " + gap + " band):**\n" +
+      "• **20 phút:** Giải 2 bài Reading trong kho **104 đề** — bấm trực tiếp vào bất kỳ từ khó nào trong đoạn văn để tra nghĩa & lưu vào Flashcard.\n" +
+      "• **15 phút:** Học 10 từ vựng AWL & 3 Idioms đúng cấp độ Band mục tiêu.\n" +
+      "• **25 phút:** Viết 1 đoạn Body Paragraph Task 2 & bấm nút **🤖 AI Chấm điểm Band**!";
+  }
+  return "🤖 **AI Coach gợi ý cho mục tiêu Band " + D.targetBand.toFixed(1) + ":**\n" +
+    "Bạn hiện đang ở **Band " + D.currentBand.toFixed(1) + "** (" + getLevelTitle(D.xp) + "). Hãy thử:\n" +
+    "• Bấm vào bất kỳ từ tiếng Anh nào trong bài **Reading** để tra phiên âm IPA và lưu thẳng vào bộ Flashcard cá nhân.\n" +
+    "• Vào tab **📚 Từ vựng & Idioms** để tra từ điển Online tự động hoặc lọc 150+ từ AWL theo 12 chủ đề!";
+}
+
+function renderChat(){
+  var box = $("#aiBody");
+  if(!box) return;
+  box.innerHTML = D.chat.map(function(m){
+    return '<div class="' + (m.role==="ai"?"msg-ai":"msg-u") + '" style="white-space:pre-line">' + esc(m.text).replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\*(.*?)\*/g, "<i>$1</i>") + '</div>';
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+function sendAIMessage(txt){
+  D.chat.push({role:"u", text:txt});
+  D.chat.push({role:"ai", text:generateAIResponse(txt)});
+  if(D.chat.length > 30) D.chat = D.chat.slice(-30);
+  saveD();
+  renderChat();
+}
+
+/* ==================== 2. DASHBOARD ==================== */
+function dashboard(){
+  var rCount = Object.keys(D.rScores).length;
+  var lCount = Object.keys(D.lScores).length;
+  var wCount = Object.keys(D.wDone).length;
+  var vCount = Object.keys(D.known).length;
+  var iCount = Object.keys(D.knownIdioms).length;
+  var totalVI = getAllVocab().length + IDIOMS_BANK.length;
+  var gap = Math.max(0, D.targetBand - D.currentBand).toFixed(1);
+  var estWeeks = Math.max(2, Math.round(gap * 8));
+
+  var targetBands = [6.5, 7.0, 7.5, 8.0, 8.5, 9.0];
+  var quests = [
+    {title:"Hoàn thành 1 bài Reading bất kỳ trong kho 104 đề", xp:50, done: rCount > 0},
+    {title:"Luyện nghe và chấm điểm 1 bài Listening", xp:40, done: lCount > 0},
+    {title:"Viết & nhờ AI chấm điểm 1 bài Writing", xp:60, done: wCount > 0},
+    {title:"Thuộc ít nhất 5 từ vựng học thuật & 3 Idioms theo Band", xp:45, done: (vCount >= 5 && iCount >= 3)}
+  ];
+
+  $("#v").innerHTML =
+    '<div class="hero-banner">' +
+      '<div>' +
+        '<div style="font-size:12.5px;font-weight:700;opacity:.85;margin-bottom:4px">CẤP BẬC HIỆN TẠI: ' + getLevelTitle(D.xp) + '</div>' +
+        '<h1>Lộ trình Cá nhân hóa: Band ' + D.currentBand.toFixed(1) + ' ➔ Band ' + D.targetBand.toFixed(1) + '</h1>' +
+        '<p style="opacity:.92;margin:6px 0 0">Kho <b>419 bài luyện tập 4 kỹ năng</b> + <b>' + getAllVocab().length + ' từ vựng AWL (12 chủ đề) & ' + IDIOMS_BANK.length + ' Idioms</b> + <b>Từ điển Online & Click-to-Save</b>.</p>' +
+      '</div>' +
+      '<div class="row">' +
+        (me === "guest" ? '<button class="btn" style="background:#fbbf24;color:#0f172a" id="heroRegBtn">👤 Tạo tài khoản lưu tiến độ</button>' : '<span class="pill" style="background:rgba(255,255,255,.18);color:#fff">✅ Đang lưu: ' + esc(USERS[me]?.name || me) + '</span>') +
+        '<button class="btn" style="background:#fff;color:#1e1b4b" id="goTest">🎯 Test Trình độ Ngay</button>' +
+        '<button class="btn" style="background:rgba(255,255,255,.18)" id="openAIHero">🤖 Hỏi AI Coach</button>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="panel">' +
+      '<div class="panel-head">' +
+        '<div><h3>🎯 Thiết lập Band Mục Tiêu & Lộ trình Tự động</h3><p class="hint" style="margin:2px 0 0">Chọn band điểm bạn muốn chinh phục — hệ thống & AI sẽ tự động điều chỉnh khối lượng bài tập và từ vựng/idioms tương ứng.</p></div>' +
+        '<span class="pill pill-band">Cần tăng: +' + gap + ' Band (~' + estWeeks + ' tuần)</span>' +
+      '</div>' +
+      '<div class="band-grid">' +
+        targetBands.map(function(b){
+          var active = D.targetBand === b;
+          return '<div class="band-opt ' + (active?"active":"") + '" data-tb="' + b + '">' +
+            '<div style="font:800 20px Plus Jakarta Sans,sans-serif">Band ' + b.toFixed(1) + '</div>' +
+            '<div class="hint" style="font-size:12px">' + (b>=8.0 ? "Chuyên gia / Du học" : (b>=7.0 ? "Đại học / Học bổng" : "Nền tảng vững chắc")) + '</div>' +
+          '</div>';
+        }).join("") +
+      '</div>' +
+      '<div style="background:var(--bg);padding:14px 16px;border-radius:12px;border:1px solid var(--line);margin-top:10px;font-size:13.5px">' +
+        '<b>📌 Kế hoạch AI đề xuất cho mục tiêu Band ' + D.targetBand.toFixed(1) + ':</b> ' +
+        (D.targetBand >= 8.0
+          ? "Giải tối thiểu <b>45 bài Reading</b> (bấm vào từ khó để lưu trực tiếp vào Flashcard), làm chủ toàn bộ kho từ vựng AWL & Idioms cấp độ <b>7.5–8.5+</b>, viết <b>25 bài Writing</b> có AI chấm sửa lỗi."
+          : (D.targetBand >= 7.0
+            ? "Hoàn thành <b>30 bài Reading</b> & <b>30 bài Listening</b>, nắm chắc từ vựng AWL & Idioms cấp độ <b>6.5–7.0</b> và luyện 20 chủ đề Speaking Part 2."
+            : "Xây nền vững chắc với <b>20 bài Reading</b> cơ bản, thuộc nhóm từ vựng & Idioms <b>5.5–6.0</b> và luyện 15 bài Listening Section 1–2.")) +
+      '</div>' +
+    '</div>' +
+
+    '<div class="grid-4">' +
+      '<div class="stat-card"><div class="lbl">📖 READING STUDIO</div><div class="val">' + rCount + ' <span class="hint">/ ' + READINGS.length + ' bài</span></div><div class="prog-bar"><i style="width:' + Math.min(100,Math.round(rCount/READINGS.length*100)) + '%"></i></div></div>' +
+      '<div class="stat-card"><div class="lbl">🎧 LISTENING LAB</div><div class="val">' + lCount + ' <span class="hint">/ ' + LIS_LIST.length + ' bài</span></div><div class="prog-bar"><i style="width:' + Math.min(100,Math.round(lCount/LIS_LIST.length*100)) + '%"></i></div></div>' +
+      '<div class="stat-card"><div class="lbl">✍️ WRITING AI STUDIO</div><div class="val">' + wCount + ' <span class="hint">/ ' + WT.length + ' đề</span></div><div class="prog-bar"><i style="width:' + Math.min(100,Math.round(wCount/WT.length*100)) + '%"></i></div></div>' +
+      '<div class="stat-card"><div class="lbl">📚 TỪ VỰNG & IDIOMS</div><div class="val">' + (vCount+iCount) + ' <span class="hint">/ ' + totalVI + ' mục</span></div><div class="prog-bar"><i style="width:' + Math.min(100,Math.round((vCount+iCount)/totalVI*100)) + '%"></i></div></div>' +
+    '</div>' +
+
+    '<div class="panel">' +
+      '<div class="panel-head"><h3>🏆 Nhiệm vụ Hằng ngày (Tích lũy XP thăng hạng)</h3><span class="hint">Tổng điểm: <b>' + D.xp + ' XP</b></span></div>' +
+      quests.map(function(q){
+        return '<div class="quest-item ' + (q.done?"done":"") + '">' +
+          '<div><b>' + (q.done?"✅ ":"⬜ ") + esc(q.title) + '</b></div>' +
+          '<span class="pill pill-xp">+' + q.xp + ' XP</span>' +
+        '</div>';
+      }).join("") +
+    '</div>';
+
+  if($("#heroRegBtn")) $("#heroRegBtn").onclick = function(){ authTab = "register"; authModalOpen = true; renderHeader(); bindAuthEvents(); };
+  $("#goTest").onclick = function(){ tab = "test"; renderAll(); };
+  $("#openAIHero").onclick = function(){ aiOpen = true; $("#aiDrawer").hidden = false; renderChat(); };
+  document.querySelectorAll("[data-tb]").forEach(function(el){
+    el.onclick = function(){
+      D.targetBand = parseFloat(el.dataset.tb);
+      saveD();
+      toast("🎯 Đã cập nhật mục tiêu mới: IELTS Band " + D.targetBand.toFixed(1));
+      renderAll();
+    };
+  });
+}
+
+/* ==================== 3. BÀI TEST TRÌNH ĐỘ (20 CÂU) ==================== */
+var ptAns = {}, ptDone = false;
+function placementTest(){
+  $("#v").innerHTML =
+    '<div class="panel">' +
+      '<div class="panel-head">' +
+        '<div><h2>🎯 Bài Test Đánh giá Trình độ IELTS Hiện tại (20 câu)</h2><p class="hint" style="margin:3px 0 0">Kiểm tra Ngữ pháp, Từ vựng C1, Idioms 7.5+, Tư duy Reading, Viết học thuật và Bẫy Listening.</p></div>' +
+        '<div class="row">' +
+          (!ptDone ? '<button class="btn ok" id="ptSub">✅ Nộp bài & Đo Band điểm</button>' : '<button class="btn alt" id="ptRet">🔄 Làm lại bài Test</button>') +
+        '</div>' +
+      '</div>' +
+      (ptDone ? renderPlacementResult() : '') +
+      PLACEMENT_QS.map(function(item, idx){
+        var uVal = ptAns[idx];
+        var isOk = ptDone && uVal === item.ans;
+        var cls = ptDone ? (isOk ? "correct" : "wrong") : "";
+        return '<div class="q-item ' + cls + '">' +
+          '<div class="row between"><span class="fc-tag">' + item.sec + '</span>' + (ptDone ? '<span>' + (isOk?"✅ +0.2 Band":"❌ Đáp án: "+item.opts[item.ans]) + '</span>' : '') + '</div>' +
+          '<div style="font-weight:700;margin:8px 0">' + esc(item.q) + '</div>' +
+          item.opts.map(function(o, oi){
+            return '<button class="mcq-opt ' + (uVal===oi?"sel":"") + '" data-pqi="' + idx + '" data-poi="' + oi + '" ' + (ptDone?"disabled":"") + '>' + String.fromCharCode(65+oi) + '. ' + esc(o) + '</button>';
+          }).join("") +
+        '</div>';
+      }).join("") +
+    '</div>';
+
+  document.querySelectorAll("[data-pqi]").forEach(function(b){
+    b.onclick = function(){ ptAns[+b.dataset.pqi] = +b.dataset.poi; placementTest(); };
+  });
+  if($("#ptSub")) $("#ptSub").onclick = function(){
+    var correct = PLACEMENT_QS.filter(function(q, i){ return ptAns[i] === q.ans; }).length;
+    var estBand = Math.min(8.5, Math.max(4.5, Math.round((4.5 + (correct / PLACEMENT_QS.length) * 4.0) * 2) / 2));
+    D.currentBand = estBand;
+    if(D.targetBand <= D.currentBand) D.targetBand = Math.min(9.0, D.currentBand + 1.0);
+    ptDone = true;
+    addXP(100, "Hoàn thành Test Trình độ: Band " + estBand.toFixed(1));
+    placementTest();
+  };
+  if($("#ptRet")) $("#ptRet").onclick = function(){ ptAns = {}; ptDone = false; placementTest(); };
+}
+
+function renderPlacementResult(){
+  var correct = PLACEMENT_QS.filter(function(q, i){ return ptAns[i] === q.ans; }).length;
+  return '<div class="ai-box" style="margin-bottom:18px">' +
+    '<span class="ai-badge">🤖 KẾT QUẢ CHẨN ĐOÁN TRÌNH ĐỘ</span>' +
+    '<h3>Trình độ hiện tại của bạn: <span style="color:var(--acc);font-size:24px">Band ' + D.currentBand.toFixed(1) + '</span> (' + correct + '/20 câu đúng)</h3>' +
+    '<p style="margin:8px 0">Hệ thống đã tự động cập nhật điểm xuất phát là <b>Band ' + D.currentBand.toFixed(1) + '</b> và điều chỉnh lộ trình hướng tới mục tiêu <b>Band ' + D.targetBand.toFixed(1) + '</b>.</p>' +
+    '<button class="btn sm" onclick="tab=\'dash\';renderAll()">🗺️ Xem Lộ trình Band ' + D.targetBand.toFixed(1) + ' →</button>' +
+  '</div>';
+}
+
+/* ==================== 4. READING MODULE (104 BÀI + CLICK-TO-SAVE VOCAB) ==================== */
+function makeClickableText(text){
+  return text.split(/(\s+)/).map(function(tok){
+    if(/^[A-Za-z\-]{3,}$/.test(tok)){
+      return '<span class="r-word" data-rw="' + esc(tok) + '" title="Bấm để tra từ & lưu vào Flashcard">' + esc(tok) + '</span>';
+    }
+    return esc(tok);
+  }).join("");
+}
+
+function readingModule(){
+  if(rView === "solve") return renderReadingSolver();
+  var filtered = READINGS.filter(function(r){
+    if(rFilter !== "ALL" && !r.band.includes(rFilter)) return false;
+    if(searchQ && !r.title.toLowerCase().includes(searchQ.toLowerCase()) && !r.cat.toLowerCase().includes(searchQ.toLowerCase())) return false;
+    return true;
+  });
+
+  $("#v").innerHTML =
+    '<div class="panel">' +
+      '<div class="panel-head">' +
+        '<div><h2>📖 Kho 104 Bài Luyện Reading Học Thuật</h2><p class="hint" style="margin:2px 0 0">Chia đôi màn hình chuẩn thi máy tính. <b>Mới:</b> Bấm trực tiếp vào bất kỳ từ khó nào trong đoạn văn để tra nghĩa & lưu vào Flashcard!</p></div>' +
+        '<span class="pill pill-band">Đã hoàn thành: ' + Object.keys(D.rScores).length + '/' + READINGS.length + '</span>' +
+      '</div>' +
+      '<div class="row between" style="margin-bottom:14px">' +
+        '<div class="chips" style="margin:0">' +
+          ["ALL","5.5","6.0","6.5","7.0","7.5"].map(function(f){
+            return '<button class="chip" aria-pressed="' + (rFilter===f) + '" data-rf="' + f + '">' + (f==="ALL"?"Tất cả ("+READINGS.length+")":"Band "+f+"+") + '</button>';
+          }).join("") +
+        '</div>' +
+        '<input id="rSearch" value="' + esc(searchQ) + '" placeholder="🔍 Tìm chủ đề..." style="max-width:260px">' +
+      '</div>' +
+      '<div class="ex-grid">' +
+        filtered.map(function(r){
+          var realIdx = READINGS.findIndex(function(x){ return x.id === r.id; });
+          var sc = D.rScores[r.id];
+          return '<div class="ex-card ' + (sc?"done":"") + '">' +
+            '<div><div class="row between" style="margin-bottom:6px"><span class="fc-tag">' + r.id + ' • Band ' + r.band + '</span><span class="hint">' + r.cat + '</span></div>' +
+            '<h4 style="font-size:15px;margin-bottom:6px">' + esc(r.title) + '</h4><div class="hint" style="font-size:12.5px">⏱️ ' + r.time + ' phút</div></div>' +
+            '<div class="row between" style="margin-top:12px">' + (sc ? '<span class="good">✓ ' + sc + '</span>' : '<span class="hint">Chưa làm</span>') + '<button class="btn sm" data-rgo="' + realIdx + '">' + (sc?"Làm lại":"Vào thi →") + '</button></div>' +
+          '</div>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+
+  document.querySelectorAll("[data-rf]").forEach(function(b){ b.onclick = function(){ rFilter = b.dataset.rf; readingModule(); }; });
+  $("#rSearch").oninput = function(){ searchQ = this.value; readingModule(); $("#rSearch").focus(); };
+  document.querySelectorAll("[data-rgo]").forEach(function(b){
+    b.onclick = function(){ rIdx = +b.dataset.rgo; rAns = {}; rSubmitted = false; rTimerSec = READINGS[rIdx].time * 60; rView = "solve"; renderAll(); };
+  });
+}
+
+function renderReadingSolver(){
+  var r = READINGS[rIdx];
+  var allItems = [];
+  r.groups.forEach(function(g){ g.items.forEach(function(it){ allItems.push(it); }); });
+
+  $("#v").innerHTML =
+    '<div class="yp-header">' +
+      '<div class="row"><button class="btn ghost sm" id="rBack">← Danh sách 104 đề</button><b>' + r.id + ': ' + esc(r.title) + '</b></div>' +
+      '<div class="row"><span class="hint" style="font-size:12px">💡 Bấm vào từ bất kỳ để tra & lưu Flashcard</span><span class="timer" id="rClock">' + fmt(rTimerSec) + '</span>' + (!rSubmitted ? '<button class="btn ok" id="rSubmit">✅ Nộp bài (+50 XP)</button>' : '<span class="pill pill-band" id="rRes"></span>') + '</div>' +
+    '</div>' +
+    '<div class="yp-split">' +
+      '<div class="yp-pane"><div class="yp-pane-head"><b>📄 Reading Passage</b><button class="btn ghost sm" id="hlBtn">🖍️ Highlight từ bôi đen</button></div>' +
+      '<div class="yp-pane-body yp-passage">' + r.paragraphs.map(function(p){ return '<p id="para_' + p.lbl + '"><span class="para-lbl">[' + p.lbl + ']</span>' + makeClickableText(p.text) + '</p>'; }).join("") + '</div></div>' +
+      '<div class="yp-pane"><div class="yp-pane-head"><b>✍️ Questions (' + allItems.length + ' câu)</b></div>' +
+      '<div class="yp-pane-body">' +
+        r.groups.map(function(g){
+          return '<div class="q-group"><div class="q-group-title">' + esc(g.instruction) + '</div>' +
+            g.items.map(function(it){
+              var uVal = rAns[it.num] || "";
+              var isOk = rSubmitted && uVal.trim().toLowerCase() === it.ans.toLowerCase();
+              var cls = rSubmitted ? (isOk ? "correct" : "wrong") : "";
+              var inpHtml = g.type === "tfng"
+                ? '<div class="tf-btns">' + ["TRUE","FALSE","NOT GIVEN"].map(function(o){
+                    return '<button class="tf-btn ' + (uVal===o?"sel":"") + '" data-qn="' + it.num + '" data-v="' + o + '" ' + (rSubmitted?"disabled":"") + '>' + o + '</button>';
+                  }).join("") + '</div>'
+                : '<div style="margin-top:8px">' + esc(it.q.split("________")[0]) + '<input class="gap-in" data-gp="' + it.num + '" value="' + esc(uVal) + '" ' + (rSubmitted?"disabled":"") + '>' + esc(it.q.split("________")[1]||"") + '</div>';
+              var evHtml = rSubmitted
+                ? '<div class="ev-box"><b>' + (isOk?"✅ Đúng!":"❌ Đáp án: "+it.ans) + '</b> — ' + esc(it.ev) + ' <button class="btn alt sm" style="margin-left:6px" data-loc="' + it.para + '">📍 Xem đoạn [' + it.para + ']</button></div>'
+                : '';
+              return '<div class="q-item ' + cls + '"><span class="q-num">' + it.num + '</span>' + (g.type==="gap"?"<i>Điền 1 từ:</i>":"<b>"+esc(it.q)+"</b>") + inpHtml + evHtml + '</div>';
+            }).join("") +
+          '</div>';
+        }).join("") +
+      '</div></div>' +
+    '</div>' +
+    '<div id="rWordPop" class="word-pop" hidden></div>';
+
+  $("#rBack").onclick = function(){ rView = "list"; renderAll(); };
+  if(!rSubmitted){
+    clearInterval(tm);
+    tm = setInterval(function(){ if(rTimerSec>0){ rTimerSec--; var c=$("#rClock"); if(c) c.textContent=fmt(rTimerSec); } else { clearInterval(tm); doSubR(); } }, 1000);
+  } else {
+    var okC = allItems.filter(function(it){ return (rAns[it.num]||"").trim().toLowerCase() === it.ans.toLowerCase(); }).length;
+    $("#rRes").textContent = "Đúng " + okC + "/" + allItems.length;
+  }
+  function doSubR(){
+    clearInterval(tm); rSubmitted = true;
+    var okC = allItems.filter(function(it){ return (rAns[it.num]||"").trim().toLowerCase() === it.ans.toLowerCase(); }).length;
+    D.rScores[r.id] = okC + "/" + allItems.length;
+    addXP(50, "Hoàn thành Reading " + r.id);
+    renderReadingSolver();
+  }
+  if($("#rSubmit")) $("#rSubmit").onclick = doSubR;
+  document.querySelectorAll("[data-qn]").forEach(function(b){ b.onclick = function(){ rAns[b.dataset.qn] = b.dataset.v; renderReadingSolver(); }; });
+  document.querySelectorAll("[data-gp]").forEach(function(i){ i.oninput = function(){ rAns[i.dataset.gp] = i.value; }; });
+  document.querySelectorAll("[data-loc]").forEach(function(b){ b.onclick = function(){ var p=$("#para_"+b.dataset.loc); if(p){ p.scrollIntoView({behavior:"smooth",block:"center"}); p.classList.add("ev-flash"); } }; });
+
+  // Click-to-Lookup & Save Word in Reading
+  document.querySelectorAll(".r-word").forEach(function(sp){
+    sp.onclick = async function(){
+      var w = sp.dataset.rw;
+      var pop = $("#rWordPop");
+      pop.hidden = false;
+      pop.innerHTML = '<div class="row between"><b>🔍 Đang tra từ: ' + esc(w) + '...</b><button class="icon-btn" onclick="document.getElementById(\'rWordPop\').hidden=true">✕</button></div>';
+      var localMatch = getAllVocab().find(function(x){ return x[0].toLowerCase() === w.toLowerCase(); });
+      var tuple = localMatch || await lookupOnlineWord(w, "", "Reading " + r.id);
+      pop.innerHTML =
+        '<div class="row between"><span class="fc-tag">' + esc(tuple[1]) + ' • ' + esc(tuple[2]) + '</span><button class="icon-btn" onclick="document.getElementById(\'rWordPop\').hidden=true">✕</button></div>' +
+        '<h3 style="margin:6px 0 4px;color:var(--acc)">' + esc(tuple[0]) + '</h3>' +
+        '<div style="font-size:13.5px;margin-bottom:6px">' + esc(tuple[5]) + '</div>' +
+        '<div class="hint" style="font-size:12.5px;margin-bottom:10px">“' + esc(tuple[6]) + '”</div>' +
+        '<div class="row">' +
+          '<button class="btn ghost sm" onclick="speak(\'' + esc(tuple[0]) + '\')">🔊 Nghe</button>' +
+          '<button class="btn ok sm" id="savePopWord">➕ Lưu vào Flashcard (+20 XP)</button>' +
+        '</div>';
+      $("#savePopWord").onclick = function(){
+        saveCustomVocabTuple(tuple);
+        pop.hidden = true;
+      };
+    };
+  });
+
+  $("#hlBtn").onclick = function(){
+    var sel = window.getSelection();
+    if(!sel.rangeCount || sel.isCollapsed) return alert("Hãy bôi đen đoạn văn cần highlight trước!");
+    var m = document.createElement("span"); m.className = "hl-mark";
+    try{ sel.getRangeAt(0).surroundContents(m); sel.removeAllRanges(); }catch(e){}
+  };
+}
+
+/* ==================== 5. LISTENING MODULE (105 BÀI) ==================== */
+function listeningModule(){
+  if(lView === "solve") return renderListeningSolver();
+  var filtered = LIS_LIST.filter(function(l){ return lFilter === "ALL" || l.sec === lFilter; });
+
+  $("#v").innerHTML =
+    '<div class="panel">' +
+      '<div class="panel-head">' +
+        '<div><h2>🎧 Kho 105 Bài Luyện Nghe IELTS (Section 1 – Section 4)</h2><p class="hint" style="margin:2px 0 0">Tích hợp giọng đọc chuẩn Anh-Anh, chỉnh tốc độ chậm 0.72x, bài tập Trắc nghiệm + Điền từ.</p></div>' +
+        '<span class="pill pill-band">Đã nghe: ' + Object.keys(D.lScores).length + '/' + LIS_LIST.length + '</span>' +
+      '</div>' +
+      '<div class="chips">' + ["ALL","Section 1","Section 2","Section 3","Section 4"].map(function(s){
+        return '<button class="chip" aria-pressed="' + (lFilter===s) + '" data-lf="' + s + '">' + (s==="ALL"?"Tất cả ("+LIS_LIST.length+")":s) + '</button>';
+      }).join("") + '</div>' +
+      '<div class="ex-grid">' +
+        filtered.map(function(l){
+          var realIdx = LIS_LIST.findIndex(function(x){ return x.id === l.id; });
+          var sc = D.lScores[l.id];
+          return '<div class="ex-card ' + (sc?"done":"") + '">' +
+            '<div><span class="fc-tag">' + l.id + ' • ' + l.sec + ' • Band ' + l.band + '</span><h4 style="margin:8px 0;font-size:15px">' + esc(l.title) + '</h4></div>' +
+            '<div class="row between" style="margin-top:10px">' + (sc?'<span class="good">✓ '+sc+'</span>':'<span class="hint">Chưa nghe</span>') + '<button class="btn sm" data-lgo="' + realIdx + '">🎧 Luyện nghe</button></div>' +
+          '</div>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+
+  document.querySelectorAll("[data-lf]").forEach(function(b){ b.onclick = function(){ lFilter = b.dataset.lf; listeningModule(); }; });
+  document.querySelectorAll("[data-lgo]").forEach(function(b){ b.onclick = function(){ lIdx = +b.dataset.lgo; lView = "solve"; listeningModule(); }; });
+}
+
+function renderListeningSolver(){
+  var item = LIS_LIST[lIdx];
+  var lAns = {}, lSub = false;
+  function draw(){
+    $("#v").innerHTML =
+      '<div class="panel">' +
+        '<div class="panel-head"><button class="btn ghost sm" id="lBack">← Danh sách 105 bài nghe</button><span class="fc-tag">' + item.id + ' • ' + item.sec + '</span></div>' +
+        '<h2 style="margin-bottom:12px">' + esc(item.title) + '</h2>' +
+        '<div class="row" style="margin-bottom:14px">' +
+          '<button class="btn" id="lPlay">▶️ Phát chuẩn (1.0x)</button>' +
+          '<button class="btn alt" id="lSlow">🐢 Phát chậm (0.72x)</button>' +
+          '<button class="btn ghost" id="lStop">⏹️ Dừng</button>' +
+          '<button class="btn ghost" id="lTrans">📄 Xem Transcript</button>' +
+          (!lSub ? '<button class="btn ok" id="lSubBtn">✅ Chấm điểm (+40 XP)</button>' : '') +
+        '</div>' +
+        '<div id="lTsBox" hidden style="background:var(--bg);padding:14px;border-left:4px solid var(--acc);border-radius:8px;margin-bottom:14px">' + esc(item.t) + '</div>' +
+        item.q.map(function(q, qi){
+          var uVal = lAns[qi];
+          var isOk = lSub && (q.type==="mcq" ? uVal===q.ans : (uVal||"").trim().toLowerCase()===q.ans.toLowerCase());
+          var cls = lSub ? (isOk?"correct":"wrong") : "";
+          var body = q.type==="mcq"
+            ? '<div><b>' + (qi+1) + '. ' + esc(q.q) + '</b></div>' + q.opts.map(function(o, oi){ return '<button class="mcq-opt ' + (uVal===oi?"sel":"") + '" data-lq="' + qi + '" data-lo="' + oi + '" ' + (lSub?"disabled":"") + '>' + String.fromCharCode(65+oi) + '. ' + esc(o) + '</button>'; }).join("")
+            : '<div><b>' + (qi+1) + '. </b>' + esc(q.q.split("________")[0]) + '<input class="gap-in" data-lg="' + qi + '" value="' + esc(uVal||"") + '" ' + (lSub?"disabled":"") + '>' + esc(q.q.split("________")[1]||"") + '</div>';
+          return '<div class="q-item ' + cls + '">' + body + (lSub?'<div class="ev-box"><b>'+(isOk?"✅ Đúng!":"❌ Đáp án: "+(q.type==="mcq"?q.opts[q.ans]:q.ans))+'</b> — '+esc(q.exp)+'</div>':'') + '</div>';
+        }).join("") +
+      '</div>';
+
+    $("#lBack").onclick = function(){ lView = "list"; renderAll(); };
+    $("#lPlay").onclick = function(){ speak(item.t, .95); };
+    $("#lSlow").onclick = function(){ speak(item.t, .72); };
+    $("#lStop").onclick = function(){ try{ speechSynthesis.cancel(); }catch(e){} };
+    $("#lTrans").onclick = function(){ $("#lTsBox").hidden = !$("#lTsBox").hidden; };
+    document.querySelectorAll("[data-lq]").forEach(function(b){ b.onclick = function(){ lAns[+b.dataset.lq] = +b.dataset.lo; draw(); }; });
+    document.querySelectorAll("[data-lg]").forEach(function(i){ i.oninput = function(){ lAns[+i.dataset.lg] = i.value; }; });
+    if($("#lSubBtn")) $("#lSubBtn").onclick = function(){
+      lSub = true;
+      var ok = item.q.filter(function(q, qi){ return q.type==="mcq" ? lAns[qi]===q.ans : (lAns[qi]||"").trim().toLowerCase()===q.ans.toLowerCase(); }).length;
+      D.lScores[item.id] = ok + "/" + item.q.length;
+      addXP(40, "Hoàn thành Listening " + item.id);
+      draw();
+    };
+  }
+  draw();
+}
+
+/* ==================== 6. WRITING MODULE (105 ĐỀ + AI GRADER) ==================== */
+function writingModule(){
+  if(wView === "solve") return renderWritingSolver();
+  var filtered = WT.filter(function(w){ return wFilter === "ALL" || w.type.includes(wFilter); });
+
+  $("#v").innerHTML =
+    '<div class="panel">' +
+      '<div class="panel-head">' +
+        '<div><h2>✍️ Kho 105 Đề Writing Task 1 & Task 2 + AI Grader</h2><p class="hint" style="margin:2px 0 0">Luyện viết theo bộ đề chuẩn và bấm nút để AI chấm ước lượng Band điểm, đếm từ vựng C1-C2 và gợi ý sửa lỗi.</p></div>' +
+        '<span class="pill pill-band">Đã luyện: ' + Object.keys(D.wDone).length + '/' + WT.length + '</span>' +
+      '</div>' +
+      '<div class="chips">' + ["ALL","Task 1","Task 2"].map(function(f){
+        return '<button class="chip" aria-pressed="' + (wFilter===f) + '" data-wf="' + f + '">' + (f==="ALL"?"Tất cả ("+WT.length+")":f) + '</button>';
+      }).join("") + '</div>' +
+      '<div class="ex-grid">' +
+        filtered.map(function(w){
+          var realIdx = WT.findIndex(function(x){ return x.id === w.id; });
+          var done = D.wDone[w.id];
+          return '<div class="ex-card ' + (done?"done":"") + '">' +
+            '<div><span class="fc-tag">' + w.id + ' • ' + w.type + '</span><h4 style="margin:8px 0;font-size:15px">' + esc(w.title) + '</h4><p class="hint" style="font-size:13px;margin:0">' + esc(w.q.slice(0,95)) + '...</p></div>' +
+            '<div class="row between" style="margin-top:12px">' + (done?'<span class="good">✓ Band '+done+'</span>':'<span class="hint">Chưa viết</span>') + '<button class="btn sm" data-wgo="' + realIdx + '">✍️ Viết bài</button></div>' +
+          '</div>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+
+  document.querySelectorAll("[data-wf]").forEach(function(b){ b.onclick = function(){ wFilter = b.dataset.wf; writingModule(); }; });
+  document.querySelectorAll("[data-wgo]").forEach(function(b){ b.onclick = function(){ wIdx = +b.dataset.wgo; wView = "solve"; writingModule(); }; });
+}
+
+function renderWritingSolver(){
+  var item = WT[wIdx];
+  var minW = item.type.includes("Task 1") ? 150 : 250;
+  var mins = item.type.includes("Task 1") ? 20 : 40;
+
+  $("#v").innerHTML =
+    '<div class="panel">' +
+      '<div class="panel-head"><button class="btn ghost sm" id="wBack">← Danh sách 105 đề Writing</button><span class="fc-tag">' + item.id + ' • ' + item.type + '</span></div>' +
+      '<div style="background:var(--acc-soft);padding:16px;border-radius:12px;margin-bottom:14px">' +
+        '<div style="font-weight:700;font-size:16px;margin-bottom:8px">' + esc(item.q) + '</div>' +
+        '<div class="hint">Từ vựng C1-C2 gợi ý: ' + item.words.map(function(w){ return '<span class="pill-word">' + esc(w) + '</span>'; }).join("") + '</div>' +
+      '</div>' +
+      '<div class="row between" style="margin-bottom:10px">' +
+        '<div class="row"><span class="timer" id="wClk">' + mins + ':00</span><button class="btn sm" id="wStartT">⏱️ Bấm giờ ' + mins + 'p</button><button class="btn ghost sm" id="wSampBtn">📖 Xem gợi ý mẫu 8.0</button></div>' +
+        '<div id="wWc" class="low">0 / ' + minW + ' từ</div>' +
+      '</div>' +
+      '<div id="wSampBox" hidden style="background:var(--bg);padding:14px;border-radius:10px;border:1px solid var(--line);margin-bottom:12px"><b>🌟 Mở bài & Luận điểm mẫu Band 8.0:</b><p style="margin:6px 0 0">' + esc(item.sample) + '</p></div>' +
+      '<textarea id="wArea" placeholder="Nhập bài viết tiếng Anh của bạn tại đây..."></textarea>' +
+      '<div class="row between" style="margin-top:12px">' +
+        '<span class="hint">Nhấn nút bên phải để AI phân tích từ vựng, độ dài và chấm Band điểm.</span>' +
+        '<button class="btn ok" id="aiGradeBtn">🤖 AI Chấm điểm & Sửa bài (+60 XP)</button>' +
+      '</div>' +
+      '<div id="aiGradeOut"></div>' +
+    '</div>';
+
+  $("#wBack").onclick = function(){ wView = "list"; renderAll(); };
+  $("#wSampBtn").onclick = function(){ $("#wSampBox").hidden = !$("#wSampBox").hidden; };
+  $("#wStartT").onclick = function(){
+    var s = mins*60; clearInterval(tm);
+    tm = setInterval(function(){ s--; var c=$("#wClk"); if(c) c.textContent=fmt(Math.max(0,s)); if(s<=0) clearInterval(tm); }, 1000);
+  };
+  $("#wArea").oninput = function(){
+    var n = ($("#wArea").value.trim().match(/\S+/g)||[]).length;
+    var el = $("#wWc"); el.textContent = n + " / " + minW + " từ"; el.className = n >= minW ? "good" : "low";
+  };
+  $("#aiGradeBtn").onclick = function(){
+    var txt = $("#wArea").value.trim();
+    var words = txt.match(/\S+/g) || [];
+    if(words.length < 25) return alert("Hãy viết ít nhất 25 từ để AI có thể phân tích cấu trúc câu và từ vựng nhé!");
+    var usedAdv = item.words.filter(function(w){ return txt.toLowerCase().includes(w.toLowerCase()); });
+    var hasLinkers = /(furthermore|moreover|however|nevertheless|consequently|whereas|although|in contrast)/i.test(txt);
+    var band = 5.5;
+    if(words.length >= minW) band += 1.0; else if(words.length >= minW*0.6) band += 0.5;
+    band += Math.min(1.0, usedAdv.length * 0.35);
+    if(hasLinkers) band += 0.5;
+    band = Math.min(8.5, Math.round(band * 2) / 2);
+
+    D.wDone[item.id] = band.toFixed(1);
+    addXP(60, "AI đã chấm Writing " + item.id + " (Band " + band.toFixed(1) + ")");
+
+    $("#aiGradeOut").innerHTML =
+      '<div class="ai-box">' +
+        '<span class="ai-badge">🤖 BÁO CÁO CHẤM ĐIỂM TỪ AI IELTS GRADER</span>' +
+        '<h3>Điểm ước lượng: <span style="color:var(--acc);font-size:22px">Band ' + band.toFixed(1) + '</span></h3>' +
+        '<ul style="margin:8px 0;padding-left:20px">' +
+          '<li><b>Task Response (Độ dài):</b> ' + words.length + '/' + minW + ' từ ' + (words.length>=minW ? "✅ Đạt chuẩn yêu cầu độ dài." : "⚠️ Cần viết thêm " + (minW-words.length) + " từ.") + '</li>' +
+          '<li><b>Lexical Resource (Từ vựng C1-C2):</b> Đã dùng ' + usedAdv.length + '/' + item.words.length + ' từ khóa đắt giá' + (usedAdv.length ? ' (<i>' + usedAdv.join(", ") + '</i>).' : '. Hãy chèn thêm: <i>' + item.words.slice(0,3).join(", ") + '</i>.') + '</li>' +
+          '<li><b>Coherence & Cohesion:</b> ' + (hasLinkers ? "✅ Đã sử dụng từ nối học thuật mạch lạc." : "⚠️ Nên bổ sung các từ nối như <i>Furthermore, Conversely, Consequently</i> đầu đoạn.") + '</li>' +
+        '</ul>' +
+      '</div>';
+  };
+}
+
+/* ==================== 7. SPEAKING MODULE (105 ĐỀ) ==================== */
+function speakingModule(){
+  if(sView === "solve") return renderSpeakingSolver();
+  var filtered = SP.filter(function(s){ return sFilter === "ALL" || s.part.includes(sFilter); });
+
+  $("#v").innerHTML =
+    '<div class="panel">' +
+      '<div class="panel-head">' +
+        '<div><h2>🎙️ Kho 105 Chủ Đề Speaking Part 1, 2, 3 + AI Coach</h2><p class="hint" style="margin:2px 0 0">Luyện phản xạ với đồng hồ chuẩn phòng thi, nghe giám khảo ảo đọc câu hỏi, ghi âm và xem câu trả lời mẫu Band 8.0.</p></div>' +
+        '<span class="pill pill-band">Đã luyện: ' + Object.keys(D.sDone).length + '/' + SP.length + '</span>' +
+      '</div>' +
+      '<div class="chips">' + ["ALL","Part 1","Part 2","Part 3"].map(function(f){
+        return '<button class="chip" aria-pressed="' + (sFilter===f) + '" data-sf="' + f + '">' + (f==="ALL"?"Tất cả ("+SP.length+")":f) + '</button>';
+      }).join("") + '</div>' +
+      '<div class="ex-grid">' +
+        filtered.map(function(s){
+          var realIdx = SP.findIndex(function(x){ return x.id === s.id; });
+          var done = D.sDone[s.id];
+          return '<div class="ex-card ' + (done?"done":"") + '">' +
+            '<div><span class="fc-tag">' + s.id + ' • ' + s.part + '</span><h4 style="margin:8px 0;font-size:15px">' + esc(s.title) + '</h4><p class="hint" style="font-size:13px;margin:0">' + esc(s.q) + '</p></div>' +
+            '<div class="row between" style="margin-top:12px">' + (done?'<span class="good">✓ Đã luyện</span>':'<span class="hint">Chưa luyện</span>') + '<button class="btn sm" data-sgo="' + realIdx + '">🎙️ Vào phòng nói</button></div>' +
+          '</div>';
+        }).join("") +
+      '</div>' +
+    '</div>';
+
+  document.querySelectorAll("[data-sf]").forEach(function(b){ b.onclick = function(){ sFilter = b.dataset.sf; speakingModule(); }; });
+  document.querySelectorAll("[data-sgo]").forEach(function(b){ b.onclick = function(){ sIdx = +b.dataset.sgo; sView = "solve"; speakingModule(); }; });
+}
+
+function renderSpeakingSolver(){
+  var item = SP[sIdx];
+  $("#v").innerHTML =
+    '<div class="panel">' +
+      '<div class="panel-head"><button class="btn ghost sm" id="sBack">← Danh sách 105 đề Speaking</button><span class="fc-tag">' + item.id + ' • ' + item.part + '</span></div>' +
+      '<div style="background:var(--acc-soft);padding:18px;border-radius:14px;margin-bottom:14px">' +
+        '<div style="font-weight:700;font-size:17px;margin-bottom:8px">' + esc(item.q) + '</div>' +
+        '<div class="hint"><b>Gợi ý triển khai ý (Brainstorming):</b> ' + item.ideas.join(" • ") + '</div>' +
+      '</div>' +
+      '<div class="row" style="margin-bottom:14px">' +
+        '<button class="btn" id="sAsk">🔊 Giám khảo đọc câu hỏi</button>' +
+        '<button class="btn alt" id="sTimerBtn">⏱️ Bấm giờ nói 2 phút</button>' +
+        '<span class="timer" id="sClk">02:00</span>' +
+        '<button class="btn ghost" id="sSampBtn">📖 Xem câu trả lời mẫu 8.0</button>' +
+      '</div>' +
+      '<div id="sSampBox" hidden style="background:var(--bg);padding:14px;border-radius:10px;border:1px solid var(--line);margin-bottom:14px">' +
+        '<b>🌟 Câu trả lời mẫu Band 8.0:</b><p style="margin:6px 0">' + esc(item.sample) + '</p>' +
+        '<button class="btn alt sm" id="sPlaySamp">🔊 Nghe ngữ điệu mẫu</button>' +
+      '</div>' +
+      '<div style="background:var(--bg);padding:16px;border-radius:14px;border:1px solid var(--line)">' +
+        '<b>🎙️ Phòng thu âm & Đánh dấu hoàn thành:</b>' +
+        '<div class="row" style="margin-top:10px">' +
+          '<button class="btn sm ok" id="recStart">⏺️ Bắt đầu ghi âm</button>' +
+          '<button class="btn sm bad" id="recStop" disabled>⏹️ Dừng ghi</button>' +
+          '<button class="btn sm" id="sMarkDone">✅ Hoàn thành bài nói (+45 XP)</button>' +
+        '</div>' +
+        '<div class="hint" id="recMsg" style="margin-top:8px">Ghi âm giọng nói của bạn để tự kiểm tra độ trôi chảy và phát âm.</div>' +
+        '<audio id="sAudio" controls hidden style="margin-top:10px;width:100%"></audio>' +
+      '</div>' +
+    '</div>';
+
+  $("#sBack").onclick = function(){ sView = "list"; renderAll(); };
+  $("#sAsk").onclick = function(){ speak(item.q, .92); };
+  $("#sSampBtn").onclick = function(){ $("#sSampBox").hidden = !$("#sSampBox").hidden; };
+  $("#sPlaySamp").onclick = function(){ speak(item.sample, .92); };
+  $("#sTimerBtn").onclick = function(){
+    var s = 120; clearInterval(tm);
+    tm = setInterval(function(){ s--; var c=$("#sClk"); if(c) c.textContent=fmt(Math.max(0,s)); if(s<=0) clearInterval(tm); }, 1000);
+  };
+  $("#sMarkDone").onclick = function(){
+    D.sDone[item.id] = 1;
+    addXP(45, "Hoàn thành Speaking " + item.id);
+  };
+  var mr = null, chunks = [];
+  $("#recStart").onclick = async function(){
+    try{
+      var st = await navigator.mediaDevices.getUserMedia({audio:true}); mr = new MediaRecorder(st); chunks = [];
+      mr.ondataavailable = function(e){ chunks.push(e.data); };
+      mr.onstop = function(){ var a=$("#sAudio"); a.src=URL.createObjectURL(new Blob(chunks,{type:"audio/webm"})); a.hidden=false; st.getTracks().forEach(function(t){t.stop()}); };
+      mr.start(); $("#recStart").disabled=true; $("#recStop").disabled=false; $("#recMsg").textContent="🔴 Đang ghi âm...";
+    }catch(e){ $("#recMsg").textContent="⚠️ Trình duyệt chưa cấp quyền Micro."; }
+  };
+  $("#recStop").onclick = function(){ if(mr && mr.state!=="inactive"){ mr.stop(); $("#recStart").disabled=false; $("#recStop").disabled=true; $("#recMsg").textContent="✅ Đã lưu bản ghi âm!"; } };
+}
+
+/* ==================== 8. KHO TỪ VỰNG AWL + TỪ ĐIỂN ONLINE + IDIOMS ==================== */
+function vocabAndIdiomsModule(){
+  var allV = getAllVocab();
+  $("#v").innerHTML =
+    '<div class="panel">' +
+      '<div class="panel-head">' +
+        '<div><h2>📚 Kho Từ Vựng AWL (' + allV.length + ' từ), Từ Điển Live & Idioms (' + IDIOMS_BANK.length + ')</h2><p class="hint" style="margin:2px 0 0">Phân chia theo 3 cấp độ Band và 12 chủ đề học thuật. Hỗ trợ tra từ điển Online tự động lấy IPA & lưu vào tài khoản.</p></div>' +
+        '<div class="row">' +
+          '<button class="btn ' + (vSubTab==="vocab"?"":"ghost") + '" id="subVocab">📖 Từ vựng AWL (' + allV.length + ')</button>' +
+          '<button class="btn ' + (vSubTab==="dict"?"":"ghost") + '" id="subDict">🌐 Tra Từ Điển & Tự Thêm</button>' +
+          '<button class="btn ' + (vSubTab==="idioms"?"":"ghost") + '" id="subIdioms">🔥 Idioms theo Band (' + IDIOMS_BANK.length + ')</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="viBody"></div>' +
+    '</div>';
+
+  $("#subVocab").onclick = function(){ vSubTab = "vocab"; vocabAndIdiomsModule(); };
+  $("#subDict").onclick = function(){ vSubTab = "dict"; vocabAndIdiomsModule(); };
+  $("#subIdioms").onclick = function(){ vSubTab = "idioms"; vocabAndIdiomsModule(); };
+
+  if(vSubTab === "vocab") renderVocabSection();
+  else if(vSubTab === "dict") renderDictionarySection();
+  else renderIdiomsSection();
+}
+
+function renderDictionarySection(){
+  var customCount = (D.customVocab || []).length;
+  $("#viBody").innerHTML =
+    '<div style="background:var(--acc-soft);padding:18px;border-radius:14px;border:1px solid var(--acc);margin-bottom:16px">' +
+      '<h3 style="margin-bottom:6px;color:var(--acc-ink)">🌐 Tra cứu Từ điển Anh-Anh & Tự động tạo Flashcard</h3>' +
+      '<p class="hint" style="margin:0 0 12px">Nhập bất kỳ từ tiếng Anh nào, hệ thống sẽ kết nối từ điển lấy phiên âm IPA, loại từ, định nghĩa & câu ví dụ để lưu vĩnh viễn vào tài khoản <b>' + esc(USERS[me]?.name || "Khách") + '</b>.</p>' +
+      '<div class="row">' +
+        '<input id="dictWordIn" placeholder="Nhập từ tiếng Anh (VD: ubiquitous, resilience, mitigate)..." style="max-width:340px;background:var(--card)">' +
+        '<input id="dictViIn" placeholder="Nghĩa tiếng Việt ghi chú thêm (tùy chọn)..." style="max-width:280px;background:var(--card)">' +
+        '<button class="btn" id="dictSearchBtn">🔍 Tra từ & Tạo thẻ</button>' +
+      '</div>' +
+      '<div id="dictOut" style="margin-top:14px">' + (dictResult ? renderDictCard(dictResult) : '') + '</div>' +
+    '</div>' +
+    '<div>' +
+      '<div class="row between" style="margin-bottom:10px"><h4>🗂️ Từ vựng cá nhân bạn đã tự lưu (' + customCount + ' từ)</h4></div>' +
+      (customCount === 0
+        ? '<p class="hint">Chưa có từ cá nhân nào. Hãy tra từ ở ô trên hoặc bấm trực tiếp vào bất kỳ từ nào khi làm bài <b>Reading</b> để lưu!</p>'
+        : '<div class="ex-grid">' + D.customVocab.map(function(w){
+            return '<div class="ex-card done">' +
+              '<div><div class="row between"><span class="lvl-badge ' + lvlBadgeClass(w[3]) + '">Band ' + w[3] + '</span><span class="hint">' + esc(w[4]) + '</span></div>' +
+              '<h4 style="margin:8px 0 4px;font-size:17px">' + esc(w[0]) + ' <span class="hint" style="font-weight:400;font-size:13px">(' + esc(w[1]) + ') ' + esc(w[2]) + '</span></h4>' +
+              '<div style="color:var(--acc);font-weight:600;margin-bottom:6px">' + esc(w[5]) + '</div>' +
+              '<p class="hint" style="font-size:13px;margin:0">“' + esc(w[6]) + '”</p></div>' +
+              '<div class="row between" style="margin-top:10px"><button class="btn ghost sm" onclick="speak(\'' + esc(w[0]) + '\')">🔊 Nghe</button>' +
+              '<button class="btn bad sm" data-delcw="' + esc(w[0]) + '">🗑️ Xóa</button></div>' +
+            '</div>';
+          }).join("") + '</div>') +
+    '</div>';
+
+  $("#dictSearchBtn").onclick = async function(){
+    var w = $("#dictWordIn").value.trim();
+    var vi = $("#dictViIn").value.trim();
+    if(!w) return;
+    $("#dictOut").innerHTML = '<div class="hint">⏳ Đang kết nối từ điển lấy phiên âm IPA & ví dụ...</div>';
+    dictResult = await lookupOnlineWord(w, vi, "Personal Deck");
+    $("#dictOut").innerHTML = renderDictCard(dictResult);
+    bindDictCardBtn();
+  };
+  $("#dictWordIn").onkeydown = function(e){ if(e.key==="Enter") $("#dictSearchBtn").click(); };
+  bindDictCardBtn();
+  document.querySelectorAll("[data-delcw]").forEach(function(b){
+    b.onclick = function(){
+      var target = b.dataset.delcw;
+      D.customVocab = (D.customVocab||[]).filter(function(x){ return x[0] !== target; });
+      saveD();
+      renderDictionarySection();
+    };
+  });
+}
+
+function renderDictCard(t){
+  return '<div style="background:var(--card);padding:16px;border-radius:12px;border:1.5px solid var(--acc)">' +
+    '<div class="row between"><span class="fc-tag">' + esc(t[1]) + ' • ' + esc(t[2]) + '</span><span class="lvl-badge ' + lvlBadgeClass(t[3]) + '">Band ' + t[3] + '</span></div>' +
+    '<h3 style="margin:8px 0 4px;font-size:22px;color:var(--acc)">' + esc(t[0]) + '</h3>' +
+    '<div style="font-weight:600;margin-bottom:6px">' + esc(t[5]) + '</div>' +
+    '<div class="hint" style="margin-bottom:12px">“' + esc(t[6]) + '”</div>' +
+    '<div class="row">' +
+      '<button class="btn ghost sm" onclick="speak(\'' + esc(t[0]) + '\')">🔊 Phát âm chuẩn</button>' +
+      '<button class="btn ok sm" id="saveDictTupleBtn">➕ Lưu vào Bộ Flashcard (+20 XP)</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function bindDictCardBtn(){
+  if($("#saveDictTupleBtn") && dictResult){
+    $("#saveDictTupleBtn").onclick = function(){
+      if(saveCustomVocabTuple(dictResult)){
+        dictResult = null;
+        vocabAndIdiomsModule();
+      }
+    };
+  }
+}
+
+function renderVocabSection(){
+  var allV = getAllVocab();
+  var levels = ["ALL", "5.5-6.0", "6.5-7.0", "7.5-8.5+"];
+  var topics = ["ALL", "Education", "Environment", "Technology", "Society", "Economy", "Health", "Psychology", "Academic", "Data & Trends", "Personal Deck"];
+  var filtered = allV.filter(function(item){
+    if(vLevel !== "ALL" && item[3] !== vLevel) return false;
+    if(vTopic !== "ALL" && item[4] !== vTopic) return false;
+    if(vSearch && !item[0].toLowerCase().includes(vSearch.toLowerCase()) && !item[5].toLowerCase().includes(vSearch.toLowerCase())) return false;
+    return true;
+  });
+  if(vIdx >= filtered.length) vIdx = 0;
+
+  var html =
+    '<div class="row between" style="margin-bottom:10px">' +
+      '<div class="chips" style="margin:0">' + levels.map(function(lv){
+        return '<button class="chip" aria-pressed="' + (vLevel===lv) + '" data-vlv="' + lv + '">' + (lv==="ALL"?"Tất cả Band ("+allV.length+")":"Band "+lv) + '</button>';
+      }).join("") + '</div>' +
+      '<div class="row">' +
+        '<button class="btn sm ' + (vMode==="card"?"alt":"ghost") + '" data-vmd="card">🃏 Flashcard 3D</button>' +
+        '<button class="btn sm ' + (vMode==="list"?"alt":"ghost") + '" data-vmd="list">📋 Danh sách</button>' +
+        '<button class="btn sm ' + (vMode==="quiz"?"alt":"ghost") + '" data-vmd="quiz">🎯 Quiz Từ vựng</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="chips" style="margin-bottom:14px">' + topics.map(function(tp){
+      return '<button class="chip" aria-pressed="' + (vTopic===tp) + '" data-vtp="' + tp + '" style="font-size:11.5px;padding:4px 10px">' + (tp==="ALL"?"📂 Mọi chủ đề":tp) + '</button>';
+    }).join("") + '</div>';
+
+  if(!filtered.length){
+    html += '<p class="hint">Không có từ vựng nào khớp với bộ lọc hiện tại.</p>';
+  } else if(vMode === "card"){
+    var cur = filtered[vIdx];
+    var isK = !!D.known[cur[0]];
+    html +=
+      '<div class="row between"><span class="hint">Thẻ <b>' + (vIdx+1) + '</b> / ' + filtered.length + ' • Chủ đề: <b>' + esc(cur[4]) + '</b></span><span class="' + (isK?"good":"hint") + '">' + (isK?"✓ Đã thuộc":"○ Chưa thuộc") + '</span></div>' +
+      '<div class="fc-wrap"><div class="fc-inner ' + (vFlip?"flipped":"") + '" id="vCard">' +
+        '<div class="fc-face">' +
+          '<div class="row"><span class="lvl-badge ' + lvlBadgeClass(cur[3]) + '">Band ' + cur[3] + '</span><span class="fc-tag">' + esc(cur[1]) + '</span></div>' +
+          '<div style="font:800 36px Plus Jakarta Sans,sans-serif;margin-top:10px">' + esc(cur[0]) + '</div>' +
+          '<div style="font-family:monospace;color:var(--mute);margin-top:4px">' + esc(cur[2]) + '</div>' +
+          '<div class="hint" style="margin-top:14px">Bấm vào thẻ để lật xem nghĩa tiếng Việt & câu ví dụ</div>' +
+        '</div>' +
+        '<div class="fc-face fc-back">' +
+          '<div style="font-size:21px;font-weight:700;color:var(--acc);margin-bottom:10px">' + esc(cur[5]) + '</div>' +
+          '<div style="background:var(--card);padding:12px 16px;border-radius:12px;border:1px solid var(--line);max-width:560px">“' + esc(cur[6]) + '”</div>' +
+        '</div>' +
+      '</div></div>' +
+      '<div class="row between">' +
+        '<div class="row"><button class="btn ghost" id="vpBtn">← Trước</button><button class="btn ghost" id="vsBtn">🔊 Nghe phát âm</button></div>' +
+        '<div class="row"><button class="btn bad" id="vnBtn">✗ Chưa nhớ</button><button class="btn ok" id="vyBtn">✓ Đã thuộc (+15 XP)</button></div>' +
+      '</div>';
+  } else if(vMode === "list"){
+    html += '<input id="vSrchIn" value="' + esc(vSearch) + '" placeholder="🔍 Tìm từ vựng hoặc nghĩa tiếng Việt..." style="margin-bottom:12px">' +
+      '<div class="ex-grid">' + filtered.map(function(w){
+        return '<div class="ex-card ' + (D.known[w[0]]?"done":"") + '">' +
+          '<div><div class="row between"><span class="lvl-badge ' + lvlBadgeClass(w[3]) + '">Band ' + w[3] + '</span><span class="hint">' + esc(w[4]) + '</span></div>' +
+          '<h4 style="margin:8px 0 4px;font-size:17px">' + esc(w[0]) + ' <span class="hint" style="font-weight:400;font-size:13px">(' + esc(w[1]) + ') ' + esc(w[2]) + '</span></h4>' +
+          '<div style="color:var(--acc);font-weight:600;margin-bottom:6px">' + esc(w[5]) + '</div>' +
+          '<p class="hint" style="font-size:13px;margin:0">“' + esc(w[6]) + '”</p></div>' +
+          '<div class="row between" style="margin-top:10px"><button class="btn ghost sm" onclick="speak(\'' + esc(w[0]) + '\')">🔊 Nghe</button>' +
+          '<button class="btn sm ' + (D.known[w[0]]?"ok":"alt") + '" data-vmark="' + esc(w[0]) + '">' + (D.known[w[0]]?"✓ Đã thuộc":"Đánh dấu thuộc") + '</button></div>' +
+        '</div>';
+      }).join("") + '</div>';
+  } else if(vMode === "quiz"){
+    var qWord = filtered[vIdx % filtered.length];
+    var opts = [qWord[5]];
+    while(opts.length < 4){
+      var cand = allV[Math.floor(Math.random()*allV.length)][5];
+      if(opts.indexOf(cand) === -1) opts.push(cand);
+    }
+    opts.sort(function(){ return Math.random() - 0.5; });
+    html += '<div style="background:var(--bg);padding:20px;border-radius:14px;border:1px solid var(--line)">' +
+      '<span class="lvl-badge ' + lvlBadgeClass(qWord[3]) + '">Band ' + qWord[3] + '</span>' +
+      '<h3 style="margin:10px 0">Nghĩa của từ “<span style="color:var(--acc)">' + esc(qWord[0]) + '</span>” (' + esc(qWord[1]) + ') là gì?</h3>' +
+      opts.map(function(o){
+        return '<button class="mcq-opt" data-vqopt="' + esc(o) + '" data-vqans="' + esc(qWord[5]) + '">' + esc(o) + '</button>';
+      }).join("") +
+      '<div id="vqFb" style="margin-top:12px"></div>' +
+    '</div>';
+  }
+
+  $("#viBody").innerHTML = html;
+  document.querySelectorAll("[data-vlv]").forEach(function(b){ b.onclick = function(){ vLevel = b.dataset.vlv; vIdx = 0; vFlip = false; renderVocabSection(); }; });
+  document.querySelectorAll("[data-vtp]").forEach(function(b){ b.onclick = function(){ vTopic = b.dataset.vtp; vIdx = 0; vFlip = false; renderVocabSection(); }; });
+  document.querySelectorAll("[data-vmd]").forEach(function(b){ b.onclick = function(){ vMode = b.dataset.vmd; renderVocabSection(); }; });
+  if($("#vCard")) $("#vCard").onclick = function(){ vFlip = !vFlip; this.classList.toggle("flipped", vFlip); };
+  if($("#vsBtn")) $("#vsBtn").onclick = function(){ speak(filtered[vIdx][0]); };
+  if($("#vpBtn")) $("#vpBtn").onclick = function(){ vIdx = (vIdx-1+filtered.length)%filtered.length; vFlip = false; renderVocabSection(); };
+  if($("#vnBtn")) $("#vnBtn").onclick = function(){ delete D.known[filtered[vIdx][0]]; saveD(); vIdx = (vIdx+1)%filtered.length; vFlip = false; renderVocabSection(); };
+  if($("#vyBtn")) $("#vyBtn").onclick = function(){
+    if(!D.known[filtered[vIdx][0]]) addXP(15, "Thuộc từ '" + filtered[vIdx][0] + "'");
+    D.known[filtered[vIdx][0]] = 1; saveD(); vIdx = (vIdx+1)%filtered.length; vFlip = false; renderVocabSection();
+  };
+  if($("#vSrchIn")) $("#vSrchIn").oninput = function(){ vSearch = this.value; renderVocabSection(); $("#vSrchIn").focus(); };
+  document.querySelectorAll("[data-vmark]").forEach(function(b){ b.onclick = function(){
+    var w = b.dataset.vmark;
+    if(D.known[w]) delete D.known[w]; else { D.known[w] = 1; addXP(15, "Thuộc từ '" + w + "'"); }
+    saveD(); renderVocabSection();
+  }; });
+  document.querySelectorAll("[data-vqopt]").forEach(function(b){ b.onclick = function(){
+    var ok = b.dataset.vqopt === b.dataset.vqans;
+    $("#vqFb").innerHTML = ok
+      ? '<span class="good">✅ Chính xác! (+20 XP)</span> <button class="btn sm" id="vqNext" style="margin-left:8px">Câu tiếp →</button>'
+      : '<span class="low">❌ Chưa đúng! Đáp án: ' + esc(b.dataset.vqans) + '</span> <button class="btn sm" id="vqNext" style="margin-left:8px">Câu tiếp →</button>';
+    if(ok) addXP(20, "Đúng Quiz Từ vựng!");
+    $("#vqNext").onclick = function(){ vIdx++; renderVocabSection(); };
+  }; });
+}
+
+function renderIdiomsSection(){
+  var levels = ["ALL", "5.5-6.0", "6.5-7.0", "7.5-8.0", "8.5+"];
+  var filtered = IDIOMS_BANK.filter(function(item){
+    if(iLevel !== "ALL" && item[1] !== iLevel) return false;
+    if(iSearch && !item[0].toLowerCase().includes(iSearch.toLowerCase()) && !item[3].toLowerCase().includes(iSearch.toLowerCase())) return false;
+    return true;
+  });
+  if(iIdx >= filtered.length) iIdx = 0;
+
+  var html =
+    '<div class="row between" style="margin-bottom:14px">' +
+      '<div class="chips" style="margin:0">' + levels.map(function(lv){
+        return '<button class="chip" aria-pressed="' + (iLevel===lv) + '" data-ilv="' + lv + '">' + (lv==="ALL"?"Tất cả ("+IDIOMS_BANK.length+" Idioms)":"Band "+lv) + '</button>';
+      }).join("") + '</div>' +
+      '<div class="row">' +
+        '<button class="btn sm ' + (iMode==="card"?"alt":"ghost") + '" data-imd="card">🃏 Flashcard Idioms</button>' +
+        '<button class="btn sm ' + (iMode==="list"?"alt":"ghost") + '" data-imd="list">📋 Danh sách & Ngữ cảnh</button>' +
+        '<button class="btn sm ' + (iMode==="quiz"?"alt":"ghost") + '" data-imd="quiz">🎯 Quiz Idioms</button>' +
+      '</div>' +
+    '</div>';
+
+  if(iMode === "card" && filtered.length){
+    var cur = filtered[iIdx];
+    var isK = !!D.knownIdioms[cur[0]];
+    html +=
+      '<div class="row between"><span class="hint">Idiom <b>' + (iIdx+1) + '</b> / ' + filtered.length + ' • Chủ đề: <b>' + esc(cur[2]) + '</b></span><span class="' + (isK?"good":"hint") + '">' + (isK?"✓ Đã thuộc":"○ Chưa thuộc") + '</span></div>' +
+      '<div class="fc-wrap"><div class="fc-inner ' + (iFlip?"flipped":"") + '" id="iCard">' +
+        '<div class="fc-face">' +
+          '<div class="row"><span class="lvl-badge ' + lvlBadgeClass(cur[1]) + '">Band ' + cur[1] + '</span><span class="fc-tag">' + esc(cur[2]) + '</span></div>' +
+          '<div style="font:800 32px Plus Jakarta Sans,sans-serif;margin-top:12px;color:var(--acc)">“' + esc(cur[0]) + '”</div>' +
+          '<div class="hint" style="margin-top:14px">Bấm vào thẻ để xem nghĩa, sắc thái dùng trong phòng thi & ví dụ mẫu</div>' +
+        '</div>' +
+        '<div class="fc-face fc-back">' +
+          '<div style="font-size:21px;font-weight:700;color:var(--acc);margin-bottom:6px">' + esc(cur[3]) + '</div>' +
+          '<div style="font-size:13px;color:var(--mute);margin-bottom:10px;max-width:580px">💡 <i>' + esc(cur[4]) + '</i></div>' +
+          '<div style="background:var(--card);padding:11px 15px;border-radius:12px;border:1px solid var(--line);max-width:580px">“' + esc(cur[5]) + '”</div>' +
+        '</div>' +
+      '</div></div>' +
+      '<div class="row between">' +
+        '<div class="row"><button class="btn ghost" id="ipBtn">← Trước</button><button class="btn ghost" id="isBtn">🔊 Nghe câu ví dụ</button></div>' +
+        '<div class="row"><button class="btn bad" id="inBtn">✗ Chưa nhớ</button><button class="btn ok" id="iyBtn">✓ Đã thuộc Idiom (+20 XP)</button></div>' +
+      '</div>';
+  } else if(iMode === "list"){
+    html += '<input id="iSrchIn" value="' + esc(iSearch) + '" placeholder="🔍 Tìm Idiom hoặc nghĩa tiếng Việt..." style="margin-bottom:12px">' +
+      '<div class="ex-grid">' + filtered.map(function(idItem){
+        return '<div class="ex-card ' + (D.knownIdioms[idItem[0]]?"done":"") + '">' +
+          '<div>' +
+            '<div class="row between"><span class="lvl-badge ' + lvlBadgeClass(idItem[1]) + '">Band ' + idItem[1] + '</span><span class="hint">' + esc(idItem[2]) + '</span></div>' +
+            '<h4 style="margin:8px 0 4px;font-size:16px;color:var(--acc)">“' + esc(idItem[0]) + '”</h4>' +
+            '<div style="font-weight:700;margin-bottom:4px">' + esc(idItem[3]) + '</div>' +
+            '<div class="hint" style="font-size:12.5px;margin-bottom:6px">💡 ' + esc(idItem[4]) + '</div>' +
+            '<p style="font-size:13px;margin:0;background:var(--card);padding:8px;border-radius:8px;border:1px solid var(--line)">“' + esc(idItem[5]) + '”</p>' +
+          '</div>' +
+          '<div class="row between" style="margin-top:10px">' +
+            '<button class="btn ghost sm" onclick="speak(\'' + esc(idItem[5]).replace(/'/g,"\\'") + '\')">🔊 Nghe mẫu</button>' +
+            '<button class="btn sm ' + (D.knownIdioms[idItem[0]]?"ok":"alt") + '" data-imark="' + esc(idItem[0]) + '">' + (D.knownIdioms[idItem[0]]?"✓ Đã thuộc":"Đánh dấu thuộc") + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join("") + '</div>';
+  } else if(iMode === "quiz" && filtered.length >= 4){
+    var qIdm = filtered[iIdx % filtered.length];
+    var opts = [qIdm[3]];
+    while(opts.length < 4){
+      var cand = IDIOMS_BANK[Math.floor(Math.random()*IDIOMS_BANK.length)][3];
+      if(opts.indexOf(cand) === -1) opts.push(cand);
+    }
+    opts.sort(function(){ return Math.random() - 0.5; });
+    html += '<div style="background:var(--bg);padding:20px;border-radius:14px;border:1px solid var(--line)">' +
+      '<span class="lvl-badge ' + lvlBadgeClass(qIdm[1]) + '">Band ' + qIdm[1] + '</span>' +
+      '<h3 style="margin:10px 0">Thành ngữ “<span style="color:var(--acc)">' + esc(qIdm[0]) + '</span>” mang ý nghĩa nào sau đây?</h3>' +
+      opts.map(function(o){
+        return '<button class="mcq-opt" data-iqopt="' + esc(o) + '" data-iqans="' + esc(qIdm[3]) + '">' + esc(o) + '</button>';
+      }).join("") +
+      '<div id="iqFb" style="margin-top:12px"></div>' +
+    '</div>';
+  }
+
+  $("#viBody").innerHTML = html;
+  document.querySelectorAll("[data-ilv]").forEach(function(b){ b.onclick = function(){ iLevel = b.dataset.ilv; iIdx = 0; iFlip = false; renderIdiomsSection(); }; });
+  document.querySelectorAll("[data-imd]").forEach(function(b){ b.onclick = function(){ iMode = b.dataset.imd; renderIdiomsSection(); }; });
+  if($("#iCard")) $("#iCard").onclick = function(){ iFlip = !iFlip; this.classList.toggle("flipped", iFlip); };
+  if($("#isBtn")) $("#isBtn").onclick = function(){ speak(filtered[iIdx][5]); };
+  if($("#ipBtn")) $("#ipBtn").onclick = function(){ iIdx = (iIdx-1+filtered.length)%filtered.length; iFlip = false; renderIdiomsSection(); };
+  if($("#inBtn")) $("#inBtn").onclick = function(){ delete D.knownIdioms[filtered[iIdx][0]]; saveD(); iIdx = (iIdx+1)%filtered.length; iFlip = false; renderIdiomsSection(); };
+  if($("#iyBtn")) $("#iyBtn").onclick = function(){
+    if(!D.knownIdioms[filtered[iIdx][0]]) addXP(20, "Thuộc Idiom '" + filtered[iIdx][0] + "'");
+    D.knownIdioms[filtered[iIdx][0]] = 1; saveD(); iIdx = (iIdx+1)%filtered.length; iFlip = false; renderIdiomsSection();
+  };
+  if($("#iSrchIn")) $("#iSrchIn").oninput = function(){ iSearch = this.value; renderIdiomsSection(); $("#iSrchIn").focus(); };
+  document.querySelectorAll("[data-imark]").forEach(function(b){ b.onclick = function(){
+    var idm = b.dataset.imark;
+    if(D.knownIdioms[idm]) delete D.knownIdioms[idm]; else { D.knownIdioms[idm] = 1; addXP(20, "Thuộc Idiom '" + idm + "'"); }
+    saveD(); renderIdiomsSection();
+  }; });
+  document.querySelectorAll("[data-iqopt]").forEach(function(b){ b.onclick = function(){
+    var ok = b.dataset.iqopt === b.dataset.iqans;
+    $("#iqFb").innerHTML = ok
+      ? '<span class="good">✅ Tuyệt vời! (+25 XP)</span> <button class="btn sm" id="iqNext" style="margin-left:8px">Câu tiếp →</button>'
+      : '<span class="low">❌ Chưa đúng! Đáp án: ' + esc(b.dataset.iqans) + '</span> <button class="btn sm" id="iqNext" style="margin-left:8px">Câu tiếp →</button>';
+    if(ok) addXP(25, "Đúng Quiz Idioms!");
+    $("#iqNext").onclick = function(){ iIdx++; renderIdiomsSection(); };
+  }; });
+}
+
+function fmt(s){ var m = Math.floor(s/60), r = s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+function speak(t, rate){ try{ var u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = rate||.92; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} }
+
+renderAll();
+</script>
+</body>
+</html>
