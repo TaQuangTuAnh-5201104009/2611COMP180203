@@ -2,7 +2,7 @@
   "name": "HSK Master - 汉语水平考试全能备考系统",
   "short_name": "HSK Master",
   "description": "系统集成900个HSK核心词汇、50个高频成语及2400道听说读写专项训练题",
-  "start_url": "./HSK_Master.html",
+  "start_url": "./hsk_master.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
