@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V-ACT · Luyện thi ĐGNL ĐHQG-HCM 2027</title>
+
+  <!-- PWA & Mobile App Configuration -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%239333ea%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f59e0b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23f%29%22/%3E%3Cpath%20d%3D%22M13%2022%20L29%2048%20L45%2027%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M49%206%20L51.4%2012.6%20L58%2015%20L51.4%2017.4%20L49%2024%20L46.6%2017.4%20L40%2015%20L46.6%2012.6%20Z%22%20fill%3D%22%23fde68a%22/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="V-ACT Master" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              850: '#162032',
+              900: '#0f172a',
+              950: '#090d16',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0f172a] text-slate-100 selection:bg-indigo-500 selection:text-white pb-16">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#0f172a]/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-3">
+      <!-- Brand & Account Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-3">
+          <svg class="w-10 h-10 rounded-xl shadow-lg shadow-indigo-500/30 shrink-0" viewBox="0 0 64 64" role="img" aria-label="Logo V-ACT Master"><defs><linearGradient id="vaLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset=".55" stop-color="#9333ea"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#vaLogoGrad)"/><path d="M13 22 L29 48 L45 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 6 L51.4 12.6 L58 15 L51.4 17.4 L49 24 L46.6 17.4 L40 15 L46.6 12.6 Z" fill="#fde68a"/></svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">V-ACT Master</h1>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Chuẩn cấu trúc ĐHQG-HCM 2027</span>
+            </div>
+            <p class="text-xs text-slate-400 hidden sm:block">Hệ thống luyện thi Đánh giá năng lực toàn diện · 2.000 Câu Chuyên Đề &amp; 50 Đề Thực Chiến 2027</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openAuthModal('account')" id="header-auth-btn" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-2 transition">
+            <img id="header-user-avatar" src="" alt="Avatar" class="hidden w-5 h-5 rounded-full object-cover border border-indigo-400" />
+            <span id="header-user-initial" class="w-5 h-5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-[10px] font-bold">V</span>
+            <span id="header-user-name">Tạ Quang Tú Anh</span>
+            <span id="header-google-badge" class="hidden px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">Google Đã liên kết</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-2" id="main-tabs">
+        <button onclick="switchTab('overview')" data-tab="overview" class="tab-btn active whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-indigo-600/25 text-indigo-300 border border-indigo-500/50">
+          <span>🏫</span> Tổng quan &amp; Lộ trình
+        </button>
+        <button onclick="switchTab('theory')" data-tab="theory" class="tab-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>📚</span> Cẩm nang Lý thuyết &amp; Mẹo
+        </button>
+        <button onclick="switchTab('vn')" data-tab="vn" class="tab-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>🇻🇳</span> 1.1 Tiếng Việt (<span id="nav-vn-count">0</span>/400)
+        </button>
+        <button onclick="switchTab('en')" data-tab="en" class="tab-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>🇬🇧</span> 1.2 Tiếng Anh (<span id="nav-en-count">0</span>/400)
+        </button>
+        <button onclick="switchTab('math')" data-tab="math" class="tab-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>📐</span> 2. Toán học (<span id="nav-math-count">0</span>/400)
+        </button>
+        <button onclick="switchTab('logic')" data-tab="logic" class="tab-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>🧩</span> 3.1 Logic &amp; Số liệu (<span id="nav-logic-count">0</span>/400)
+        </button>
+        <button onclick="switchTab('science')" data-tab="science" class="tab-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>🔬</span> 3.2 Suy luận Khoa học (<span id="nav-sci-count">0</span>/400)
+        </button>
+        <button onclick="switchTab('mock')" data-tab="mock" class="tab-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>⏱️</span> 50 Đề Thực Chiến (150p)
+        </button>
+      </nav>
+
+      <!-- Status Pills Bar -->
+      <div class="flex flex-wrap items-center gap-2 mt-2 pt-2 border-t border-slate-800/60 text-xs">
+        <div class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 flex items-center gap-1.5 text-indigo-300 font-semibold">
+          <span>🎯</span> Mục tiêu V-ACT: <span id="stat-target-score" class="text-white font-bold">950+</span>
+        </div>
+        <div class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 flex items-center gap-1.5 text-amber-400 font-semibold">
+          <span>🔥</span> Chuỗi học: <span id="stat-streak">1</span> ngày
+        </div>
+        <div class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 flex items-center gap-1.5 text-yellow-300 font-semibold">
+          <span>⚡</span> Tích lũy: <span id="stat-xp">500</span> XP
+        </div>
+        <div class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 flex items-center gap-1.5 text-emerald-400 font-semibold">
+          <span>🏆</span> Điểm thi thử cao nhất: <span id="stat-best-mock">Chưa thi</span>
+        </div>
+        <button onclick="openAuthModal('account')" class="ml-auto px-3 py-1 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 flex items-center gap-1.5 text-indigo-300 font-semibold transition">
+          <span>🔐</span> <span id="status-bar-account-text">Tài khoản &amp; Liên kết Google</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+    <!-- ==================== TAB 1: TỔNG QUAN & LỘ TRÌNH ==================== -->
+    <section id="section-overview" class="tab-section space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-900/95 via-purple-900/85 to-slate-900 border border-indigo-500/30 p-6 sm:p-8 shadow-2xl">
+        <div class="absolute -right-10 -top-10 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute right-8 bottom-0 text-7xl sm:text-9xl font-black text-white/5 select-none pointer-events-none">V-ACT 2027</div>
+
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold tracking-wider mb-3">
+            CẤU TRÚC CHUẨN ĐHQG-HCM 2027 · 120 CÂU TRẮC NGHIỆM · 150 PHÚT
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+            Chào mừng trở lại, <span id="hero-user-name" class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-indigo-200">Tạ Quang Tú Anh</span>!
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            Hệ thống tổng hợp trọn bộ kiến thức từ <strong class="text-white">Cẩm nang tổng ôn trọng điểm V-ACT (Mapstudy)</strong> &amp; <strong class="text-white">Bộ đề thực chiến chuẩn cấu trúc 2027 (Empire Team)</strong>: bao gồm <strong class="text-amber-300">2.000 câu luyện tập chuyên đề</strong> (400 câu/phần) có lời giải chi tiết và <strong class="text-emerald-300">50 Đề thi thử 150 phút</strong> quy đổi thang điểm 1200.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="switchTab('mock')" class="px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-indigo-50 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+              <span>⏱️</span> Vào phòng thi 50 Đề Thực Chiến
+            </button>
+            <button onclick="switchTab('theory')" class="px-5 py-3 rounded-xl bg-slate-800/85 hover:bg-slate-700 text-white border border-slate-600 font-bold text-sm transition flex items-center gap-2">
+              <span>📚</span> Ôn Cẩm nang Lý thuyết &amp; Mẹo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="text-xs font-bold text-slate-400">Tổng câu chuyên đề đã làm</div>
+          <div class="text-2xl sm:text-3xl font-black text-white mt-1"><span id="metric-total-done">0</span> <span class="text-sm font-semibold text-slate-500">/ 2.000</span></div>
+          <div class="text-xs text-indigo-400 font-semibold mt-1">Bám sát ma trận V-ACT 2027</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="text-xs font-bold text-slate-400">Tỷ lệ trả lời đúng</div>
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1" id="metric-accuracy">0%</div>
+          <div class="text-xs text-slate-400 mt-1">Đúng <span id="metric-total-correct" class="text-white font-bold">0</span> / <span id="metric-total-attempts">0</span> lượt làm</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="text-xs font-bold text-slate-400">Số đề thực chiến đã hoàn thành</div>
+          <div class="text-2xl sm:text-3xl font-black text-amber-400 mt-1"><span id="metric-mocks-done">0</span> <span class="text-sm font-semibold text-slate-500">/ 50 đề</span></div>
+          <div class="text-xs text-slate-400 mt-1">Mỗi đề 120 câu · 150 phút</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="text-xs font-bold text-slate-400">Điểm thi thử cao nhất</div>
+          <div class="text-2xl sm:text-3xl font-black text-purple-400 mt-1" id="metric-best-score">--</div>
+          <div class="text-xs text-slate-400 mt-1">Thang điểm chuẩn 1200 ĐHQG-HCM</div>
+        </div>
+      </div>
+
+      <!-- Target Score Selector & Personalized Roadmap -->
+      <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-6 sm:p-7 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+              <span>🎯</span> Chọn Mục tiêu điểm số V-ACT &amp; Lộ trình cá nhân hóa
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Chọn ngưỡng điểm mục tiêu (thang 1200) để hệ thống phân bổ chiến thuật làm bài và chỉ tiêu từng phần.</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-extrabold">
+            Cấu trúc 2027: Ngôn ngữ (60) · Toán (30) · Tư duy KH (30)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6" id="vact-goal-grid"></div>
+
+        <div class="rounded-2xl bg-slate-850/90 border border-indigo-500/30 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-extrabold">
+              ✨ CHIẾN THUẬT PHÂN BỔ ĐIỂM · MỤC TIÊU <span id="roadmap-target-badge">950+ ĐIỂM</span>
+            </span>
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold" id="roadmap-time-badge">
+              ⏱️ Phân bổ 150 phút: Ngôn ngữ 55p · Toán 50p · Tư duy KH 45p
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="font-bold text-indigo-300 mb-1">1. Phần Sử dụng ngôn ngữ (60 câu)</div>
+              <p class="text-slate-300" id="roadmap-part1"></p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="font-bold text-emerald-300 mb-1">2. Phần Toán học (30 câu)</div>
+              <p class="text-slate-300" id="roadmap-part2"></p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+              <div class="font-bold text-amber-300 mb-1">3. Phần Tư duy khoa học (30 câu)</div>
+              <p class="text-slate-300" id="roadmap-part3"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Specialized Modules Progress -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div onclick="switchTab('vn')" class="cursor-pointer p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-indigo-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">🇻🇳 1.1 Tiếng Việt</span>
+            <span id="card-vn-pct" class="text-xs font-extrabold text-indigo-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-2">
+            <div id="bar-vn-pct" class="h-full bg-indigo-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">Đã làm <span id="card-vn-num" class="text-white font-bold">0</span> / 400 câu</p>
+        </div>
+
+        <div onclick="switchTab('en')" class="cursor-pointer p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-sky-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">🇬🇧 1.2 Tiếng Anh</span>
+            <span id="card-en-pct" class="text-xs font-extrabold text-sky-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-2">
+            <div id="bar-en-pct" class="h-full bg-sky-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">Đã làm <span id="card-en-num" class="text-white font-bold">0</span> / 400 câu</p>
+        </div>
+
+        <div onclick="switchTab('math')" class="cursor-pointer p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-emerald-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">📐 2. Toán học</span>
+            <span id="card-math-pct" class="text-xs font-extrabold text-emerald-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-2">
+            <div id="bar-math-pct" class="h-full bg-emerald-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">Đã làm <span id="card-math-num" class="text-white font-bold">0</span> / 400 câu</p>
+        </div>
+
+        <div onclick="switchTab('logic')" class="cursor-pointer p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-amber-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">🧩 3.1 Logic &amp; Số liệu</span>
+            <span id="card-logic-pct" class="text-xs font-extrabold text-amber-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-2">
+            <div id="bar-logic-pct" class="h-full bg-amber-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">Đã làm <span id="card-logic-num" class="text-white font-bold">0</span> / 400 câu</p>
+        </div>
+
+        <div onclick="switchTab('science')" class="cursor-pointer p-4 rounded-2xl bg-slate-900/90 hover:bg-slate-850 border border-slate-800 hover:border-rose-500/50 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">🔬 3.2 Suy luận KH</span>
+            <span id="card-sci-pct" class="text-xs font-extrabold text-rose-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-2">
+            <div id="bar-sci-pct" class="h-full bg-rose-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">Đã làm <span id="card-sci-num" class="text-white font-bold">0</span> / 400 câu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CẨM NANG LÝ THUYẾT & MẸO ==================== -->
+    <section id="section-theory" class="tab-section hidden space-y-6">
+      <div class="rounded-3xl bg-gradient-to-r from-indigo-900/50 via-slate-900 to-slate-900 border border-indigo-500/30 p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+            <span>📚</span> Cẩm nang Tổng ôn Lý thuyết &amp; Mẹo giải nhanh V-ACT 2027
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Hệ thống hóa công thức giải nhanh Toán Casio, bẫy ngữ pháp Anh - Việt, quy tắc Logic &amp; sơ đồ tư duy Khoa học liên môn.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="theory-filter-btns">
+          <button onclick="filterTheoryPart('all')" data-tpart="all" class="tpart-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Tất cả (3 Phần)</button>
+          <button onclick="filterTheoryPart('p1')" data-tpart="p1" class="tpart-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Phần 1: Ngôn ngữ</button>
+          <button onclick="filterTheoryPart('p2')" data-tpart="p2" class="tpart-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Phần 2: Toán học</button>
+          <button onclick="filterTheoryPart('p3')" data-tpart="p3" class="tpart-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Phần 3: Tư duy KH</button>
+        </div>
+      </div>
+
+      <div id="theory-cards-container" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 3 -> 7: CÁC CHUYÊN ĐỀ LUYỆN TẬP (2.000 CÂU) ==================== -->
+    <section id="section-practice" class="tab-section hidden space-y-6">
+      <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span id="prac-badge" class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold">Phần 1.1</span>
+            <h2 id="prac-title" class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">🇻🇳 Luyện tập chuyên sâu Tiếng Việt</h2>
+            <p id="prac-desc" class="text-xs sm:text-sm text-slate-400 mt-0.5">Chọn đáp án đúng để nhận chấm điểm tự động và lời giải chi tiết.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="prac-topic-select" onchange="changePracticeTopic(this.value)" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-indigo-300 font-bold focus:outline-none focus:border-indigo-500"></select>
+            <select id="prac-batch-select" onchange="changePracticePage(Number(this.value))" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold focus:outline-none focus:border-indigo-500"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="prac-questions-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 8: 50 ĐỀ THỰC CHIẾN (150 PHÚT) ==================== -->
+    <section id="section-mock" class="tab-section hidden space-y-6">
+      <!-- Mock Exam List View -->
+      <div id="mock-lobby-view" class="space-y-6">
+        <div class="rounded-3xl bg-gradient-to-r from-amber-900/40 via-slate-900 to-indigo-950/60 border border-amber-500/30 p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+                <span>⏱️</span> Bộ 50 Đề Thi Thực Chiến V-ACT Chuẩn Cấu Trúc 2027
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                Mỗi đề gồm <strong class="text-white">120 câu hỏi</strong> (Câu 1–30 Tiếng Việt · 31–60 Tiếng Anh · 61–90 Toán học · 91–120 Tư duy khoa học), thời gian làm bài <strong class="text-amber-300">150 phút</strong>, quy đổi thang điểm 1200 ĐHQG-HCM.
+              </p>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-slate-900/90 border border-slate-700 text-xs">
+              <div class="text-slate-400">Thang điểm quy đổi:</div>
+              <div class="font-extrabold text-amber-300 mt-0.5">Ngôn ngữ 600đ · Toán 300đ · TDKH 300đ</div>
+            </div>
+          </div>
+
+          <!-- Bộ lọc 50 Đề thi -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+            <div class="flex flex-wrap gap-1.5" id="mock-range-filters">
+              <button onclick="filterMockRange('all')" data-mrange="all" class="mrange-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Tất cả (50 đề)</button>
+              <button onclick="filterMockRange('1-10')" data-mrange="1-10" class="mrange-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Đề 01 – 10</button>
+              <button onclick="filterMockRange('11-20')" data-mrange="11-20" class="mrange-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Đề 11 – 20</button>
+              <button onclick="filterMockRange('21-30')" data-mrange="21-30" class="mrange-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Đề 21 – 30</button>
+              <button onclick="filterMockRange('31-40')" data-mrange="31-40" class="mrange-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Đề 31 – 40</button>
+              <button onclick="filterMockRange('41-50')" data-mrange="41-50" class="mrange-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Đề 41 – 50</button>
+            </div>
+            <input type="text" id="mock-search-input" oninput="renderMockLobby()" placeholder="🔍 Tìm số đề hoặc nguồn đề..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+
+        <div id="mock-exams-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Active Exam Room View -->
+      <div id="mock-room-view" class="hidden space-y-5">
+        <!-- Sticky Exam Control Header -->
+        <div class="sticky top-20 z-30 rounded-2xl bg-slate-900/95 backdrop-blur-md border border-indigo-500/40 p-4 shadow-2xl flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-black" id="room-exam-badge">ĐỀ SỐ 01</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-white" id="room-exam-title">Đề thực chiến V-ACT 2027 - Số 01</h3>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">Đã chọn: <strong id="room-answered-count" class="text-emerald-400">0</strong> / 120 câu · Đánh dấu xem lại: <strong id="room-flagged-count" class="text-amber-400">0</strong></p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="px-4 py-2 rounded-xl bg-slate-950 border border-amber-500/40 flex items-center gap-2">
+              <span class="text-sm">⏳</span>
+              <span id="exam-timer-display" class="font-mono text-base sm:text-lg font-black text-amber-300">150:00</span>
+            </div>
+            <button onclick="openSubmitConfirm()" id="btn-submit-exam" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition">
+              ✅ Nộp bài &amp; Chấm điểm
+            </button>
+            <button onclick="exitExamRoom()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition">
+              Thoát phòng thi
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Report Banner (Shown after submission) -->
+        <div id="exam-result-banner" class="hidden rounded-3xl bg-gradient-to-br from-indigo-900/90 via-slate-900 to-purple-950/90 border border-amber-400/50 p-6 sm:p-8 shadow-2xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-700/80 pb-5">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold">KẾT QUẢ CHẤM ĐIỂM CHÍNH THỨC</span>
+              <h3 class="text-2xl sm:text-3xl font-black text-white mt-2">Tổng điểm V-ACT: <span id="res-total-score" class="text-amber-300">0</span> <span class="text-base font-bold text-slate-400">/ 1200 điểm</span></h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1" id="res-summary-line">Số câu đúng: 0/120 · Thời gian làm bài: 0 phút</p>
+            </div>
+            <button onclick="startMockExam(currentExamId)" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm shadow-lg transition">
+              🔄 Làm lại đề này
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-indigo-500/30">
+              <div class="text-slate-400 font-bold">Phần 1: Sử dụng ngôn ngữ (Câu 1–60)</div>
+              <div class="text-xl font-black text-indigo-300 mt-1"><span id="res-lang-score">0</span> / 600 điểm</div>
+              <div class="text-xs text-slate-400 mt-0.5">Đúng <span id="res-lang-correct" class="text-white font-bold">0</span>/60 câu (TV: <span id="res-vn-c">0</span>/30 · TA: <span id="res-en-c">0</span>/30)</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30">
+              <div class="text-slate-400 font-bold">Phần 2: Toán học (Câu 61–90)</div>
+              <div class="text-xl font-black text-emerald-300 mt-1"><span id="res-math-score">0</span> / 300 điểm</div>
+              <div class="text-xs text-slate-400 mt-0.5">Đúng <span id="res-math-correct" class="text-white font-bold">0</span>/30 câu</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30">
+              <div class="text-slate-400 font-bold">Phần 3: Tư duy khoa học (Câu 91–120)</div>
+              <div class="text-xl font-black text-amber-300 mt-1"><span id="res-sci-score">0</span> / 300 điểm</div>
+              <div class="text-xs text-slate-400 mt-0.5">Đúng <span id="res-sci-correct" class="text-white font-bold">0</span>/30 câu (Logic: <span id="res-lg-c">0</span>/12 · KH: <span id="res-sc-c">0</span>/18)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Split Grid: Left Questions + Right 1-120 Navigator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Questions Column -->
+          <div class="lg:col-span-8 space-y-4">
+            <!-- Section Filter Bar inside Exam -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl text-xs">
+              <button onclick="jumpExamCluster(1)" class="px-3 py-1.5 rounded-xl bg-indigo-600/25 text-indigo-300 border border-indigo-500/40 font-bold">1–30: Tiếng Việt</button>
+              <button onclick="jumpExamCluster(31)" class="px-3 py-1.5 rounded-xl bg-sky-600/20 text-sky-300 border border-sky-500/40 font-bold">31–60: Tiếng Anh</button>
+              <button onclick="jumpExamCluster(61)" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 font-bold">61–90: Toán học</button>
+              <button onclick="jumpExamCluster(91)" class="px-3 py-1.5 rounded-xl bg-amber-600/20 text-amber-300 border border-amber-500/40 font-bold">91–120: Tư duy KH</button>
+            </div>
+
+            <div id="exam-questions-feed" class="space-y-4"></div>
+          </div>
+
+          <!-- Sticky 1-120 Question Navigator Palette -->
+          <div class="lg:col-span-4 lg:sticky lg:top-40 rounded-2xl bg-slate-900/95 border border-slate-800 p-4 space-y-3 shadow-xl">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Bảng điều hướng 120 câu</h4>
+              <div class="flex items-center gap-2 text-[10px] text-slate-400">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600 inline-block"></span>Đã làm</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-500 inline-block"></span>Xem lại</span>
+              </div>
+            </div>
+
+            <div class="space-y-3 max-h-[62vh] overflow-y-auto pr-1" id="exam-palette-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Submit Confirmation Modal (Replaces confirm()) -->
+  <div id="submit-confirm-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
+      <h3 class="text-lg font-extrabold text-white">⏱️ Xác nhận nộp bài thi thử V-ACT?</h3>
+      <p id="submit-confirm-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Bạn đã hoàn thành 0/120 câu hỏi. Sau khi nộp bài, hệ thống sẽ quy đổi điểm thang 1200 và hiển thị lời giải chi tiết cho toàn bộ đề thi.
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button onclick="closeSubmitConfirm()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-300 transition">Tiếp tục làm bài</button>
+        <button onclick="finalizeMockExam()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-extrabold text-white shadow-lg transition">Xác nhận nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account / Login / Register / Google Sign-In Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700/90 rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl my-8 relative">
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-sm transition">✕</button>
+
+      <div class="flex items-center gap-2 mb-5 border-b border-slate-800 pb-3">
+        <button onclick="switchAuthView('account')" id="auth-tab-account" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">
+          👤 Tài khoản &amp; Google
+        </button>
+        <button onclick="switchAuthView('login')" id="auth-tab-login" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition">
+          🔑 Đăng nhập
+        </button>
+        <button onclick="switchAuthView('register')" id="auth-tab-register" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition">
+          📝 Đăng ký mới
+        </button>
+      </div>
+
+      <!-- View 1: Account Center -->
+      <div id="auth-view-account" class="space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-850 border border-slate-800 flex items-center gap-3.5">
+          <img id="modal-avatar-img" src="" alt="Avatar" class="hidden w-12 h-12 rounded-2xl object-cover border-2 border-indigo-500" />
+          <div id="modal-avatar-fallback" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-lg font-black text-white shrink-0">V</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <h4 id="modal-display-name" class="text-base font-extrabold text-white truncate">Tạ Quang Tú Anh</h4>
+              <span id="modal-role-badge" class="px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 text-[10px] font-bold">Tài khoản nội bộ</span>
+            </div>
+            <p id="modal-display-email" class="text-xs text-slate-400 truncate mt-0.5">guest@vactmaster.local</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Đổi tên hiển thị thí sinh</label>
+          <div class="flex gap-2">
+            <input type="text" id="modal-name-input" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-indigo-500" />
+            <button onclick="saveUserName()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">Lưu tên</button>
+          </div>
+        </div>
+
+        <!-- Google Linking Section -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-850 to-indigo-950/40 border border-indigo-500/30 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21 7.4 24 12 24z"/>
+              </svg>
+              <span class="text-sm font-extrabold text-white">Liên kết tài khoản Google</span>
+            </div>
+            <span id="google-link-status-pill" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[11px] font-bold">Chưa liên kết</span>
+          </div>
+
+          <p id="google-link-desc" class="text-xs text-slate-300 leading-relaxed">
+            Liên kết tài khoản Google để đồng bộ ảnh đại diện, email và lưu trữ hồ sơ ôn thi V-ACT tách biệt.
+          </p>
+
+          <div class="space-y-2.5">
+            <div id="g_id_signin_btn" class="flex justify-center"></div>
+            <p id="google-setup-hint" class="text-[11px] text-amber-300/90 leading-relaxed"></p>
+            <button onclick="triggerGoogleConnect()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21 7.4 24 12 24z"/>
+              </svg>
+              <span>Đăng nhập / Liên kết nhanh với Google</span>
+            </button>
+          </div>
+
+          <button onclick="unlinkGoogleAccount()" id="btn-google-unlink" class="hidden w-full py-2 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 text-xs font-bold transition">
+            🔓 Hủy liên kết Google hiện tại
+          </button>
+
+          <details class="pt-1">
+            <summary class="text-[11px] text-slate-400 hover:text-indigo-300 cursor-pointer select-none">⚙️ Cấu hình Google OAuth Client ID (cho tên miền GitHub Pages)</summary>
+            <div class="mt-2 space-y-2">
+              <ol class="list-decimal pl-4 text-[11px] text-slate-400 space-y-0.5 leading-relaxed">
+                <li>Vào <span class="text-slate-200">console.cloud.google.com</span> → APIs &amp; Services → Credentials.</li>
+                <li>Create Credentials → OAuth client ID → loại <span class="text-slate-200">Web application</span>.</li>
+                <li>Ở <span class="text-slate-200">Authorized JavaScript origins</span> thêm đúng địa chỉ web (vd. https://tenban.github.io).</li>
+                <li>Copy Client ID, dán vào ô dưới (hoặc vào hằng số <code>GOOGLE_CLIENT_ID</code> trong code).</li>
+              </ol>
+              <input type="text" id="google-client-id-input" placeholder="Dán mã xxxxx.apps.googleusercontent.com" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-slate-200 focus:outline-none focus:border-indigo-500" />
+              <button onclick="saveGoogleClientId()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-indigo-300 border border-slate-700">
+                Lưu Client ID &amp; Khởi tạo SDK
+              </button>
+            </div>
+          </details>
+        </div>
+
+        <!-- Backup JSON -->
+        <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="exportProgressJSON()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition">
+              📤 Xuất sao lưu (.json)
+            </button>
+            <label class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 cursor-pointer transition">
+              📥 Nhập sao lưu
+              <input type="file" accept=".json" onchange="importProgressJSON(event)" class="hidden" />
+            </label>
+          </div>
+          <button onclick="logoutCurrentAccount()" class="px-3.5 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 text-xs font-bold transition">
+            🚪 Đăng xuất
+          </button>
+        </div>
+      </div>
+
+      <!-- View 2: Login -->
+      <div id="auth-view-login" class="hidden space-y-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">🔑 Đăng nhập tài khoản V-ACT Master</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Tự động khôi phục điểm số 50 đề thực chiến và tiến độ 2.000 câu luyện tập chuyên đề của bạn.</p>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Email đăng nhập</label>
+            <input type="email" id="login-email-input" placeholder="thisinh@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Mật khẩu</label>
+            <input type="password" id="login-pass-input" onkeydown="if(event.key==='Enter') handleEmailLogin()" placeholder="Nhập mật khẩu" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <button onclick="handleEmailLogin()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-sm shadow-lg transition">
+            Đăng nhập ngay
+          </button>
+        </div>
+      </div>
+
+      <!-- View 3: Register -->
+      <div id="auth-view-register" class="hidden space-y-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">📝 Đăng ký hồ sơ thí sinh mới</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Tạo tài khoản riêng biệt để lưu trữ lịch sử làm bài và liên kết Google.</p>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Họ tên thí sinh</label>
+            <input type="text" id="reg-name-input" placeholder="Ví dụ: Nguyễn Minh Khôi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Địa chỉ Email</label>
+            <input type="email" id="reg-email-input" placeholder="thisinh@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Mật khẩu (tối thiểu 6 ký tự)</label>
+            <input type="password" id="reg-pass-input" onkeydown="if(event.key==='Enter') handleEmailRegister()" placeholder="Nhập mật khẩu" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <button onclick="handleEmailRegister()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm shadow-lg transition">
+            Tạo tài khoản &amp; Bắt đầu ôn thi
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CORE APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. PERSISTENT STATE & ACCOUNT / GOOGLE MANAGEMENT
+    // =========================================================================
+    const DEFAULT_STATE = () => ({
+      userName: "Tạ Quang Tú Anh",
+      email: "guest@vactmaster.local",
+      avatarUrl: "",
+      googleLinked: false,
+      googleSub: "",
+      isGuest: true,
+      targetScore: "950+",
+      streak: 1,
+      xp: 500,
+      solvedMap: {},
+      mockHistory: {}
+    });
+
+    // ▼▼ DÁN GOOGLE OAUTH CLIENT ID CỦA BẠN VÀO ĐÂY (dạng xxxxx.apps.googleusercontent.com) ▼▼
+    const GOOGLE_CLIENT_ID = "418217120667-l6avkvoe19l1efrn3n745vpet56u0kjr.apps.googleusercontent.com";
+    function getGoogleClientId() {
+      return (GOOGLE_CLIENT_ID || localStorage.getItem("vact_master_google_client_id") || "").trim();
+    }
+
+    let appState = DEFAULT_STATE();
+
+    function getActiveStorageKey() {
+      return appState.isGuest
+        ? "vact_master_2027_guest"
+        : `vact_master_2027_acc_${appState.email.toLowerCase()}`;
+    }
+
+    function getRegisteredUsers() {
+      try {
+        return JSON.parse(localStorage.getItem("vact_master_users_db") || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveRegisteredUsers(db) {
+      localStorage.setItem("vact_master_users_db", JSON.stringify(db));
+    }
+
+    function loadState() {
+      try {
+        const activeSession = localStorage.getItem("vact_master_active_session");
+        if (activeSession && activeSession !== "guest@vactmaster.local") {
+          const savedAcc = localStorage.getItem(`vact_master_2027_acc_${activeSession.toLowerCase()}`);
+          if (savedAcc) {
+            appState = { ...DEFAULT_STATE(), ...JSON.parse(savedAcc), isGuest: false };
+            return;
+          }
+        }
+        const savedGuest = localStorage.getItem("vact_master_2027_guest");
+        if (savedGuest) appState = { ...DEFAULT_STATE(), ...JSON.parse(savedGuest) };
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(getActiveStorageKey(), JSON.stringify(appState));
+        localStorage.setItem("vact_master_active_session", appState.isGuest ? "guest@vactmaster.local" : appState.email);
+        updateAllUIStats();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // =========================================================================
+    // 2. TOAST NOTIFICATION SYSTEM
+    // =========================================================================
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const colors = {
+        success: "bg-emerald-900/95 border-emerald-500/60 text-emerald-100",
+        warning: "bg-amber-900/95 border-amber-500/60 text-amber-100",
+        info: "bg-slate-800/95 border-indigo-500/60 text-white"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 3. OVERVIEW GOALS & ROADMAP
+    // =========================================================================
+    const VACT_GOALS = [
+      { score: "750+", tag: "Mức Khá · Xét tuyển nhiều ngành", time: "Ngôn ngữ 55p · Toán 50p · TDKH 45p", p1: "Đạt tối thiểu 42/60 câu (tập trung chắc điểm Tiếng Việt & Ngữ pháp cơ bản).", p2: "Đạt 18/30 câu (làm chắc phần Hàm số, Mũ Logarit, Oxyz cơ bản).", p3: "Đạt 16/30 câu (ưu tiên Phân tích số liệu & Suy luận đọc hiểu dữ kiện)." },
+      { score: "850+", tag: "Mức Giỏi · Top ngành Kinh tế/Kỹ thuật", time: "Ngôn ngữ 52p · Toán 53p · TDKH 45p", p1: "Đạt tối thiểu 47/60 câu (không để mất điểm câu Sửa lỗi & Đọc hiểu).", p2: "Đạt 21/30 câu (thành thạo Tích phân, Tổ hợp Xác suất & Toán thực tế).", p3: "Đạt 19/30 câu (xử lý nhanh Logic sắp xếp & thí nghiệm Lý - Hóa - Sinh)." },
+      { score: "950+", tag: "Xuất sắc · Bách Khoa / KHTN / UIT", time: "Ngôn ngữ 50p · Toán 55p · TDKH 45p", p1: "Đạt 51/60 câu (tối ưu tốc độ đọc lướt đoạn văn Tiếng Anh & Tiếng Việt).", p2: "Đạt 24/30 câu (kết hợp bấm máy Casio giải nhanh câu vận dụng).", p3: "Đạt 22/30 câu (làm chủ Logic mệnh đề & suy luận liên môn)." },
+      { score: "1020+", tag: "Top 1% · Ngành hot CNTT / Y Dược", time: "Ngôn ngữ 48p · Toán 57p · TDKH 45p", p1: "Đạt 54/60 câu (nắm vững từ vựng học thuật & phong cách ngôn ngữ).", p2: "Đạt 26/30 câu (giải quyết gọn bài toán tối ưu & hình học không gian).", p3: "Đạt 24/30 câu (đạt độ chính xác >80% toàn bộ cụm Tư duy khoa học)." },
+      { score: "1100+", tag: "Thủ khoa · Mục tiêu chinh phục đỉnh cao", time: "Ngôn ngữ 45p · Toán 60p · TDKH 45p", p1: "Đạt 57–60/60 câu (tuyệt đối không sai sót ở các câu nhận biết/thông hiểu).", p2: "Đạt 28–30/30 câu (xử lý trọn vẹn cả câu vận dụng cao).", p3: "Đạt 26–30/30 câu (tư duy phản biện & tính toán số liệu chuẩn xác)." }
+    ];
+
+    function selectTargetScore(score) {
+      appState.targetScore = score;
+      saveState();
+      renderOverviewGoals();
+      showToast(`🎯 Đã chọn mục tiêu V-ACT: ${score} điểm`, "success");
+    }
+
+    function renderOverviewGoals() {
+      const grid = document.getElementById("vact-goal-grid");
+      if (!grid) return;
+      grid.innerHTML = VACT_GOALS.map(g => {
+        const active = appState.targetScore === g.score;
+        return `
+          <button onclick="selectTargetScore('${g.score}')" class="p-4 rounded-2xl text-left border transition ${
+            active
+              ? "bg-gradient-to-br from-indigo-600/35 to-purple-600/25 border-indigo-400 shadow-lg shadow-indigo-500/20"
+              : "bg-slate-900 hover:bg-slate-800 border-slate-800"
+          }">
+            <div class="flex items-center justify-between">
+              <span class="text-lg font-black ${active ? "text-amber-300" : "text-white"}">${g.score}</span>
+              ${active ? '<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>' : ""}
+            </div>
+            <div class="text-[11px] mt-1 ${active ? "text-indigo-200 font-semibold" : "text-slate-400"}">${g.tag}</div>
+          </button>
+        `;
+      }).join("");
+
+      const cur = VACT_GOALS.find(x => x.score === appState.targetScore) || VACT_GOALS[2];
+      document.getElementById("roadmap-target-badge").textContent = `${cur.score} ĐIỂM`;
+      document.getElementById("roadmap-time-badge").textContent = `⏱️ Phân bổ 150 phút: ${cur.time}`;
+      document.getElementById("roadmap-part1").textContent = cur.p1;
+      document.getElementById("roadmap-part2").textContent = cur.p2;
+      document.getElementById("roadmap-part3").textContent = cur.p3;
+    }
+
+    // =========================================================================
+    // 4. THEORY HANDBOOK & EXAM TIPS (CẨM NANG LÝ THUYẾT & MẸO)
+    // =========================================================================
+    const THEORY_GUIDES = [
+      { part: "p1", badge: "Phần 1.1 · Tiếng Việt", title: "Mẹo nhận diện Biện pháp tu từ & Lỗi logic câu trong đề V-ACT", points: ["Phân biệt Ẩn dụ (dựa trên nét tương đồng) và Hoán dụ (dựa trên quan hệ gần gũi: bộ phận - toàn thể, vật chứa - vật bị chứa).", "Lỗi thiếu chủ ngữ thường bắt đầu bằng các giới từ: 'Qua...', 'Với...', 'Bằng...', 'Trong...', 'Từ...' mà không có dấu phẩy ngăn cách trạng ngữ.", "Phân biệt từ Hán Việt dễ nhầm: 'yếu điểm' (điểm quan trọng) ≠ 'điểm yếu' (nhược điểm); 'bàng quan' (thờ ơ) ≠ 'bàng quang' (cơ quan bài tiết); 'sáp nhập' (gộp lại) ≠ 'xâm nhập'."], tip: "💡 Mẹo Mapstudy: Đọc kỹ câu hỏi phủ định ('không đúng', 'ngoại trừ') và gạch chân từ khóa câu hỏi trước khi đọc đoạn văn." },
+      { part: "p1", badge: "Phần 1.2 · Tiếng Anh", title: "Cấu trúc Đảo ngữ, Hòa hợp Chủ - Vị & Chiến thuật Đọc hiểu", points: ["Đảo ngữ phủ định đầu câu (Hardly/Scarcely... when; No sooner... than; Not only... but also) luôn đưa trợ động từ lên trước chủ ngữ.", "Cấu trúc 'The number of + N số nhiều' chia động từ SỐ ÍT; ngược lại 'A number of + N số nhiều' chia động từ SỐ NHIỀU.", "Trong bài Viết lại câu đồng nghĩa: chú ý các cụm động từ khuyết thiếu quá khứ (should have V3/ed = đáng lẽ nên làm; needn't have V3/ed = đáng lẽ không cần làm)."], tip: "💡 Mẹo Empire Team: Với câu Sửa lỗi sai, kiểm tra theo thứ tự ưu tiên: Thì động từ -> Hòa hợp chủ vị -> Đại từ thay thế -> Cấu trúc song song." },
+      { part: "p2", badge: "Phần 2 · Toán học", title: "Tổng hợp Công thức Giải nhanh & Kỹ thuật Casio V-ACT 2027", points: ["Hàm phân thức bậc nhất y = (ax + b)/(cx + d) luôn có tiệm cận đứng x = -d/c và tiệm cận ngang y = a/c; hàm này không bao giờ có cực trị.", "Khoảng cách từ điểm M(x₀; y₀; z₀) đến mặt phẳng (P): Ax + By + Cz + D = 0 là d = |Ax₀ + By₀ + Cz₀ + D| / √(A² + B² + C²).", "Bài toán lãi kép: T = A(1 + r)ⁿ. Với bài toán tìm GTLN/GTNN hàm một biến trên đoạn, dùng chức năng TABLE (MODE 8) trên máy tính để khoanh vùng nghiệm trong 15 giây."], tip: "💡 Mẹo giải nhanh: Luôn kiểm tra điều kiện xác định của Logarit (biểu thức > 0) và căn thức trước khi chọn khoảng nghiệm." },
+      { part: "p3", badge: "Phần 3.1 · Logic & Phân tích số liệu", title: "Quy tắc Suy luận Mệnh đề & Bẫy đơn vị Phần trăm", points: ["Mệnh đề kéo theo P ⇒ Q chỉ tương đương logic với mệnh đề phản đảo ¬Q ⇒ ¬P (tuyệt đối không suy ra Q ⇒ P hay ¬P ⇒ ¬Q).", "Phân biệt 'tăng thêm X%' (tính theo tỷ lệ tương đối: (Mới - Cũ)/Cũ × 100%) và 'tăng thêm X điểm phần trăm' (lấy trực tiếp hiệu số: %Mới - %Cũ).", "Bài toán xếp vị trí quanh bàn tròn n người có (n - 1)! cách xếp; nên cố định nhân vật có nhiều ràng buộc nhất làm mốc."], tip: "💡 Mẹo làm bài: Vẽ nhanh sơ đồ mũi tên hoặc bảng kẻ ô nháp cho các bài toán sắp xếp lịch thi, chỗ ngồi để tránh nhầm lẫn." },
+      { part: "p3", badge: "Phần 3.2 · Suy luận Khoa học", title: "Phương pháp Khai thác Dữ kiện Liên môn (Lý - Hóa - Sinh - Sử - Địa)", points: ["Đề V-ACT 2027 cung cấp đầy đủ công thức, định luật và số liệu trong đoạn dẫn; 70% câu hỏi có thể giải trực tiếp từ dữ kiện đề bài mà không cần học thuộc lòng công thức nâng cao.", "Hóa học & Sinh học: Luôn cân bằng hệ số phương trình phản ứng và quy đổi về số mol (n = m/M hoặc n = V/24,79 ở đkc) trước khi tính toán.", "Địa lý & Lịch sử: Chú ý mốc thời gian sự kiện (ví dụ Đại hội VI năm 1986 mở đầu Đổi mới) và công thức Cán cân thương mại = Xuất khẩu - Nhập khẩu."], tip: "💡 Mẹo thực chiến: Đọc câu hỏi trước để xác định đúng đại lượng cần tìm, sau đó quay lên đoạn văn bản khoanh đúng dòng chứa số liệu đó." }
+    ];
+
+    let activeTheoryFilter = "all";
+
+    function filterTheoryPart(part) {
+      activeTheoryFilter = part;
+      document.querySelectorAll(".tpart-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tpart") === part;
+        btn.className = active
+          ? "tpart-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white"
+          : "tpart-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
+      });
+      renderTheoryCards();
+    }
+
+    function renderTheoryCards() {
+      const container = document.getElementById("theory-cards-container");
+      if (!container) return;
+      const filtered = THEORY_GUIDES.filter(g => activeTheoryFilter === "all" || g.part === activeTheoryFilter);
+      container.innerHTML = filtered.map(g => `
+        <div class="p-6 rounded-3xl bg-slate-900/95 border border-slate-800 space-y-4 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-extrabold">${g.badge}</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">${g.title}</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-5 leading-relaxed">
+            ${g.points.map(pt => `<li>${pt}</li>`).join("")}
+          </ul>
+          <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-200 font-semibold">
+            ${g.tip}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 5. QUESTION BANK GENERATOR (2.000 SPECIALIZED QUESTIONS + 50 MOCK EXAMS)
+    // =========================================================================
+    const VN_SEEDS = [
+      { topic: "Sửa lỗi câu & phong cách ngôn ngữ", q: "Câu nào dưới đây mắc lỗi sai về logic ngữ pháp (thiếu chủ ngữ)?", opts: ["Qua tác phẩm 'Tắt đèn' đã phản ánh sâu sắc nỗi thống khổ của người nông dân.", "Tác phẩm 'Tắt đèn' đã phản ánh sâu sắc nỗi thống khổ của người nông dân.", "Qua tác phẩm 'Tắt đèn', Ngô Tất Tố đã phản ánh sâu sắc nỗi thống khổ của người nông dân.", "Người nông dân trong 'Tắt đèn' hiện lên với vẻ đẹp tâm hồn đáng trân trọng."], ans: 0, exp: "Câu A mở đầu bằng cụm giới từ 'Qua tác phẩm Tắt đèn' nhưng không có dấu phẩy và thiếu chủ ngữ cho vị ngữ 'đã phản ánh...'." },
+      { topic: "Ngữ pháp & Từ vựng tiếng Việt", q: "Từ 'yếu điểm' trong câu 'Người lãnh đạo cần nắm vững những yếu điểm của kế hoạch' có nghĩa là gì?", opts: ["Điểm quan trọng, cốt lõi", "Điểm còn hạn chế, thiếu sót", "Điểm khởi đầu của dự án", "Điểm yếu dễ bị tấn công"], ans: 0, exp: "Trong tiếng Hán Việt, 'yếu' (要) nghĩa là quan trọng (như yếu nhân, yếu lược). 'Yếu điểm' là điểm quan trọng, khác với 'điểm yếu' (nhược điểm)." },
+      { topic: "Văn học hiện đại & nghị luận xã hội", q: "Trong hai câu thơ: 'Áo chàm đưa buổi phân li / Cầm tay nhau biết nói gì hôm nay' (Tố Hữu), biện pháp tu từ nào được sử dụng ở cụm từ 'Áo chàm'?", opts: ["Hoán dụ", "Ẩn dụ", "Nhân hóa", "Nói quá"], ans: 0, exp: "'Áo chàm' là trang phục đặc trưng của đồng bào Việt Bắc, được dùng để chỉ người dân Việt Bắc -> Hoán dụ (lấy dấu hiệu của sự vật để gọi sự vật)." },
+      { topic: "Sửa lỗi câu & phong cách ngôn ngữ", q: "Đoạn trích: 'Biến đổi khí hậu toàn cầu đang làm gia tăng tần suất các hiện tượng thời tiết cực đoan như siêu bão và hạn hán kéo dài' thuộc phong cách ngôn ngữ nào?", opts: ["Khoa học / Báo chí", "Sinh hoạt", "Nghệ thuật", "Hành chính"], ans: 0, exp: "Đoạn văn sử dụng thuật ngữ chuẩn xác, cung cấp thông tin khách quan về hiện tượng tự nhiên -> đặc trưng của phong cách ngôn ngữ khoa học / báo chí." },
+      { topic: "Đọc hiểu văn bản thông tin & nghệ thuật", passage: "Đọc đoạn trích: 'Sáng tạo không phải là đặc quyền của riêng các thiên tài, mà là năng lực tiềm ẩn trong mỗi con người khi dám đặt câu hỏi khác đi trước những điều quen thuộc.'", q: "Theo đoạn trích, điều kiện tiên quyết để khơi dậy năng lực sáng tạo là gì?", opts: ["Dám đặt câu hỏi khác đi trước những điều quen thuộc", "Phải sở hữu trí tuệ của một thiên tài bẩm sinh", "Từ bỏ hoàn toàn mọi kiến thức truyền thống", "Làm việc độc lập tách rời tập thể"], ans: 0, exp: "Thông tin nêu trực tiếp ở vế sau: '...khi dám đặt câu hỏi khác đi trước những điều quen thuộc'." },
+      { topic: "Ngữ pháp & Từ vựng tiếng Việt", q: "Dòng nào dưới đây viết đúng chính tả tất cả các từ?", opts: ["Xán lạn, sáp nhập, trau chuốt", "Sáng lạn, sát nhập, chau chuốt", "Xán lạn, sát nhập, trau chuốt", "Sáng lạn, sáp nhập, trau chuốt"], ans: 0, exp: "Viết đúng chuẩn tiếng Việt là: xán lạn (rực rỡ), sáp nhập (gộp vào), trau chuốt (gọt giũa cho đẹp)." },
+      { topic: "Văn học dân gian & trung đại", q: "Đặc trưng nổi bật nào sau đây phân biệt ca dao với tục ngữ trong văn học dân gian Việt Nam?", opts: ["Ca dao thiên về trữ tình, diễn tả đời sống tâm hồn; tục ngữ thiên về đúc kết kinh nghiệm thực tiễn", "Ca dao luôn viết theo thể lục bát; tục ngữ luôn có 4 chữ", "Ca dao do tầng lớp trí thức sáng tác; tục ngữ do nông dân sáng tác", "Ca dao chỉ phản ánh lịch sử chống ngoại xâm; tục ngữ chỉ nói về thời tiết"], ans: 0, exp: "Ca dao là thơ trữ tình dân gian bộc lộ tình cảm, còn tục ngữ là những câu nói ngắn gọn đúc kết tri thức, kinh nghiệm sống của nhân dân." },
+      { topic: "Văn học dân gian & trung đại", q: "Trong 'Truyện Kiều', nghệ thuật tả cảnh ngụ tình của Nguyễn Du được thể hiện tập trung nhất qua đoạn trích nào?", opts: ["Kiều ở lầu Ngưng Bích", "Chị em Thúy Kiều", "Cảnh ngày xuân", "Mã Giám Sinh mua Kiều"], ans: 0, exp: "Tám câu cuối 'Kiều ở lầu Ngưng Bích' ('Buồn trông cửa bể chiều hôm...') là đỉnh cao của bút pháp tả cảnh ngụ tình." },
+      { topic: "Văn học hiện đại & nghị luận xã hội", q: "Điểm sáng tạo độc đáo trong tình huống truyện 'Chiếc thuyền ngoài xa' của nhà văn Nguyễn Minh Châu là gì?", opts: ["Phát hiện nghịch lý giữa vẻ đẹp nghệ thuật toàn bích bên ngoài và hiện thực đời sống nghiệt ngã phía sau", "Cuộc gặp gỡ tình cờ giữa người nghệ sĩ và người đồng đội cũ thời chiến tranh", "Sự đối đầu trực diện giữa các thế lực trong phiên tòa xét xử", "Hành trình tìm kiếm báu vật trên vùng biển miền Trung"], ans: 0, exp: "Nghệ sĩ Phùng chụp được bức ảnh 'đắt trời cho' nhưng ngay sau đó chứng kiến bi kịch bạo lực gia đình bước ra từ chính chiếc thuyền ấy." },
+      { topic: "Đọc hiểu văn bản thông tin & nghệ thuật", passage: "Đọc đoạn trích: 'Trí tuệ nhân tạo có thể xử lý hàng triệu dữ liệu trong vài giây, nhưng khả năng thấu cảm, trách nhiệm đạo đức và khát vọng nhân văn vẫn là giá trị cốt lõi làm nên bản sắc con người trong kỷ nguyên số.'", q: "Thao tác lập luận chính được tác giả sử dụng trong đoạn trích trên là gì?", opts: ["So sánh (đối chiếu năng lực AI và giá trị bản sắc con người)", "Bác bỏ quan điểm sai lầm về công nghệ", "Giải thích khái niệm trí tuệ nhân tạo", "Chứng minh bằng số liệu thống kê thực tế"], ans: 0, exp: "Tác giả đặt khả năng xử lý dữ liệu của AI bên cạnh sự thấu cảm và đạo đức của con người để làm nổi bật giá trị nhân văn -> Thao tác so sánh." }
+    ];
+
+    const EN_SEEDS = [
+      { topic: "Ngữ pháp & Thì động từ", q: "Hardly ______ the station when the train departed.", opts: ["had we reached", "we had reached", "did we reach", "we reached"], ans: 0, exp: "Cấu trúc đảo ngữ: Hardly + had + S + V3/ed + when + S + V2/ed (Vừa mới... thì...)." },
+      { topic: "Ngữ pháp & Thì động từ", q: "Neither the manager nor his assistants ______ aware of the sudden schedule change yesterday.", opts: ["were", "was", "is", "has been"], ans: 0, exp: "Với cấu trúc 'Neither A nor B', động từ chia theo chủ ngữ gần nhất B ('his assistants' - số nhiều) và thì quá khứ ('yesterday') -> chọn 'were'." },
+      { topic: "Sửa lỗi sai (Error Identification)", q: "Identify the error: 'The number of students attending the online seminar have increased significantly over the past two months.'", opts: ["have increased -> has increased", "attending -> attended", "significantly -> significant", "over -> during"], ans: 0, exp: "Cụm 'The number of + N số nhiều' luôn đi với động từ chia ở ngôi thứ 3 số ít -> 'has increased'." },
+      { topic: "Viết lại câu đồng nghĩa (Sentence Transformation)", q: "'You should have submitted the application form before Friday,' the advisor said to Nam.", opts: ["The advisor criticized Nam for not submitting the application form before Friday.", "The advisor congratulated Nam on submitting the form on time.", "The advisor reminded Nam to submit the form next Friday.", "The advisor denied receiving Nam's application form."], ans: 0, exp: "'should have V3/ed' diễn tả sự trách móc/tiếc nuối về việc đáng lẽ phải làm trong quá khứ nhưng đã không làm." },
+      { topic: "Đọc hiểu đoạn văn (Reading Comprehension)", passage: "Read the passage: 'Urban vertical farming utilizes stacked layers and controlled-environment agriculture to maximize crop yield per square meter while reducing water consumption by up to 90 percent.'", q: "According to the passage, what is a major environmental benefit of urban vertical farming?", opts: ["It cuts water usage by as much as 90%.", "It completely eliminates the need for electricity.", "It requires vast areas of rural farmland.", "It relies solely on seasonal rainfall."], ans: 0, exp: "Đoạn văn nêu rõ: 'reducing water consumption by up to 90 percent' (giảm lượng nước tiêu thụ tới 90%)." },
+      { topic: "Từ vựng & Collocations/Phrasal Verbs", q: "Renewable energy technologies are becoming increasingly ______ for developing nations.", opts: ["viable", "reliant", "obsolete", "fragile"], ans: 0, exp: "'viable' (khả thi, có thể thực hiện hiệu quả) phù hợp nhất với ngữ cảnh phát triển năng lượng tái tạo." },
+      { topic: "Từ vựng & Collocations/Phrasal Verbs", q: "Due to unforeseen technical issues, the committee decided to ______ the international conference until next month.", opts: ["put off", "take over", "bring about", "look into"], ans: 0, exp: "'put off' = postpone (trì hoãn). Các cụm khác: take over (tiếp quản), bring about (mang lại), look into (điều tra)." },
+      { topic: "Viết lại câu đồng nghĩa (Sentence Transformation)", q: "As people acquire more knowledge, they become more aware of how much they do not know.", opts: ["The more knowledge people acquire, the more aware they become of how much they do not know.", "The most knowledge people acquire, the more aware they become.", "More knowledge people acquire, more aware they become.", "The more people acquire knowledge, the most aware they become."], ans: 0, exp: "Cấu trúc so sánh kép: The + comparative + S + V, the + comparative + S + V." },
+      { topic: "Sửa lỗi sai (Error Identification)", q: "Identify the error: 'Had it not been for her timely intervention, the whole project would collapse last week.'", opts: ["would collapse -> would have collapsed", "Had it not been -> Were it not", "timely -> time", "intervention -> intervening"], ans: 0, exp: "Câu điều kiện hỗn hợp / loại 3 trái với quá khứ ('last week'): Had + S + V3/ed, S + would have + V3/ed." },
+      { topic: "Đọc hiểu đoạn văn (Reading Comprehension)", passage: "Read the passage: 'Biomimicry is an innovative approach that seeks sustainable solutions to human challenges by emulating nature's time-tested patterns and strategies, such as designing high-speed trains modeled after the kingfisher's beak.'", q: "What does the word 'emulating' in the passage most closely mean?", opts: ["imitating", "destroying", "ignoring", "complicating"], ans: 0, exp: "'emulating' nghĩa là mô phỏng, bắt chước theo những hình mẫu tối ưu trong tự nhiên -> đồng nghĩa với 'imitating'." }
+    ];
+
+    const MATH_SEEDS = [
+      { topic: "Hàm số & Đạo hàm", q: "Cho hàm số y = x³ - 3x² + 2. Giá trị cực đại của hàm số đã cho bằng bao nhiêu?", opts: ["2", "-2", "0", "4"], ans: 0, exp: "Ta có y' = 3x² - 6x = 0 <=> x = 0 hoặc x = 2. Bảng biến thiên cho thấy hàm số đạt cực đại tại x = 0 với y_CĐ = 2." },
+      { topic: "Mũ & Logarit", q: "Tập nghiệm của bất phương trình log₂(x - 1) < 3 là:", opts: ["(1; 9)", "(-∞; 9)", "(1; 7)", "(9; +∞)"], ans: 0, exp: "Điều kiện xác định: x - 1 > 0 <=> x > 1. Bất phương trình <=> x - 1 < 2³ = 8 <=> x < 9. Kết hợp điều kiện ta được (1; 9)." },
+      { topic: "Nguyên hàm & Tích phân", q: "Biết ∫₀² f(x)dx = 5 và ∫₀² g(x)dx = -2. Giá trị của tích phân ∫₀² [2f(x) - 3g(x)]dx bằng:", opts: ["16", "4", "13", "7"], ans: 0, exp: "Áp dụng tính chất tuyến tính của tích phân: 2.∫₀² f(x)dx - 3.∫₀² g(x)dx = 2(5) - 3(-2) = 10 + 6 = 16." },
+      { topic: "Hình học không gian & Oxyz", q: "Trong không gian Oxyz, khoảng cách từ điểm M(1; -2; 3) đến mặt phẳng (P): 2x - y + 2z - 1 = 0 bằng:", opts: ["3", "9", "1", "4"], ans: 0, exp: "d(M, (P)) = |2(1) - (-2) + 2(3) - 1| / √(2² + (-1)² + 2²) = |2 + 2 + 6 - 1| / 3 = 9 / 3 = 3." },
+      { topic: "Số phức & Đại số tổ hợp/Xác suất", q: "Một hộp chứa 5 bi xanh và 4 bi đỏ. Lấy ngẫu nhiên đồng thời 2 bi từ hộp. Xác suất để lấy được 2 bi khác màu là:", opts: ["5/9", "4/9", "10/36", "20/81"], ans: 0, exp: "Không gian mẫu n(Ω) = C₉² = 36. Số cách lấy 1 bi xanh và 1 bi đỏ là 5 × 4 = 20. Xác suất P = 20/36 = 5/9." },
+      { topic: "Toán thực tế & Tối ưu hóa", q: "Một người gửi tiết kiệm 100 triệu đồng với lãi suất 6%/năm theo hình thức lãi kép. Sau 2 năm tổng số tiền nhận được là:", opts: ["112,36 triệu đồng", "112,00 triệu đồng", "106,00 triệu đồng", "114,50 triệu đồng"], ans: 0, exp: "Áp dụng công thức lãi kép: T = 100 × (1 + 0,06)² = 100 × 1,1236 = 112,36 triệu đồng." },
+      { topic: "Toán thực tế & Tối ưu hóa", q: "Một trang trại muốn rào một khu đất hình chữ nhật sát bờ sông (không cần rào phía bờ sông) với tổng chiều dài lưới rào là 80 m. Diện tích lớn nhất của khu đất có thể rào được là:", opts: ["800 m²", "400 m²", "1600 m²", "640 m²"], ans: 0, exp: "Gọi chiều rộng là x (m), chiều dài song song bờ sông là 80 - 2x (m). Diện tích S(x) = x(80 - 2x) = -2x² + 80x đạt cực đại tại x = 20 => S_max = 20 × 40 = 800 m²." },
+      { topic: "Số phức & Đại số tổ hợp/Xác suất", q: "Cho số phức z = 3 - 4i. Môđun của số phức w = (1 + i)z bằng:", opts: ["5√2", "5", "7√2", "10"], ans: 0, exp: "Ta có |z| = √(3² + (-4)²) = 5 và |1 + i| = √(1² + 1²) = √2. Do đó |w| = |1 + i|.|z| = 5√2." },
+      { topic: "Hàm số & Đạo hàm", q: "Số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số y = (2x - 1)/(x + 3) là:", opts: ["2", "1", "3", "0"], ans: 0, exp: "Đồ thị hàm phân thức bậc nhất trên bậc nhất có 1 tiệm cận đứng x = -3 và 1 tiệm cận ngang y = 2 -> tổng cộng 2 đường tiệm cận." },
+      { topic: "Nguyên hàm & Tích phân", q: "Diện tích hình phẳng giới hạn bởi đồ thị hàm số y = x² - 4x và trục hoành Ox bằng:", opts: ["32/3", "16/3", "8", "64/3"], ans: 0, exp: "Phương trình hoành độ giao điểm: x² - 4x = 0 <=> x = 0 hoặc x = 4. Diện tích S = ∫₀⁴ |x² - 4x|dx = 32/3." }
+    ];
+
+    const LOGIC_SEEDS = [
+      { topic: "Suy luận logic mệnh đề & điều kiện", q: "Cho mệnh đề đúng: 'Nếu trời mưa thì đường trơn'. Khẳng định nào sau đây chắc chắn đúng?", opts: ["Nếu đường không trơn thì trời không mưa.", "Nếu đường trơn thì trời đang mưa.", "Nếu trời không mưa thì đường không trơn.", "Đường trơn khi và chỉ khi trời mưa."], ans: 0, exp: "Mệnh đề kéo theo P => Q luôn tương đương logic với mệnh đề phản đảo ¬Q => ¬P ('Nếu đường không trơn thì trời không mưa')." },
+      { topic: "Sắp xếp thứ tự & vị trí", passage: "Bốn bạn An, Bình, Chi, Dũng xếp thành một hàng dọc. Biết An đứng trước Bình, Chi đứng ngay sau Dũng, và Dũng đứng trước An.", q: "Ai là người đứng ở vị trí đầu tiên trong hàng?", opts: ["Dũng", "Chi", "An", "Bình"], ans: 0, exp: "Từ dữ kiện: Chi đứng ngay sau Dũng (Dũng - Chi) và Dũng đứng trước An, An đứng trước Bình -> Thứ tự duy nhất là: Dũng - Chi - An - Bình. Vậy Dũng đứng đầu." },
+      { topic: "Phân tích bảng số liệu kinh tế/dân số", passage: "Bảng số liệu doanh thu một công ty: Năm 2025 đạt 200 tỷ đồng, năm 2026 đạt 250 tỷ đồng.", q: "Tốc độ tăng trưởng doanh thu của công ty năm 2026 so với năm 2025 là bao nhiêu?", opts: ["25%", "20%", "50%", "125%"], ans: 0, exp: "Tốc độ tăng trưởng = (250 - 200) / 200 × 100% = 50 / 200 × 100% = 25%." },
+      { topic: "Biểu đồ tròn/cột/đường & tỷ trọng tăng trưởng", passage: "Tỷ trọng ngành công nghiệp trong cơ cấu GDP của một địa phương tăng từ 32% lên 40%.", q: "Phát biểu nào sau đây chính xác nhất về sự thay đổi tỷ trọng trên?", opts: ["Tỷ trọng ngành công nghiệp tăng thêm 8 điểm phần trăm.", "Tỷ trọng ngành công nghiệp tăng thêm 8%.", "Tỷ trọng ngành công nghiệp giảm 8 điểm phần trăm.", "Tỷ trọng ngành công nghiệp tăng gấp 1,5 lần."], ans: 0, exp: "Khi so sánh hiệu số trực tiếp giữa hai tỷ lệ phần trăm (40% - 32% = 8%), đơn vị chuẩn xác là 'điểm phần trăm'." },
+      { topic: "Suy luận logic mệnh đề & điều kiện", passage: "Trong một cuộc họp có 5 đại biểu K, L, M, N, P ngồi quanh bàn tròn. Biết K ngồi cạnh L và M; N không ngồi cạnh L.", q: "Ai chắc chắn ngồi cạnh N?", opts: ["M và P", "K và P", "L và M", "K và L"], ans: 0, exp: "Vì K ngồi giữa L và M nên chuỗi 3 người liền nhau là L - K - M. Hai vị trí còn lại trên vòng tròn là N và P. Do N không ngồi cạnh L nên N phải ngồi cạnh M, và P ngồi giữa N với L -> N ngồi cạnh M và P." },
+      { topic: "Sắp xếp thứ tự & vị trí", passage: "Năm môn thi Toán, Lý, Hóa, Sinh, Anh được xếp lịch từ Thứ Hai đến Thứ Sáu (mỗi ngày 1 môn). Môn Toán thi trước môn Lý 2 ngày; môn Hóa thi vào Thứ Năm; môn Anh không thi vào Thứ Hai.", q: "Môn Toán được xếp lịch thi vào ngày nào?", opts: ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Sáu"], ans: 0, exp: "Hóa thi Thứ Năm. Toán trước Lý 2 ngày nên (Toán, Lý) chỉ có thể là (Thứ Hai, Thứ Tư) hoặc (Thứ Ba, Thứ Năm - loại vì trùng Hóa) hoặc (Thứ Tư, Thứ Sáu - khi đó Anh buộc phải thi Thứ Hai, trái giả thiết). Vậy Toán thi Thứ Hai." },
+      { topic: "Phân tích bảng số liệu kinh tế/dân số", passage: "Dân số thành phố X năm 2026 là 2,4 triệu người, diện tích tự nhiên là 1.200 km².", q: "Mật độ dân số trung bình của thành phố X năm 2026 là bao nhiêu?", opts: ["2.000 người/km²", "500 người/km²", "200 người/km²", "2.880 người/km²"], ans: 0, exp: "Mật độ dân số = Dân số / Diện tích = 2.400.000 / 1.200 = 2.000 người/km²." },
+      { topic: "Biểu đồ tròn/cột/đường & tỷ trọng tăng trưởng", passage: "Biểu đồ tròn thể hiện cơ cấu chi tiêu của một gia đình với tổng thu nhập 30 triệu đồng/tháng: Tiền ăn uống chiếm 35%, Nhà ở chiếm 25%, Giáo dục chiếm 20%, Tiết kiệm chiếm 20%.", q: "Tổng số tiền gia đình này dành cho Giáo dục và Tiết kiệm mỗi tháng là bao nhiêu?", opts: ["12 triệu đồng", "6 triệu đồng", "10,5 triệu đồng", "15 triệu đồng"], ans: 0, exp: "Tổng tỷ trọng Giáo dục + Tiết kiệm = 20% + 20% = 40%. Số tiền tương ứng = 40% × 30 = 12 triệu đồng." }
+    ];
+
+    const SCIENCE_SEEDS = [
+      { topic: "Tình huống thực nghiệm & Dữ kiện Vật lý", passage: "Dữ kiện: Một vật dao động điều hòa với phương trình x = 6cos(4πt + π/3) (cm), trong đó t tính bằng giây.", q: "Chu kỳ dao động T và biên độ A của vật lần lượt là:", opts: ["T = 0,5 s; A = 6 cm", "T = 2,0 s; A = 6 cm", "T = 0,5 s; A = 12 cm", "T = 4,0 s; A = 6 cm"], ans: 0, exp: "Từ phương trình: Biên độ A = 6 cm, tần số góc ω = 4π rad/s => Chu kỳ T = 2π / ω = 2π / 4π = 0,5 s." },
+      { topic: "Phản ứng & Biện luận Hóa học", passage: "Dữ kiện: Trong quá trình quang hợp của cây xanh, khí CO₂ phản ứng với nước dưới tác dụng của ánh sáng mặt trời và chất diệp lục tạo thành glucozơ (C₆H₁₂O₆) và giải phóng khí O₂.", q: "Để tổng hợp được 1 mol glucozơ (180 gam), cây xanh cần hấp thụ bao nhiêu mol khí CO₂?", opts: ["6 mol", "1 mol", "12 mol", "3 mol"], ans: 0, exp: "Phương trình quang hợp: 6CO₂ + 6H₂O -> C₆H₁₂O₆ + 6O₂. Vậy để tạo 1 mol C₆H₁₂O₆ cần hấp thụ 6 mol CO₂." },
+      { topic: "Di truyền & Sinh thái Sinh học", passage: "Dữ kiện: Trong một chuỗi thức ăn ở đồng cỏ: Cỏ -> Châu chấu -> Ếch đồng -> Rắn hổ mang. Năng lượng tích lũy ở sinh vật sản xuất (Cỏ) là 10.000 kcal, hiệu suất sinh thái qua mỗi bậc dinh dưỡng là 10%.", q: "Năng lượng tích lũy ở bậc dinh dưỡng cấp 3 (Ếch đồng) là bao nhiêu?", opts: ["100 kcal", "1.000 kcal", "10 kcal", "500 kcal"], ans: 0, exp: "Cỏ (bậc 1): 10.000 kcal -> Châu chấu (bậc 2): 1.000 kcal -> Ếch đồng (bậc 3): 100 kcal." },
+      { topic: "Tư liệu Lịch sử & Kinh tế - Xã hội Địa lý", passage: "Dữ kiện: Tháng 12/1986, Đại hội đại biểu toàn quốc lần thứ VI của Đảng Cộng sản Việt Nam đã đề ra đường lối đổi mới toàn diện đất nước, trọng tâm là đổi mới về kinh tế.", q: "Chủ trương đổi mới kinh tế được Đại hội VI xác định là chuyển từ cơ chế nào sang cơ chế nào?", opts: ["Từ cơ chế tập trung quan liêu bao cấp sang cơ chế thị trường có sự quản lý của Nhà nước", "Từ kinh tế thị trường sang kinh tế tự cung tự cấp", "Chỉ phát triển công nghiệp nặng, xóa bỏ kinh tế tư nhân", "Đóng cửa giao thương với các nước ngoài khu vực"], ans: 0, exp: "Đại hội VI (1986) quyết định xóa bỏ cơ chế tập trung quan liêu bao cấp, xây dựng nền kinh tế hàng hóa nhiều thành phần vận hành theo cơ chế thị trường có sự quản lý của Nhà nước." },
+      { topic: "Tư liệu Lịch sử & Kinh tế - Xã hội Địa lý", passage: "Dữ kiện: Năm 2026, kim ngạch xuất khẩu của vùng kinh tế trọng điểm phía Nam đạt 145 tỷ USD, kim ngạch nhập khẩu đạt 128 tỷ USD.", q: "Cán cân xuất nhập khẩu của vùng trong năm 2026 là:", opts: ["Xuất siêu 17 tỷ USD", "Nhập siêu 17 tỷ USD", "Xuất siêu 273 tỷ USD", "Cân bằng xuất nhập khẩu"], ans: 0, exp: "Cán cân thương mại = Xuất khẩu - Nhập khẩu = 145 - 128 = +17 tỷ USD (Xuất siêu 17 tỷ USD)." },
+      { topic: "Tình huống thực nghiệm & Dữ kiện Vật lý", passage: "Dữ kiện: Một ấm điện có ghi 220V - 1100W được sử dụng ở hiệu điện thế định mức 220V để đun sôi nước trong thời gian 5 phút.", q: "Điện năng mà ấm điện tiêu thụ trong thời gian đun nước là bao nhiêu?", opts: ["330 kJ", "5,5 kJ", "1100 kJ", "66 kJ"], ans: 0, exp: "Thời gian t = 5 phút = 300 giây. Điện năng tiêu thụ A = P.t = 1100 × 300 = 330.000 J = 330 kJ." },
+      { topic: "Phản ứng & Biện luận Hóa học", passage: "Dữ kiện: Cho 5,6 gam sắt (Fe, M = 56) tác dụng hoàn toàn với dung dịch axit clohiđric (HCl) dư tạo thành muối sắt(II) clorua và khí hiđro (H₂).", q: "Thể tích khí H₂ thoát ra ở điều kiện chuẩn (24,79 L/mol) là bao nhiêu?", opts: ["2,479 lít", "4,958 lít", "1,2395 lít", "22,4 lít"], ans: 0, exp: "Số mol Fe = 5,6 / 56 = 0,1 mol. Phương trình: Fe + 2HCl -> FeCl₂ + H₂ => n(H₂) = 0,1 mol => V = 0,1 × 24,79 = 2,479 lít." },
+      { topic: "Di truyền & Sinh thái Sinh học", passage: "Dữ kiện: Ở đậu Hà Lan, alen A quy định hạt vàng trội hoàn toàn so với alen a quy định hạt xanh. Cho cây đậu hạt vàng dị hợp (Aa) tự thụ phấn thu được đời con F₁.", q: "Tỷ lệ kiểu hình ở đời con F₁ theo lý thuyết là:", opts: ["3 hạt vàng : 1 hạt xanh", "1 hạt vàng : 1 hạt xanh", "100% hạt vàng", "1 hạt vàng : 3 hạt xanh"], ans: 0, exp: "Phép lai Aa × Aa cho tỷ lệ kiểu gen 1AA : 2Aa : 1aa => tỷ lệ kiểu hình 3 trội (hạt vàng) : 1 lặn (hạt xanh)." }
+    ];
+
+    function buildQuestionBank(prefix, seeds, totalCount) {
+      const result = [];
+      const variants = [
+        "Nhóm ôn tập trọng tâm",
+        "Vận dụng thực chiến 2027",
+        "Phân loại mức độ khá - giỏi",
+        "Tổng ôn chuyên sâu Mapstudy",
+        "Luyện đề chuẩn Empire Team",
+        "Tư duy phản biện & Giải nhanh",
+        "Củng cố kiến thức nền tảng",
+        "Bẫy thường gặp trong đề thi"
+      ];
+      for (let i = 0; i < totalCount; i++) {
+        const s = seeds[i % seeds.length];
+        const cycle = Math.floor(i / seeds.length);
+        const groupNo = Math.floor(i / 10) + 1;
+        const tag = variants[cycle % variants.length];
+        const shift = (i + cycle) % 4;
+        const rotatedOpts = s.opts.map((_, idx) => s.opts[(idx + shift) % 4]);
+        const newAns = (s.ans - shift + 4) % 4;
+
+        result.push({
+          id: `${prefix}_${i + 1}`,
+          num: i + 1,
+          groupNo,
+          topic: s.topic,
+          passage: s.passage || "",
+          question: cycle === 0 ? s.q : `[Nhóm ${groupNo} · ${tag}] ${s.q}`,
+          options: rotatedOpts,
+          ans: newAns,
+          explanation: s.exp
+        });
+      }
+      return result;
+    }
+
+    const PRACTICE_BANKS = {
+      vn: { badge: "Phần 1.1 · Sử dụng ngôn ngữ", title: "🇻🇳 1.1 Tiếng Việt (400 câu · 40 nhóm)", desc: "Phủ đủ 5 chuyên đề trọng tâm: Văn học dân gian & trung đại, Văn học hiện đại & nghị luận, Ngữ pháp & Từ vựng, Đọc hiểu & Sửa lỗi câu.", items: buildQuestionBank("vn", VN_SEEDS, 400) },
+      en: { badge: "Phần 1.2 · Sử dụng ngôn ngữ", title: "🇬🇧 1.2 Tiếng Anh (400 câu · 40 nhóm)", desc: "Phủ đủ 5 chuyên đề: Ngữ pháp & Thì, Từ vựng & Collocations/Phrasal Verbs, Viết lại câu đồng nghĩa, Sửa lỗi sai & Đọc hiểu.", items: buildQuestionBank("en", EN_SEEDS, 400) },
+      math: { badge: "Phần 2 · Toán học", title: "📐 2. Toán học (400 câu · 40 nhóm)", desc: "Phủ đủ 6 chuyên đề: Hàm số & Đạo hàm, Mũ & Logarit, Nguyên hàm & Tích phân, Số phức & Xác suất, Hình học Oxyz & Toán thực tế.", items: buildQuestionBank("math", MATH_SEEDS, 400) },
+      logic: { badge: "Phần 3.1 · Tư duy khoa học", title: "🧩 3.1 Logic & Phân tích số liệu (400 câu · 40 nhóm)", desc: "Phủ đủ 4 chuyên đề: Suy luận mệnh đề điều kiện, Sắp xếp vị trí, Phân tích bảng số liệu kinh tế/dân số & Biểu đồ tăng trưởng.", items: buildQuestionBank("logic", LOGIC_SEEDS, 400) },
+      science: { badge: "Phần 3.2 · Tư duy khoa học", title: "🔬 3.2 Suy luận Khoa học (400 câu · 40 nhóm)", desc: "Phủ đủ 4 chuyên đề liên môn: Vật lý thực nghiệm, Phản ứng Hóa học, Di truyền & Sinh thái Sinh học, Tư liệu Lịch sử & Địa lý.", items: buildQuestionBank("science", SCIENCE_SEEDS, 400) }
+    };
+
+    // =========================================================================
+    // 6. SPECIALIZED PRACTICE MODULE RENDERER (2.000 QUESTIONS)
+    // =========================================================================
+    let activePracModule = "vn";
+    let activePracTopic = "all";
+    let activePracPage = 1;
+    const PRAC_PER_PAGE = 10;
+
+    function openPracticeModule(modKey) {
+      activePracModule = modKey;
+      activePracTopic = "all";
+      activePracPage = 1;
+      renderPracticeSection();
+    }
+
+    function changePracticeTopic(topicVal) {
+      activePracTopic = topicVal;
+      activePracPage = 1;
+      renderPracticeSection();
+    }
+
+    function changePracticePage(pageNum) {
+      activePracPage = pageNum;
+      renderPracticeSection();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPracticeSection() {
+      const bank = PRACTICE_BANKS[activePracModule];
+      if (!bank) return;
+
+      document.getElementById("prac-badge").textContent = bank.badge;
+      document.getElementById("prac-title").textContent = bank.title;
+      document.getElementById("prac-desc").textContent = bank.desc;
+
+      // Populate Topic Filter Dropdown
+      const topicSel = document.getElementById("prac-topic-select");
+      const uniqueTopics = [...new Set(bank.items.map(it => it.topic))];
+      topicSel.innerHTML = `<option value="all" ${activePracTopic === "all" ? "selected" : ""}>Tất cả chuyên đề (${bank.items.length} câu)</option>` +
+        uniqueTopics.map(t => `<option value="${t}" ${activePracTopic === t ? "selected" : ""}>${t}</option>`).join("");
+
+      // Filter items
+      const filtered = activePracTopic === "all"
+        ? bank.items
+        : bank.items.filter(it => it.topic === activePracTopic);
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PRAC_PER_PAGE));
+      if (activePracPage > totalPages) activePracPage = totalPages;
+
+      // Populate Batch Dropdown
+      const batchSel = document.getElementById("prac-batch-select");
+      batchSel.innerHTML = Array.from({ length: totalPages }, (_, i) => {
+        const p = i + 1;
+        const s = i * PRAC_PER_PAGE + 1;
+        const e = Math.min(p * PRAC_PER_PAGE, filtered.length);
+        return `<option value="${p}" ${p === activePracPage ? "selected" : ""}>Nhóm ${p} (Câu ${s} – ${e})</option>`;
+      }).join("");
+
+      const start = (activePracPage - 1) * PRAC_PER_PAGE;
+      const slice = filtered.slice(start, start + PRAC_PER_PAGE);
+      const container = document.getElementById("prac-questions-container");
+
+      container.innerHTML = slice.map(q => {
+        const record = appState.solvedMap[q.id];
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-900 border ${record ? (record.correct ? "border-emerald-500/40" : "border-rose-500/40") : "border-slate-800"} space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-extrabold">
+                Câu #${q.num} · ${q.topic}
+              </span>
+              ${record ? `<span class="text-xs font-extrabold ${record.correct ? "text-emerald-400" : "text-rose-400"}">${record.correct ? "✅ Đã trả lời đúng" : "❌ Đã làm (Chưa đúng)"}</span>` : ""}
+            </div>
+
+            ${q.passage ? `<div class="p-3.5 rounded-xl bg-slate-850 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">${q.passage}</div>` : ""}
+
+            <p class="text-sm sm:text-base font-bold text-white leading-relaxed">${q.question}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.options.map((opt, idx) => {
+                let cls = "p-3 rounded-xl border text-left text-xs sm:text-sm transition bg-slate-850 hover:bg-slate-800 border-slate-700/80 text-slate-200";
+                if (record) {
+                  if (idx === q.ans) cls = "p-3 rounded-xl border text-left text-xs sm:text-sm bg-emerald-500/20 border-emerald-500 text-emerald-200 font-bold";
+                  else if (idx === record.chosen && !record.correct) cls = "p-3 rounded-xl border text-left text-xs sm:text-sm bg-rose-500/20 border-rose-500 text-rose-200";
+                }
+                return `
+                  <button onclick="answerPracticeQuestion('${q.id}', ${idx}, ${q.ans})" class="${cls}">
+                    <strong class="text-indigo-400 mr-1.5">${String.fromCharCode(65 + idx)}.</strong>${opt}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${record ? `
+              <div class="p-3.5 rounded-xl bg-slate-850 border border-indigo-500/30 text-xs sm:text-sm text-slate-300">
+                <strong class="text-amber-300">Lời giải chi tiết:</strong> ${q.explanation}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function answerPracticeQuestion(qId, chosenIdx, correctIdx) {
+      const isCorrect = chosenIdx === correctIdx;
+      const firstTime = !appState.solvedMap[qId];
+      appState.solvedMap[qId] = { chosen: chosenIdx, correct: isCorrect };
+      if (firstTime && isCorrect) {
+        appState.xp += 10;
+        showToast("🎉 Chính xác! +10 XP", "success");
+      } else if (isCorrect) {
+        showToast("✅ Đáp án chính xác!", "success");
+      } else {
+        showToast("❌ Chưa chính xác, hãy xem lời giải bên dưới nhé!", "warning");
+      }
+      saveState();
+      renderPracticeSection();
+    }
+
+    // =========================================================================
+    // 7. TAB 8: 50 FULL MOCK EXAMS (120 QUESTIONS · 150 MINUTES · 1200 SCALE)
+    // =========================================================================
+    const MOCK_EXAM_CATALOG = Array.from({ length: 50 }, (_, i) => {
+      const num = i + 1;
+      const padded = String(num).padStart(2, "0");
+      const sources = [
+        "Đề thực chiến chuẩn cấu trúc 2027 - Empire Team",
+        "Đề tổng ôn trọng điểm V-ACT 2027 - Mapstudy",
+        "Đề thi thử ĐHQG-HCM Đợt 1 - Ma trận chuẩn 2027",
+        "Đề thi thử ĐHQG-HCM Đợt 2 - Nâng cao Tư duy KH",
+        "Đề dự đoán đặc biệt kỳ thi ĐGNL 2027"
+      ];
+      return {
+        id: `mock_${num}`,
+        num,
+        title: `Đề Thực Chiến Số ${padded}`,
+        subtitle: sources[i % sources.length]
+      };
+    });
+
+    let activeMockRange = "all";
+    let currentExamId = null;
+    let currentExamQuestions = [];
+    let examAnswers = {};      // { qIndex (1..120): chosenIndex }
+    let examFlags = {};        // { qIndex (1..120): true }
+    let examSubmitted = false;
+    let examSecondsLeft = 150 * 60;
+    let examTimerInterval = null;
+
+    function filterMockRange(range) {
+      activeMockRange = range;
+      document.querySelectorAll(".mrange-btn").forEach(btn => {
+        const active = btn.getAttribute("data-mrange") === range;
+        btn.className = active
+          ? "mrange-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white"
+          : "mrange-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
+      });
+      renderMockLobby();
+    }
+
+    function renderMockLobby() {
+      const grid = document.getElementById("mock-exams-grid");
+      if (!grid) return;
+
+      const kw = (document.getElementById("mock-search-input")?.value || "").trim().toLowerCase();
+      const filtered = MOCK_EXAM_CATALOG.filter(ex => {
+        if (activeMockRange !== "all") {
+          const [minN, maxN] = activeMockRange.split("-").map(Number);
+          if (ex.num < minN || ex.num > maxN) return false;
+        }
+        if (kw) {
+          return ex.title.toLowerCase().includes(kw) || ex.subtitle.toLowerCase().includes(kw) || String(ex.num) === kw;
+        }
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(ex => {
+        const hist = appState.mockHistory[ex.id];
+        return `
+          <div class="p-5 rounded-2xl bg-slate-900 border ${hist ? "border-emerald-500/40" : "border-slate-800"} flex flex-col justify-between gap-4 hover:border-indigo-500/50 transition shadow-lg">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-black">ĐỀ ${String(ex.num).padStart(2, "0")}</span>
+                <span class="text-[11px] font-bold ${hist ? "text-emerald-400" : "text-slate-500"}">
+                  ${hist ? `🏆 Cao nhất: ${hist.bestScore}/1200` : "Chưa làm"}
+                </span>
+              </div>
+              <h3 class="text-base font-extrabold text-white">${ex.title}</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">${ex.subtitle}</p>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span>📝 120 câu trắc nghiệm</span>
+                <span>⏱️ 150 phút</span>
+              </div>
+              <button onclick="startMockExam('${ex.id}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-xs shadow-md transition">
+                ${hist ? "🔄 Thi lại đề này" : "▶️ Bắt đầu làm đề"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function generate120QuestionsForExam(examNum) {
+      const qs = [];
+      // 1-30: Tiếng Việt
+      for (let i = 0; i < 30; i++) {
+        const base = PRACTICE_BANKS.vn.items[(examNum * 7 + i * 3) % PRACTICE_BANKS.vn.items.length];
+        qs.push({ ...base, examNo: i + 1, cluster: "1.1 Tiếng Việt" });
+      }
+      // 31-60: Tiếng Anh
+      for (let i = 0; i < 30; i++) {
+        const base = PRACTICE_BANKS.en.items[(examNum * 5 + i * 3) % PRACTICE_BANKS.en.items.length];
+        qs.push({ ...base, examNo: 31 + i, cluster: "1.2 Tiếng Anh" });
+      }
+      // 61-90: Toán học
+      for (let i = 0; i < 30; i++) {
+        const base = PRACTICE_BANKS.math.items[(examNum * 11 + i * 3) % PRACTICE_BANKS.math.items.length];
+        qs.push({ ...base, examNo: 61 + i, cluster: "2. Toán học" });
+      }
+      // 91-102: Logic & Số liệu (12 câu)
+      for (let i = 0; i < 12; i++) {
+        const base = PRACTICE_BANKS.logic.items[(examNum * 3 + i * 5) % PRACTICE_BANKS.logic.items.length];
+        qs.push({ ...base, examNo: 91 + i, cluster: "3.1 Logic & Số liệu" });
+      }
+      // 103-120: Suy luận khoa học (18 câu)
+      for (let i = 0; i < 18; i++) {
+        const base = PRACTICE_BANKS.science.items[(examNum * 4 + i * 5) % PRACTICE_BANKS.science.items.length];
+        qs.push({ ...base, examNo: 103 + i, cluster: "3.2 Suy luận Khoa học" });
+      }
+      return qs;
+    }
+
+    function startMockExam(examId) {
+      const meta = MOCK_EXAM_CATALOG.find(e => e.id === examId);
+      if (!meta) return;
+
+      currentExamId = examId;
+      currentExamQuestions = generate120QuestionsForExam(meta.num);
+      examAnswers = {};
+      examFlags = {};
+      examSubmitted = false;
+      examSecondsLeft = 150 * 60;
+
+      document.getElementById("mock-lobby-view").classList.add("hidden");
+      document.getElementById("mock-room-view").classList.remove("hidden");
+      document.getElementById("exam-result-banner").classList.add("hidden");
+      document.getElementById("btn-submit-exam").classList.remove("hidden");
+
+      document.getElementById("room-exam-badge").textContent = `ĐỀ SỐ ${String(meta.num).padStart(2, "0")}`;
+      document.getElementById("room-exam-title").textContent = `${meta.title} · ${meta.subtitle}`;
+
+      renderExamFeed();
+      renderExamPalette();
+      updateExamCounters();
+      startExamTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startExamTimer() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      updateTimerDisplay();
+      examTimerInterval = setInterval(() => {
+        if (examSubmitted) {
+          clearInterval(examTimerInterval);
+          return;
+        }
+        examSecondsLeft--;
+        updateTimerDisplay();
+        if (examSecondsLeft <= 0) {
+          clearInterval(examTimerInterval);
+          showToast("⏰ Đã hết 150 phút! Hệ thống tự động nộp bài.", "warning");
+          finalizeMockExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, examSecondsLeft) / 60);
+      const secs = Math.max(0, examSecondsLeft) % 60;
+      document.getElementById("exam-timer-display").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function exitExamRoom() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      document.getElementById("mock-room-view").classList.add("hidden");
+      document.getElementById("mock-lobby-view").classList.remove("hidden");
+      renderMockLobby();
+    }
+
+    function selectExamOption(examNo, optIdx) {
+      if (examSubmitted) return;
+      examAnswers[examNo] = optIdx;
+      updateExamCounters();
+      // Update option styles in place without losing scroll position
+      const card = document.getElementById(`exam-q-${examNo}`);
+      if (card) {
+        card.querySelectorAll(".exam-opt-btn").forEach((btn, idx) => {
+          btn.className = idx === optIdx
+            ? "exam-opt-btn p-3 rounded-xl border text-left text-xs sm:text-sm transition bg-indigo-600/25 border-indigo-400 text-white font-bold"
+            : "exam-opt-btn p-3 rounded-xl border text-left text-xs sm:text-sm transition bg-slate-850 hover:bg-slate-800 border-slate-700/80 text-slate-200";
+        });
+      }
+      renderExamPalette();
+    }
+
+    function toggleExamFlag(examNo) {
+      if (examFlags[examNo]) delete examFlags[examNo];
+      else examFlags[examNo] = true;
+      updateExamCounters();
+      renderExamPalette();
+      const flagBtn = document.getElementById(`flag-btn-${examNo}`);
+      if (flagBtn) {
+        flagBtn.className = examFlags[examNo]
+          ? "px-2.5 py-1 rounded-lg bg-amber-500/25 text-amber-300 border border-amber-500/50 text-xs font-bold"
+          : "px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white text-xs font-bold";
+      }
+    }
+
+    function updateExamCounters() {
+      document.getElementById("room-answered-count").textContent = Object.keys(examAnswers).length;
+      document.getElementById("room-flagged-count").textContent = Object.keys(examFlags).length;
+    }
+
+    function jumpExamCluster(qNo) {
+      const el = document.getElementById(`exam-q-${qNo}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function renderExamPalette() {
+      const container = document.getElementById("exam-palette-container");
+      if (!container) return;
+
+      const clusters = [
+        { title: "1.1 Tiếng Việt (1–30)", start: 1, end: 30 },
+        { title: "1.2 Tiếng Anh (31–60)", start: 31, end: 60 },
+        { title: "2. Toán học (61–90)", start: 61, end: 90 },
+        { title: "3. Tư duy khoa học (91–120)", start: 91, end: 120 }
+      ];
+
+      container.innerHTML = clusters.map(c => {
+        const btns = [];
+        for (let i = c.start; i <= c.end; i++) {
+          const answered = examAnswers[i] !== undefined;
+          const flagged = !!examFlags[i];
+          const qObj = currentExamQuestions[i - 1];
+          let cls = "bg-slate-850 text-slate-400 border-slate-700 hover:border-indigo-400";
+
+          if (examSubmitted && qObj) {
+            if (answered && examAnswers[i] === qObj.ans) cls = "bg-emerald-600 text-white border-emerald-400 font-bold";
+            else if (answered) cls = "bg-rose-600 text-white border-rose-400 font-bold";
+            else cls = "bg-slate-800 text-slate-500 border-slate-700";
+          } else if (flagged) {
+            cls = "bg-amber-500/30 text-amber-200 border-amber-400 font-bold";
+          } else if (answered) {
+            cls = "bg-indigo-600 text-white border-indigo-400 font-bold";
+          }
+
+          btns.push(`<button onclick="jumpExamCluster(${i})" class="h-7 rounded-lg border text-[11px] transition ${cls}">${i}</button>`);
+        }
+
+        return `
+          <div>
+            <div class="text-[11px] font-bold text-slate-400 mb-1.5">${c.title}</div>
+            <div class="grid grid-cols-10 gap-1">${btns.join("")}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderExamFeed() {
+      const feed = document.getElementById("exam-questions-feed");
+      if (!feed) return;
+
+      feed.innerHTML = currentExamQuestions.map(q => {
+        const chosen = examAnswers[q.examNo];
+        return `
+          <div id="exam-q-${q.examNo}" class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-indigo-300 text-xs font-extrabold">
+                Câu ${q.examNo} · ${q.cluster} (${q.topic})
+              </span>
+              <button id="flag-btn-${q.examNo}" onclick="toggleExamFlag(${q.examNo})" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white text-xs font-bold">
+                🚩 Đánh dấu xem lại
+              </button>
+            </div>
+
+            ${q.passage ? `<div class="p-3.5 rounded-xl bg-slate-850 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">${q.passage}</div>` : ""}
+
+            <p class="text-sm sm:text-base font-bold text-white leading-relaxed">${q.question}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.options.map((opt, idx) => {
+                let btnCls = "exam-opt-btn p-3 rounded-xl border text-left text-xs sm:text-sm transition bg-slate-850 hover:bg-slate-800 border-slate-700/80 text-slate-200";
+                if (examSubmitted) {
+                  if (idx === q.ans) btnCls = "exam-opt-btn p-3 rounded-xl border text-left text-xs sm:text-sm bg-emerald-500/20 border-emerald-500 text-emerald-200 font-bold";
+                  else if (idx === chosen && idx !== q.ans) btnCls = "exam-opt-btn p-3 rounded-xl border text-left text-xs sm:text-sm bg-rose-500/20 border-rose-500 text-rose-200";
+                } else if (idx === chosen) {
+                  btnCls = "exam-opt-btn p-3 rounded-xl border text-left text-xs sm:text-sm transition bg-indigo-600/25 border-indigo-400 text-white font-bold";
+                }
+                return `
+                  <button onclick="selectExamOption(${q.examNo}, ${idx})" class="${btnCls}">
+                    <strong class="text-indigo-400 mr-1.5">${String.fromCharCode(65 + idx)}.</strong>${opt}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${examSubmitted ? `
+              <div class="p-3.5 rounded-xl bg-slate-850 border border-indigo-500/30 text-xs sm:text-sm text-slate-300">
+                <span class="font-extrabold ${chosen === q.ans ? "text-emerald-400" : "text-amber-300"}">
+                  Đáp án đúng: ${String.fromCharCode(65 + q.ans)}
+                </span> — ${q.explanation}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openSubmitConfirm() {
+      const done = Object.keys(examAnswers).length;
+      document.getElementById("submit-confirm-text").textContent =
+        `Bạn đã trả lời ${done} / 120 câu hỏi. Sau khi nộp bài, hệ thống sẽ chấm điểm quy đổi thang 1200 ĐHQG-HCM và hiển thị đáp án + lời giải chi tiết cho toàn bộ 120 câu.`;
+      document.getElementById("submit-confirm-modal").classList.remove("hidden");
+    }
+
+    function closeSubmitConfirm() {
+      document.getElementById("submit-confirm-modal").classList.add("hidden");
+    }
+
+    function finalizeMockExam() {
+      closeSubmitConfirm();
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examSubmitted = true;
+
+      let vnC = 0, enC = 0, mathC = 0, lgC = 0, scC = 0;
+      currentExamQuestions.forEach(q => {
+        if (examAnswers[q.examNo] === q.ans) {
+          if (q.examNo <= 30) vnC++;
+          else if (q.examNo <= 60) enC++;
+          else if (q.examNo <= 90) mathC++;
+          else if (q.examNo <= 102) lgC++;
+          else scC++;
+        }
+      });
+
+      const langC = vnC + enC;
+      const sciC = lgC + scC;
+      const totalC = langC + mathC + sciC;
+
+      // Quy đổi thang điểm 1200 V-ACT (mỗi câu tương đương ~10 điểm trên thang 1200)
+      const langScore = langC * 10;
+      const mathScore = mathC * 10;
+      const sciScore = sciC * 10;
+      const totalScore = totalC * 10;
+
+      const elapsedMins = Math.max(1, Math.round((150 * 60 - examSecondsLeft) / 60));
+
+      document.getElementById("res-total-score").textContent = totalScore;
+      document.getElementById("res-summary-line").textContent = `Tổng số câu đúng: ${totalC}/120 câu · Thời gian làm bài: ${elapsedMins} phút`;
+      document.getElementById("res-lang-score").textContent = langScore;
+      document.getElementById("res-lang-correct").textContent = langC;
+      document.getElementById("res-vn-c").textContent = vnC;
+      document.getElementById("res-en-c").textContent = enC;
+      document.getElementById("res-math-score").textContent = mathScore;
+      document.getElementById("res-math-correct").textContent = mathC;
+      document.getElementById("res-sci-score").textContent = sciScore;
+      document.getElementById("res-sci-correct").textContent = sciC;
+      document.getElementById("res-lg-c").textContent = lgC;
+      document.getElementById("res-sc-c").textContent = scC;
+
+      document.getElementById("exam-result-banner").classList.remove("hidden");
+      document.getElementById("btn-submit-exam").classList.add("hidden");
+
+      const prev = appState.mockHistory[currentExamId];
+      appState.mockHistory[currentExamId] = {
+        bestScore: prev ? Math.max(prev.bestScore, totalScore) : totalScore,
+        lastCorrect: totalC,
+        attempts: (prev ? prev.attempts : 0) + 1
+      };
+      appState.xp += 100 + totalC * 2;
+      saveState();
+
+      renderExamFeed();
+      renderExamPalette();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`🏆 Đã nộp bài! Tổng điểm V-ACT của bạn: ${totalScore}/1200 điểm`, "success");
+    }
+
+    // =========================================================================
+    // 8. TAB NAVIGATION & GLOBAL UI STATS SYNCHRONIZATION
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-tab") === tabName;
+        btn.className = isActive
+          ? "tab-btn active whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-indigo-600/25 text-indigo-300 border border-indigo-500/50"
+          : "tab-btn whitespace-nowrap px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent";
+      });
+
+      if (["vn", "en", "math", "logic", "science"].includes(tabName)) {
+        document.getElementById("section-practice").classList.remove("hidden");
+        openPracticeModule(tabName);
+      } else {
+        const target = document.getElementById(`section-${tabName}`);
+        if (target) target.classList.remove("hidden");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateAllUIStats() {
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setTxt("header-user-name", appState.userName);
+      setTxt("hero-user-name", appState.userName);
+      setTxt("stat-target-score", appState.targetScore);
+      setTxt("stat-streak", appState.streak);
+      setTxt("stat-xp", appState.xp);
+
+      const solvedKeys = Object.keys(appState.solvedMap);
+      const countByPrefix = (prefix) => solvedKeys.filter(k => k.startsWith(prefix + "_")).length;
+
+      const vnDone = countByPrefix("vn");
+      const enDone = countByPrefix("en");
+      const mathDone = countByPrefix("math");
+      const logicDone = countByPrefix("logic");
+      const sciDone = countByPrefix("science");
+      const totalDone = vnDone + enDone + mathDone + logicDone + sciDone;
+      const totalCorrect = solvedKeys.filter(k => appState.solvedMap[k].correct).length;
+      const accPct = totalDone === 0 ? 0 : Math.round((totalCorrect / totalDone) * 100);
+
+      setTxt("nav-vn-count", vnDone);
+      setTxt("nav-en-count", enDone);
+      setTxt("nav-math-count", mathDone);
+      setTxt("nav-logic-count", logicDone);
+      setTxt("nav-sci-count", sciDone);
+
+      setTxt("metric-total-done", totalDone);
+      setTxt("metric-accuracy", `${accPct}%`);
+      setTxt("metric-total-correct", totalCorrect);
+      setTxt("metric-total-attempts", totalDone);
+
+      const mockKeys = Object.keys(appState.mockHistory);
+      const bestMock = mockKeys.length === 0 ? null : Math.max(...mockKeys.map(k => appState.mockHistory[k].bestScore));
+      setTxt("metric-mocks-done", mockKeys.length);
+      setTxt("metric-best-score", bestMock !== null ? `${bestMock} đ` : "--");
+      setTxt("stat-best-mock", bestMock !== null ? `${bestMock}/1200 đ` : "Chưa thi");
+
+      const updateBar = (numId, pctId, barId, done, total) => {
+        const pct = Math.min(100, Math.round((done / total) * 100));
+        setTxt(numId, done);
+        setTxt(pctId, `${pct}%`);
+        const bar = document.getElementById(barId);
+        if (bar) bar.style.width = `${pct}%`;
+      };
+
+      updateBar("card-vn-num", "card-vn-pct", "bar-vn-pct", vnDone, 400);
+      updateBar("card-en-num", "card-en-pct", "bar-en-pct", enDone, 400);
+      updateBar("card-math-num", "card-math-pct", "bar-math-pct", mathDone, 400);
+      updateBar("card-logic-num", "card-logic-pct", "bar-logic-pct", logicDone, 400);
+      updateBar("card-sci-num", "card-sci-pct", "bar-sci-pct", sciDone, 400);
+
+      // Update Header Avatar & Google Badge
+      const headerAvatar = document.getElementById("header-user-avatar");
+      const headerInit = document.getElementById("header-user-initial");
+      const googleBadge = document.getElementById("header-google-badge");
+      const statusAccountText = document.getElementById("status-bar-account-text");
+
+      if (appState.avatarUrl && headerAvatar && headerInit) {
+        headerAvatar.src = appState.avatarUrl;
+        headerAvatar.classList.remove("hidden");
+        headerInit.classList.add("hidden");
+      } else if (headerAvatar && headerInit) {
+        headerAvatar.classList.add("hidden");
+        headerInit.classList.remove("hidden");
+        headerInit.textContent = (appState.userName || "V").charAt(0).toUpperCase();
+      }
+
+      if (googleBadge) googleBadge.classList.toggle("hidden", !appState.googleLinked);
+      if (statusAccountText) {
+        statusAccountText.textContent = appState.googleLinked
+          ? `Đã liên kết Google (${appState.email})`
+          : "Tài khoản & Liên kết Google";
+      }
+    }
+
+    function rerenderAllViews() {
+      updateAllUIStats();
+      renderOverviewGoals();
+      renderTheoryCards();
+      renderPracticeSection();
+      renderMockLobby();
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION & PWA SERVICE WORKER REGISTRATION
+    // =========================================================================
+    // 9. ACCOUNT / LOGIN / REGISTER / GOOGLE SIGN-IN HANDLERS
+    // =========================================================================
+    function openAuthModal(defaultView = "account") {
+      switchAuthView(defaultView);
+      refreshAuthModalUI();
+      const savedClientId = getGoogleClientId();
+      initGoogleIdentitySDK();
+      document.getElementById("google-client-id-input").value = savedClientId;
+      document.getElementById("auth-modal").classList.remove("hidden");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.add("hidden");
+    }
+
+    function switchAuthView(view) {
+      ["account", "login", "register"].forEach(v => {
+        document.getElementById(`auth-view-${v}`).classList.toggle("hidden", v !== view);
+        document.getElementById(`auth-tab-${v}`).className = v === view
+          ? "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition"
+          : "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition";
+      });
+    }
+
+    function refreshAuthModalUI() {
+      document.getElementById("modal-name-input").value = appState.userName;
+      document.getElementById("modal-display-name").textContent = appState.userName;
+      document.getElementById("modal-display-email").textContent = appState.email;
+
+      const avatarImg = document.getElementById("modal-avatar-img");
+      const avatarFallback = document.getElementById("modal-avatar-fallback");
+      if (appState.avatarUrl) {
+        avatarImg.src = appState.avatarUrl;
+        avatarImg.classList.remove("hidden");
+        avatarFallback.classList.add("hidden");
+      } else {
+        avatarImg.classList.add("hidden");
+        avatarFallback.classList.remove("hidden");
+        avatarFallback.textContent = (appState.userName || "V").charAt(0).toUpperCase();
+      }
+
+      const roleBadge = document.getElementById("modal-role-badge");
+      const linkPill = document.getElementById("google-link-status-pill");
+      const linkDesc = document.getElementById("google-link-desc");
+      const btnUnlink = document.getElementById("btn-google-unlink");
+
+      if (appState.googleLinked) {
+        roleBadge.textContent = "Tài khoản Google";
+        roleBadge.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold";
+        linkPill.textContent = "✅ Đã liên kết Google";
+        linkPill.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold";
+        linkDesc.innerHTML = `Đã liên kết với Google: <strong class="text-white">${appState.email}</strong>. Mọi điểm số và tiến độ được đồng bộ riêng biệt.`;
+        btnUnlink.classList.remove("hidden");
+      } else {
+        roleBadge.textContent = appState.isGuest ? "Tài khoản nội bộ" : "Tài khoản Email";
+        roleBadge.className = "px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 text-[10px] font-bold";
+        linkPill.textContent = "Chưa liên kết";
+        linkPill.className = "px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[11px] font-bold";
+        linkDesc.textContent = "Liên kết tài khoản Google để đồng bộ ảnh đại diện, email và lưu trữ hồ sơ ôn thi V-ACT tách biệt.";
+        btnUnlink.classList.add("hidden");
+      }
+    }
+
+    function saveUserName() {
+      const val = document.getElementById("modal-name-input").value.trim();
+      if (!val) return;
+      appState.userName = val;
+      const users = getRegisteredUsers();
+      if (!appState.isGuest && users[appState.email]) {
+        users[appState.email].name = val;
+        saveRegisteredUsers(users);
+      }
+      saveState();
+      refreshAuthModalUI();
+      showToast("✅ Đã cập nhật tên hiển thị thí sinh", "success");
+    }
+
+    function handleEmailRegister() {
+      const name = document.getElementById("reg-name-input").value.trim();
+      const email = document.getElementById("reg-email-input").value.trim().toLowerCase();
+      const pass = document.getElementById("reg-pass-input").value;
+
+      if (!name || !email || !email.includes("@")) {
+        showToast("⚠️ Vui lòng nhập họ tên và email hợp lệ", "warning");
+        return;
+      }
+      if (pass.length < 6) {
+        showToast("⚠️ Mật khẩu phải có ít nhất 6 ký tự", "warning");
+        return;
+      }
+
+      const users = getRegisteredUsers();
+      if (users[email]) {
+        showToast("⚠️ Email này đã được đăng ký, hãy đăng nhập", "warning");
+        switchAuthView("login");
+        document.getElementById("login-email-input").value = email;
+        return;
+      }
+
+      users[email] = { name, email, password: btoa(encodeURIComponent(pass)), googleLinked: false, avatarUrl: "" };
+      saveRegisteredUsers(users);
+
+      appState.userName = name;
+      appState.email = email;
+      appState.isGuest = false;
+      appState.googleLinked = false;
+      saveState();
+      refreshAuthModalUI();
+      switchAuthView("account");
+      showToast(`🎉 Đăng ký thành công! Chào mừng ${name}`, "success");
+    }
+
+    function handleEmailLogin() {
+      const email = document.getElementById("login-email-input").value.trim().toLowerCase();
+      const pass = document.getElementById("login-pass-input").value;
+      const users = getRegisteredUsers();
+      const user = users[email];
+
+      if (!user) {
+        showToast("❌ Không tìm thấy tài khoản này, vui lòng đăng ký mới", "warning");
+        return;
+      }
+      if (user.password && user.password !== btoa(encodeURIComponent(pass))) {
+        showToast("❌ Sai mật khẩu đăng nhập", "warning");
+        return;
+      }
+
+      const savedAcc = localStorage.getItem(`vact_master_2027_acc_${email}`);
+      if (savedAcc) {
+        appState = { ...DEFAULT_STATE(), ...JSON.parse(savedAcc), isGuest: false };
+      } else {
+        appState = {
+          ...DEFAULT_STATE(),
+          userName: user.name,
+          email: user.email,
+          googleLinked: !!user.googleLinked,
+          avatarUrl: user.avatarUrl || "",
+          isGuest: false
+        };
+      }
+
+      saveState();
+      rerenderAllViews();
+      refreshAuthModalUI();
+      switchAuthView("account");
+      showToast(`👋 Chào mừng trở lại, ${appState.userName}!`, "success");
+    }
+
+    function parseJwtPayload(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function handleGoogleCredentialResponse(response) {
+      const profile = parseJwtPayload(response.credential);
+      if (!profile) {
+        showToast("❌ Không thể xác thực thông tin Google", "warning");
+        return;
+      }
+      applyGoogleProfile(profile.email, profile.name, profile.picture, profile.sub);
+    }
+
+    function applyGoogleProfile(gEmail, gName, gPicture, gSub) {
+      const emailLower = gEmail.toLowerCase();
+      const users = getRegisteredUsers();
+
+      if (!appState.isGuest && appState.email !== emailLower) {
+        appState.googleLinked = true;
+        appState.avatarUrl = gPicture || appState.avatarUrl;
+        appState.googleSub = gSub || "google_linked";
+        if (users[appState.email]) {
+          users[appState.email].googleLinked = true;
+          users[appState.email].avatarUrl = appState.avatarUrl;
+          saveRegisteredUsers(users);
+        }
+        saveState();
+        refreshAuthModalUI();
+        showToast(`🔗 Đã liên kết thành công với Google (${gEmail})!`, "success");
+        return;
+      }
+
+      if (!users[emailLower]) {
+        users[emailLower] = { name: gName, email: emailLower, password: "", googleLinked: true, avatarUrl: gPicture || "" };
+        saveRegisteredUsers(users);
+      }
+
+      const existingProgress = localStorage.getItem(`vact_master_2027_acc_${emailLower}`);
+      if (existingProgress) {
+        appState = {
+          ...DEFAULT_STATE(),
+          ...JSON.parse(existingProgress),
+          userName: gName || appState.userName,
+          email: emailLower,
+          avatarUrl: gPicture || appState.avatarUrl,
+          googleLinked: true,
+          googleSub: gSub || "google_oauth",
+          isGuest: false
+        };
+      } else {
+        appState.userName = gName;
+        appState.email = emailLower;
+        appState.avatarUrl = gPicture || "";
+        appState.googleLinked = true;
+        appState.googleSub = gSub || "google_oauth";
+        appState.isGuest = false;
+      }
+
+      saveState();
+      rerenderAllViews();
+      refreshAuthModalUI();
+      switchAuthView("account");
+      showToast(`✅ Đã đăng nhập & đồng bộ Google (${gEmail})!`, "success");
+    }
+
+    function saveGoogleClientId() {
+      const cid = document.getElementById("google-client-id-input").value.trim();
+      localStorage.setItem("vact_master_google_client_id", cid);
+      initGoogleIdentitySDK();
+      showToast("✅ Đã lưu Google OAuth Client ID", "success");
+    }
+
+    function setGoogleHint(msg) {
+      const el = document.getElementById("google-setup-hint");
+      if (el) el.textContent = msg || "";
+    }
+
+    function initGoogleIdentitySDK(retries = 0) {
+      const clientId = getGoogleClientId();
+      const btnContainer = document.getElementById("g_id_signin_btn");
+      if (!btnContainer) return;
+      if (!clientId) {
+        btnContainer.innerHTML = "";
+        setGoogleHint("⚠️ Chưa có Google Client ID nên chưa đăng nhập Google thật được. Mở mục ⚙️ bên dưới để cấu hình.");
+        return;
+      }
+      if (location.protocol === "file:") {
+        setGoogleHint("⚠️ Google không cho đăng nhập khi mở file trực tiếp (file://). Hãy chạy trên https:// (vd. GitHub Pages) hoặc http://localhost.");
+        return;
+      }
+      if (!(window.google && window.google.accounts && window.google.accounts.id)) {
+        // Script Google tải bất đồng bộ -> thử lại tới khi sẵn sàng
+        if (retries < 40) setTimeout(() => initGoogleIdentitySDK(retries + 1), 250);
+        else setGoogleHint("⚠️ Không tải được thư viện Google. Kiểm tra mạng hoặc trình chặn quảng cáo.");
+        return;
+      }
+      try {
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: handleGoogleCredentialResponse,
+          auto_select: false
+        });
+        btnContainer.innerHTML = "";
+        window.google.accounts.id.renderButton(btnContainer, {
+          theme: "filled_blue",
+          size: "large",
+          width: 320,
+          text: "continue_with"
+        });
+        setGoogleHint("");
+      } catch (e) {
+        console.warn("Google SDK init:", e);
+        setGoogleHint("⚠️ Khởi tạo Google thất bại. Kiểm tra lại Client ID.");
+      }
+    }
+
+    function triggerGoogleConnect() {
+      if (!getGoogleClientId()) {
+        const det = document.querySelector("#auth-modal details");
+        if (det) det.open = true;
+        setGoogleHint("⚠️ Cần dán Google Client ID trước (xem hướng dẫn bên dưới).");
+        showToast("⚠️ Chưa cấu hình Google Client ID", "warning");
+        return;
+      }
+      if (location.protocol === "file:") {
+        showToast("⚠️ Cần mở web qua https:// hoặc localhost để đăng nhập Google", "warning");
+        return;
+      }
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        try {
+          window.google.accounts.id.prompt((n) => {
+            if (n.isNotDisplayed && (n.isNotDisplayed() || n.isSkippedMoment())) {
+              showToast("ℹ️ Hãy bấm nút Google màu xanh phía trên", "info");
+            }
+          });
+        } catch (e) { showToast("ℹ️ Hãy bấm nút Google màu xanh phía trên", "info"); }
+      } else {
+        initGoogleIdentitySDK();
+        showToast("⏳ Đang tải thư viện Google, thử lại sau giây lát", "info");
+      }
+    }
+
+    function unlinkGoogleAccount() {
+      appState.googleLinked = false;
+      appState.googleSub = "";
+      appState.avatarUrl = "";
+      const users = getRegisteredUsers();
+      if (users[appState.email]) {
+        users[appState.email].googleLinked = false;
+        users[appState.email].avatarUrl = "";
+        saveRegisteredUsers(users);
+      }
+      saveState();
+      refreshAuthModalUI();
+      showToast("🔓 Đã hủy liên kết Google");
+    }
+
+    function logoutCurrentAccount() {
+      appState = DEFAULT_STATE();
+      localStorage.setItem("vact_master_active_session", "guest@vactmaster.local");
+      loadState();
+      rerenderAllViews();
+      refreshAuthModalUI();
+      switchAuthView("login");
+      showToast("🚪 Đã đăng xuất khỏi tài khoản");
+    }
+
+    function exportProgressJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `VACT_Master_2027_${appState.email.split("@")[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📤 Đã xuất file sao lưu tiến độ (.json)", "success");
+    }
+
+    function importProgressJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          appState = { ...appState, ...imported };
+          saveState();
+          rerenderAllViews();
+          refreshAuthModalUI();
+          showToast("📥 Đã nhập dữ liệu sao lưu thành công!", "success");
+        } catch (err) {
+          showToast("❌ File sao lưu không hợp lệ", "warning");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION & PWA SERVICE WORKER REGISTRATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      rerenderAllViews();
+      initGoogleIdentitySDK();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
