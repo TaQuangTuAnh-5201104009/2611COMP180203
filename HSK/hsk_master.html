@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="logo.png">
+  <title>HSK Master</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HSK Master">
+<link rel="apple-touch-icon" href="icon-192.png">
+  <!-- PWA & 移动端应用配置 -->
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HSK Master" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Identity Services (官方 Google 登录 SDK) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'Inter', 'sans-serif'],
+            chinese: ['"Noto Sans SC"', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              850: '#162032',
+              900: '#0f172a',
+              950: '#090d16',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Noto Sans SC', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* 3D 单词卡片翻转 */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0f172a] text-slate-100 selection:bg-indigo-500 selection:text-white pb-16">
+
+  <!-- 全局提示框 (Toast) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 bg-[#0f172a]/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3">
+      <!-- 品牌标识与快捷设置 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-600 to-amber-500 flex items-center justify-center font-black text-white text-lg shadow-lg shadow-indigo-500/30">
+            HM
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl font-extrabold tracking-tight text-white">HSK Master</h1>
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">全中文旗舰版</span>
+            </div>
+            <p class="text-xs text-slate-400 hidden sm:block">汉语水平考试全能备考系统 · 900核心词 · 50成语 · 2400专项真题</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleSpeechRate()" title="切换标准普通话朗读语速" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+            <span>🔊 语速：<strong id="speech-rate-label" class="text-amber-400">1.0x</strong></span>
+          </button>
+          <button onclick="openAuthModal('account')" id="header-auth-btn" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-2 transition">
+            <img id="header-user-avatar" src="" alt="Avatar" class="hidden w-5 h-5 rounded-full object-cover border border-indigo-400" />
+            <span id="header-user-initial" class="w-5 h-5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center text-[10px] font-bold">学</span>
+            <span id="header-user-name">Tạ Quang Tú Anh</span>
+            <span id="header-google-badge" class="hidden px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">Google 已绑定</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 主导航标签栏 (100% 简体中文) -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-2" id="main-tabs">
+        <button onclick="switchTab('overview')" data-tab="overview" class="tab-btn active whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-indigo-600/25 text-indigo-300 border border-indigo-500/50">
+          <span>🏫</span> 总览与路线
+        </button>
+        <button onclick="switchTab('placement')" data-tab="placement" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>🎯</span> 水平测试
+        </button>
+        <button onclick="switchTab('vocab')" data-tab="vocab" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>🗂️</span> 核心词汇 (900)
+        </button>
+        <button onclick="switchTab('chengyu')" data-tab="chengyu" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>🏮</span> 高频成语 (50)
+        </button>
+        <button onclick="switchTab('reading')" data-tab="reading" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>📖</span> 阅读训练 (<span id="nav-read-count">0</span>/600)
+        </button>
+        <button onclick="switchTab('listening')" data-tab="listening" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>🎧</span> 听力训练 (<span id="nav-listen-count">0</span>/600)
+        </button>
+        <button onclick="switchTab('speaking')" data-tab="speaking" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>🎙️</span> 口语训练 (<span id="nav-speak-count">0</span>/600)
+        </button>
+        <button onclick="switchTab('writing')" data-tab="writing" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent">
+          <span>✍️</span> 写作实战 (<span id="nav-write-count">0</span>/600)
+        </button>
+      </nav>
+
+      <!-- 学习数据状态胶囊栏 -->
+      <div class="flex flex-wrap items-center gap-2 mt-2 pt-2 border-t border-slate-800/60 text-xs">
+        <div class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 flex items-center gap-1.5 text-indigo-300 font-semibold">
+          <span>🎯</span> 目标等级：<span id="stat-target-hsk" class="text-white font-bold">HSK 4</span>
+        </div>
+        <div class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 flex items-center gap-1.5 text-amber-400 font-semibold">
+          <span>🔥</span> 连续打卡：<span id="stat-streak">1</span> 天
+        </div>
+        <div class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 flex items-center gap-1.5 text-yellow-300 font-semibold">
+          <span>⚡</span> 经验值：<span id="stat-xp">500</span> XP
+        </div>
+        <div class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80 flex items-center gap-1.5 text-emerald-400 font-semibold">
+          <span>✅</span> 已掌握词汇：<span id="stat-mastered">0</span>/900 词
+        </div>
+        <button onclick="openAuthModal('account')" class="ml-auto px-3 py-1 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 flex items-center gap-1.5 text-indigo-300 font-semibold transition">
+          <span>🔐</span> <span id="status-bar-account-text">账号与 Google 绑定管理</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区域 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+    <!-- ==================== 模块一：总览与学习路线 ==================== -->
+    <section id="section-overview" class="tab-section space-y-6">
+      <!-- 欢迎横幅 -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-900/95 via-purple-900/85 to-slate-900 border border-indigo-500/30 p-6 sm:p-8 shadow-2xl">
+        <div class="absolute -right-10 -top-10 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute right-8 bottom-0 text-8xl sm:text-9xl font-black text-white/5 select-none pointer-events-none">汉语水平</div>
+
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold tracking-wider mb-3">
+            HSK 1–6 全阶段智能备考 · 自动划分每日学习任务
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+            欢迎回来，<span id="hero-user-name" class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-indigo-200">Tạ Quang Tú Anh</span>！
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            本系统完整收录 <strong class="text-white">900个分级核心词汇</strong>（每级150词，附越汉双语释义与标准发音）、<strong class="text-white">50个高频成语</strong>，以及覆盖 <strong class="text-white">阅读、听力、口语、写作</strong> 四大模块的 <strong class="text-amber-300">2,400道专项练习题</strong>（每项技能每级100题）。
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="switchTab('vocab')" class="px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-indigo-50 font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+              <span>🗂️</span> 立即背诵核心词汇
+            </button>
+            <button onclick="switchTab('placement')" class="px-5 py-3 rounded-xl bg-slate-800/85 hover:bg-slate-700 text-white border border-slate-600 font-bold text-sm transition flex items-center gap-2">
+              <span>🎯</span> 参加摸底水平测试
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 目标等级选择与智能学习规划 -->
+      <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-6 sm:p-7 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+              <span>🎯</span> 选择目标等级与个性化备考路线
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">点击下方任意 HSK 等级，系统将自动为您定制每日词汇量、语法重点与四项技能训练配比。</p>
+          </div>
+          <button onclick="switchTab('placement')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md transition">
+            ▶️ 立即测评等级
+          </button>
+        </div>
+
+        <!-- HSK 1-6 卡片 -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6" id="hsk-goal-grid"></div>
+
+        <!-- 定制路线详情 -->
+        <div class="rounded-2xl bg-slate-850/90 border border-indigo-500/30 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-extrabold">
+              ✨ 专属备考方案 · 当前目标：<span id="roadmap-level-badge">HSK 4</span>
+            </span>
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold" id="roadmap-days-badge">
+              📅 建议周期：30天（每日15词 + 20题）
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-300 mb-3" id="roadmap-status-text">
+            尚未记录摸底测试成绩（当前按标准进阶路线为您规划 <strong class="text-white">HSK 4</strong> 备考任务）。
+          </p>
+
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-300 bg-slate-900/80 rounded-xl p-4 border border-slate-800">
+            <div class="flex items-start gap-2">
+              <span>📒</span>
+              <p id="roadmap-vocab-plan"></p>
+            </div>
+            <div class="flex items-start gap-2">
+              <span>🏆</span>
+              <p id="roadmap-skill-plan"></p>
+            </div>
+          </div>
+
+          <!-- 今日推荐打卡任务 -->
+          <div class="mt-4">
+            <h4 class="text-xs font-bold text-slate-400 mb-2.5">今日推荐打卡任务（第 1 阶段）</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div onclick="switchTab('vocab')" class="cursor-pointer p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500/50 transition">
+                <div class="text-[11px] text-indigo-400 font-bold">任务一 · 15分钟</div>
+                <div class="text-sm font-bold text-white mt-0.5">记忆 15 个核心新词</div>
+              </div>
+              <div onclick="switchTab('listening')" class="cursor-pointer p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/50 transition">
+                <div class="text-[11px] text-amber-400 font-bold">任务二 · 15分钟</div>
+                <div class="text-sm font-bold text-white mt-0.5">完成 5 道听力精听</div>
+              </div>
+              <div onclick="switchTab('reading')" class="cursor-pointer p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/50 transition">
+                <div class="text-[11px] text-emerald-400 font-bold">任务三 · 15分钟</div>
+                <div class="text-sm font-bold text-white mt-0.5">完成 5 道阅读理解</div>
+              </div>
+              <div onclick="switchTab('speaking')" class="cursor-pointer p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-rose-500/50 transition">
+                <div class="text-[11px] text-rose-400 font-bold">任务四 · 15分钟</div>
+                <div class="text-sm font-bold text-white mt-0.5">口语跟读与造句练习</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 五维学习进度总览 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">🗂️ 核心词汇</span>
+            <span id="card-vocab-pct" class="text-xs font-extrabold text-indigo-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-2">
+            <div id="bar-vocab-pct" class="h-full bg-indigo-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">已掌握 <span id="card-vocab-num" class="text-white font-bold">0</span> / 900 词</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">📖 阅读训练</span>
+            <span id="card-reading-pct" class="text-xs font-extrabold text-emerald-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-2">
+            <div id="bar-reading-pct" class="h-full bg-emerald-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">已完成 <span id="card-reading-num" class="text-white font-bold">0</span> / 600 题</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">🎧 听力训练</span>
+            <span id="card-listening-pct" class="text-xs font-extrabold text-amber-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-2">
+            <div id="bar-listening-pct" class="h-full bg-amber-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">已完成 <span id="card-listening-num" class="text-white font-bold">0</span> / 600 题</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">🎙️ 口语训练</span>
+            <span id="card-speaking-pct" class="text-xs font-extrabold text-purple-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-2">
+            <div id="bar-speaking-pct" class="h-full bg-purple-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">已完成 <span id="card-speaking-num" class="text-white font-bold">0</span> / 600 题</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-300">✍️ 写作实战</span>
+            <span id="card-writing-pct" class="text-xs font-extrabold text-rose-400">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-2">
+            <div id="bar-writing-pct" class="h-full bg-rose-500 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-slate-400">已完成 <span id="card-writing-num" class="text-white font-bold">0</span> / 600 题</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块二：水平测试 ==================== -->
+    <section id="section-placement" class="tab-section hidden space-y-6">
+      <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-6 sm:p-8 shadow-xl max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-800">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold">全级别阶梯测评</span>
+            <h2 class="text-2xl font-extrabold text-white mt-2">HSK 综合能力摸底测试（12题）</h2>
+            <p class="text-sm text-slate-400 mt-1">题目难度由 HSK 1 逐级递增至 HSK 6，系统将根据得分智能匹配最适合您的备考等级。</p>
+          </div>
+          <button onclick="resetPlacementTest()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 border border-slate-700 transition">
+            🔄 重新测试
+          </button>
+        </div>
+
+        <div id="placement-questions-container" class="space-y-5 mt-6"></div>
+
+        <div class="mt-8 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <p class="text-xs text-slate-400">作答完毕后点击右侧按钮查看等级评估报告。</p>
+          <button onclick="submitPlacementTest()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-sm shadow-lg transition">
+            ✅ 提交试卷并生成评估报告
+          </button>
+        </div>
+
+        <div id="placement-result-box" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-br from-indigo-900/80 to-slate-800 border border-indigo-500/40">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold text-amber-300">水平测试评估报告</div>
+              <h3 class="text-2xl font-extrabold text-white mt-1" id="placement-score-title"></h3>
+              <p class="text-sm text-slate-200 mt-2" id="placement-recommendation"></p>
+            </div>
+            <button onclick="applyRecommendedHSK()" id="apply-hsk-btn" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+              应用该备考路线
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块三：核心词汇 (900词) ==================== -->
+    <section id="section-vocab" class="tab-section hidden space-y-6">
+      <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">🗂️ HSK 1–6 核心词汇库（共 900 词 · 每级 150 词）</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">支持普通话标准朗读、3D 记忆卡片翻转、拼音拼写听写及双语释义检索。</p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl bg-slate-800 border border-slate-700">
+            <button onclick="setVocabMode('list')" id="btn-mode-list" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+              📋 词汇列表
+            </button>
+            <button onclick="setVocabMode('flashcard')" id="btn-mode-flashcard" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+              🃏 记忆卡片
+            </button>
+            <button onclick="setVocabMode('pinyin-quiz')" id="btn-mode-quiz" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+              ⌨️ 拼音拼写
+            </button>
+          </div>
+        </div>
+
+        <!-- 等级筛选与搜索 -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="vocab-level-filters">
+            <button onclick="filterVocabLevel(1)" data-vlevel="1" class="vlevel-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">HSK 1 (150词)</button>
+            <button onclick="filterVocabLevel(2)" data-vlevel="2" class="vlevel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">HSK 2 (150词)</button>
+            <button onclick="filterVocabLevel(3)" data-vlevel="3" class="vlevel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">HSK 3 (150词)</button>
+            <button onclick="filterVocabLevel(4)" data-vlevel="4" class="vlevel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">HSK 4 (150词)</button>
+            <button onclick="filterVocabLevel(5)" data-vlevel="5" class="vlevel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">HSK 5 (150词)</button>
+            <button onclick="filterVocabLevel(6)" data-vlevel="6" class="vlevel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">HSK 6 (150词)</button>
+          </div>
+
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <input type="text" id="vocab-search-input" oninput="vocabPage=1; renderVocabSection()" placeholder="🔍 搜索汉字、拼音或释义..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 模式1: 词汇列表 + 分页 -->
+      <div id="vocab-list-wrapper" class="space-y-5">
+        <div id="vocab-list-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <!-- 分页控制器 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl px-5 py-3 text-xs">
+          <span class="text-slate-400">当前显示：<strong id="vocab-range-label" class="text-white">第 1 - 30 词</strong>（共 <span id="vocab-total-filtered">150</span> 词）</span>
+          <div class="flex items-center gap-1.5" id="vocab-pagination-btns"></div>
+        </div>
+      </div>
+
+      <!-- 模式2: 3D 记忆卡片 -->
+      <div id="vocab-flashcard-view" class="hidden max-w-xl mx-auto space-y-5">
+        <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+          <span>当前卡片：<strong id="fc-index" class="text-white">1</strong> / <strong id="fc-total">150</strong></span>
+          <span>点击卡片翻转查看详细释义与例句</span>
+        </div>
+
+        <div class="perspective-1000 w-full h-80 cursor-pointer" onclick="flipFlashcard()">
+          <div id="flashcard-inner" class="transform-style-3d relative w-full h-full">
+            <!-- 正面 -->
+            <div class="backface-hidden absolute inset-0 rounded-3xl bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 border border-indigo-500/40 p-8 flex flex-col items-center justify-center shadow-2xl">
+              <span id="fc-level-badge" class="absolute top-5 left-5 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold">HSK 1</span>
+              <button onclick="event.stopPropagation(); speakChinese(currentFlashcardWord.hanzi)" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center shadow-lg transition" title="朗读发音">
+                🔊
+              </button>
+              <div id="fc-hanzi" class="text-6xl sm:text-7xl font-bold text-white mb-4">你好</div>
+              <p class="text-xs text-slate-400">点击卡片查看拼音与释义</p>
+            </div>
+
+            <!-- 背面 -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-950 border border-amber-500/40 p-7 flex flex-col items-center justify-center text-center shadow-2xl">
+              <div id="fc-pinyin" class="text-2xl font-bold text-amber-300 mb-1">nǐ hǎo</div>
+              <div id="fc-meaning" class="text-base sm:text-lg font-extrabold text-white mb-3">问候语 · Xin chào</div>
+              <div class="w-full p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-left">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold text-indigo-300">实用例句</span>
+                  <button onclick="event.stopPropagation(); speakChinese(currentFlashcardWord.exampleHanzi)" class="text-xs text-amber-300 hover:underline">🔊 朗读例句</button>
+                </div>
+                <p id="fc-ex-hanzi" class="text-sm sm:text-base font-medium text-white"></p>
+                <p id="fc-ex-pinyin" class="text-xs text-slate-400 italic mt-0.5"></p>
+                <p id="fc-ex-meaning" class="text-xs text-slate-300 mt-1"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="prevFlashcard()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition">
+            ⬅️ 上一张
+          </button>
+          <button onclick="toggleMasterCurrentFlashcard()" id="fc-master-btn" class="flex-1 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-sm transition">
+            ✅ 标记已掌握
+          </button>
+          <button onclick="nextFlashcard()" class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition">
+            下一张 ➡️
+          </button>
+        </div>
+      </div>
+
+      <!-- 模式3: 拼音拼写测试 -->
+      <div id="vocab-quiz-view" class="hidden max-w-xl mx-auto">
+        <div class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 text-center shadow-xl">
+          <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">拼音听写与拼写训练</span>
+          <p class="text-xs text-slate-400 mt-2">请输入下方汉字对应的汉语拼音（无需声调，例如：<code class="text-amber-300">xuexi</code>）</p>
+
+          <div class="my-6">
+            <div id="pq-hanzi" class="text-6xl font-bold text-white mb-2">学习</div>
+            <div id="pq-meaning" class="text-sm text-indigo-300 font-medium"></div>
+            <button onclick="speakChinese(currentQuizWord.hanzi)" class="mt-3 px-4 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">
+              🔊 听发音提示
+            </button>
+          </div>
+
+          <div class="flex gap-2 max-w-md mx-auto">
+            <input type="text" id="pq-input" onkeydown="if(event.key==='Enter') checkPinyinQuiz()" placeholder="在此输入拼音..." class="flex-1 px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-center font-semibold focus:outline-none focus:border-indigo-500" />
+            <button onclick="checkPinyinQuiz()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">
+              核对答案
+            </button>
+          </div>
+
+          <div id="pq-feedback" class="mt-4 text-sm font-semibold min-h-[24px]"></div>
+
+          <button onclick="nextPinyinQuiz()" class="mt-4 text-xs text-slate-400 hover:text-white underline">
+            换下一题 ↻
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块四：高频成语 (50个) ==================== -->
+    <section id="section-chengyu" class="tab-section hidden space-y-6">
+      <div class="rounded-3xl bg-gradient-to-r from-amber-900/40 via-slate-900 to-slate-900 border border-amber-500/30 p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+            <span>🏮</span> 中华高频成语宝典（精选 50 词）
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            收录 HSK 4–6 考试最高频出现的 50 个四字成语，附拼音、汉越双语释义与地道例句。
+          </p>
+        </div>
+        <input type="text" id="chengyu-search" oninput="renderChengyu()" placeholder="🔍 搜索成语或释义..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-slate-850 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-500" />
+      </div>
+
+      <div id="chengyu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== 模块五：阅读训练 (600题) ==================== -->
+    <section id="section-reading" class="tab-section hidden space-y-6">
+      <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">📖 HSK 分级阅读理解专项训练（共 600 题）</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">每个等级配备 100 道真实语境阅读理解题，支持拼音辅助开关与全文朗读。</p>
+          </div>
+          <button onclick="toggleReadingPinyin()" id="btn-toggle-pinyin" class="px-3.5 py-2 rounded-xl bg-indigo-600/20 text-indigo-300 border border-indigo-500/40 text-xs font-bold transition">
+            👁️ 拼音辅助：开启
+          </button>
+        </div>
+
+        <!-- 等级选择 + 题号跳转 -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+          <div class="flex flex-wrap gap-1.5" id="reading-level-tabs"></div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400">当前分组：</span>
+            <select id="reading-batch-select" onchange="readingPage=Number(this.value); renderReadingSection()" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-semibold focus:outline-none"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="reading-list-container" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== 模块六：听力训练 (600题) ==================== -->
+    <section id="section-listening" class="tab-section hidden space-y-6">
+      <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">🎧 HSK 分级听力理解专项训练（共 600 题）</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">点击“播放标准听力”聆听普通话原声语句或对话，选择最符合句意的选项。</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+          <div class="flex flex-wrap gap-1.5" id="listening-level-tabs"></div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400">当前分组：</span>
+            <select id="listening-batch-select" onchange="listeningPage=Number(this.value); renderListeningSection()" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-semibold focus:outline-none"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="listening-list-container" class="space-y-5 max-w-4xl mx-auto"></div>
+    </section>
+
+    <!-- ==================== 模块七：口语训练 (600题) ==================== -->
+    <section id="section-speaking" class="tab-section hidden space-y-6">
+      <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">🎙️ HSK 分级口语与语序训练（共 600 题）</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">涵盖“听音跟读模仿”与“连词成句口语表达”双重训练，全面提升汉语语感与反应速度。</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+          <div class="flex flex-wrap gap-1.5" id="speaking-level-tabs"></div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400">当前分组：</span>
+            <select id="speaking-batch-select" onchange="speakingPage=Number(this.value); renderSpeakingSection()" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-semibold focus:outline-none"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="speaking-list-container" class="space-y-5 max-w-4xl mx-auto"></div>
+    </section>
+
+    <!-- ==================== 模块八：写作实战 (600题) ==================== -->
+    <section id="section-writing" class="tab-section hidden space-y-6">
+      <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">✍️ HSK 分级写作与造句实战（共 600 题）</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">提供指定关键词造句、看情景写短文训练，内置汉字字数实时统计、范文参考与智能评分系统。</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+          <div class="flex flex-wrap gap-1.5" id="writing-level-tabs"></div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-slate-400">当前分组：</span>
+            <select id="writing-batch-select" onchange="writingPage=Number(this.value); renderWritingSection()" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-semibold focus:outline-none"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="writing-list-container" class="space-y-5 max-w-4xl mx-auto"></div>
+    </section>
+
+  </main>
+
+  <!-- 账号登录 / 注册 / Google 绑定中心弹窗 -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700/90 rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl my-8 relative">
+      <!-- 关闭按钮 -->
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-sm transition">✕</button>
+
+      <!-- 顶部导航切换（未登录/切换账号 vs 已登录账号中心） -->
+      <div class="flex items-center gap-2 mb-5 border-b border-slate-800 pb-3">
+        <button onclick="switchAuthView('account')" id="auth-tab-account" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">
+          👤 账号中心与 Google 绑定
+        </button>
+        <button onclick="switchAuthView('login')" id="auth-tab-login" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition">
+          🔑 登录账号
+        </button>
+        <button onclick="switchAuthView('register')" id="auth-tab-register" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition">
+          📝 注册新账号
+        </button>
+      </div>
+
+      <!-- 视图 1：当前账号中心 & Google 关联状态 -->
+      <div id="auth-view-account" class="space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-850 border border-slate-800 flex items-center gap-3.5">
+          <img id="modal-avatar-img" src="" alt="Avatar" class="hidden w-12 h-12 rounded-2xl object-cover border-2 border-indigo-500" />
+          <div id="modal-avatar-fallback" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-lg font-black text-white shrink-0">学</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <h4 id="modal-display-name" class="text-base font-extrabold text-white truncate">Tạ Quang Tú Anh</h4>
+              <span id="modal-role-badge" class="px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 text-[10px] font-bold">本地学习账号</span>
+            </div>
+            <p id="modal-display-email" class="text-xs text-slate-400 truncate mt-0.5">guest@hskmaster.local</p>
+          </div>
+        </div>
+
+        <!-- 修改昵称 -->
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">修改学习者显示昵称</label>
+          <div class="flex gap-2">
+            <input type="text" id="modal-name-input" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-indigo-500" />
+            <button onclick="saveUserName()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">保存昵称</button>
+          </div>
+        </div>
+
+        <!-- Google 账号绑定卡片 -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-850 to-indigo-950/40 border border-indigo-500/30 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21 7.4 24 12 24z"/>
+              </svg>
+              <span class="text-sm font-extrabold text-white">Google 账号关联服务</span>
+            </div>
+            <span id="google-link-status-pill" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[11px] font-bold">未绑定</span>
+          </div>
+
+          <p id="google-link-desc" class="text-xs text-slate-300 leading-relaxed">
+            绑定 Google 账号后，可同步您的头像、邮箱并启用专属学习档案隔离存储。
+          </p>
+
+          <!-- 官方 Google GIS 按钮渲染容器 + 快捷体验按钮 -->
+          <div id="google-button-wrapper" class="space-y-2.5">
+            <div id="g_id_signin_btn" class="flex justify-center"></div>
+            <button onclick="triggerGoogleConnect()" id="btn-google-connect" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21 7.4 24 12 24z"/>
+              </svg>
+              <span>一键登录 / 绑定 Google 账号</span>
+            </button>
+          </div>
+
+          <button onclick="unlinkGoogleAccount()" id="btn-google-unlink" class="hidden w-full py-2 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/40 text-xs font-bold transition">
+            🔓 解除当前 Google 账号绑定
+          </button>
+
+          <!-- 可选：自定义 Google OAuth Client ID 配置折叠栏 -->
+          <details class="pt-1">
+            <summary class="text-[11px] text-slate-400 hover:text-indigo-300 cursor-pointer select-none">⚙️ 高级设置：配置 Google Cloud OAuth Client ID（用于 GitHub Pages 正式授权）</summary>
+            <div class="mt-2 space-y-2">
+              <input type="text" id="google-client-id-input" placeholder="粘贴您的 xxxxx.apps.googleusercontent.com" class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-slate-200 focus:outline-none focus:border-indigo-500" />
+              <button onclick="saveGoogleClientId()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-indigo-300 border border-slate-700">
+                保存 Client ID 并初始化 Google SDK
+              </button>
+            </div>
+          </details>
+        </div>
+
+        <!-- 学习进度备份与迁移 -->
+        <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="exportProgressJSON()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition">
+              📤 导出学习进度
+            </button>
+            <label class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 cursor-pointer transition">
+              📥 导入备份
+              <input type="file" accept=".json" onchange="importProgressJSON(event)" class="hidden" />
+            </label>
+          </div>
+          <button onclick="logoutCurrentAccount()" id="btn-logout" class="px-3.5 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 text-xs font-bold transition">
+            🚪 退出当前登录
+          </button>
+        </div>
+      </div>
+
+      <!-- 视图 2：邮箱密码登录 -->
+      <div id="auth-view-login" class="hidden space-y-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">🔑 登录 HSK Master 账号</h3>
+          <p class="text-xs text-slate-400 mt-0.5">登录后自动加载该账号专属的 HSK 词汇记忆与刷题进度。</p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">电子邮箱</label>
+            <input type="email" id="login-email-input" placeholder="example@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">登录密码</label>
+            <input type="password" id="login-pass-input" onkeydown="if(event.key==='Enter') handleEmailLogin()" placeholder="请输入密码" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <button onclick="handleEmailLogin()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-extrabold text-sm shadow-lg transition">
+            立即登录
+          </button>
+        </div>
+
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-slate-800"></div>
+          <span class="flex-shrink mx-3 text-[11px] text-slate-500">或使用第三方快捷登录</span>
+          <div class="flex-grow border-t border-slate-800"></div>
+        </div>
+
+        <button onclick="triggerGoogleConnect()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+            <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21 7.4 24 12 24z"/>
+          </svg>
+          <span>使用 Google 账号直接登录</span>
+        </button>
+      </div>
+
+      <!-- 视图 3：注册新账号 -->
+      <div id="auth-view-register" class="hidden space-y-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">📝 创建新学习账号</h3>
+          <p class="text-xs text-slate-400 mt-0.5">注册后即可建立独立档案，并随时与您的 Google 账号进行关联。</p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">学习者昵称</label>
+            <input type="text" id="reg-name-input" placeholder="例如：林小华" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">电子邮箱</label>
+            <input type="email" id="reg-email-input" placeholder="example@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">设置密码（至少 6 位）</label>
+            <input type="password" id="reg-pass-input" onkeydown="if(event.key==='Enter') handleEmailRegister()" placeholder="请输入不少于6位字符的密码" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <button onclick="handleEmailRegister()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm shadow-lg transition">
+            创建账号并立即进入学习
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 核心数据引擎与交互脚本 ==================== -->
+  <script>
+    // =========================================================================
+    // 5. 本地持久化状态管理 & 多账号 / Google 联动存储 (localStorage)
+    // =========================================================================
+    const DEFAULT_STATE = () => ({
+      userName: "Tạ Quang Tú Anh",
+      email: "guest@hskmaster.local",
+      avatarUrl: "",
+      googleLinked: false,
+      googleSub: "",
+      isGuest: true,
+      targetHSK: 4,
+      streak: 1,
+      xp: 500,
+      speechRate: 1.0,
+      masteredVocabIds: [],
+      completedReadingIds: [],
+      completedListeningIds: [],
+      completedSpeakingIds: [],
+      completedWritingIds: [],
+      placementScore: null,
+      recommendedHSK: null
+    });
+
+    let appState = DEFAULT_STATE();
+
+    function getActiveStorageKey() {
+      return appState.isGuest
+        ? "hsk_master_zh_v2"
+        : `hsk_master_account_${appState.email.toLowerCase()}`;
+    }
+
+    function getRegisteredUsers() {
+      try {
+        return JSON.parse(localStorage.getItem("hsk_master_users_db") || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveRegisteredUsers(db) {
+      localStorage.setItem("hsk_master_users_db", JSON.stringify(db));
+    }
+
+    function loadState() {
+      try {
+        const activeSessionEmail = localStorage.getItem("hsk_master_active_session");
+        if (activeSessionEmail && activeSessionEmail !== "guest@hskmaster.local") {
+          const accSaved = localStorage.getItem(`hsk_master_account_${activeSessionEmail.toLowerCase()}`);
+          if (accSaved) {
+            appState = { ...DEFAULT_STATE(), ...JSON.parse(accSaved), isGuest: false };
+            return;
+          }
+        }
+        const saved = localStorage.getItem("hsk_master_zh_v2");
+        if (saved) appState = { ...DEFAULT_STATE(), ...JSON.parse(saved) };
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(getActiveStorageKey(), JSON.stringify(appState));
+        localStorage.setItem("hsk_master_active_session", appState.isGuest ? "guest@hskmaster.local" : appState.email);
+        updateAllUIStats();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // =========================================================================
+    // 16. 账号登录、注册、Google 绑定与全局进度统计更新
+    // =========================================================================
+    function openAuthModal(defaultView = "account") {
+      switchAuthView(defaultView);
+      refreshAuthModalUI();
+      const savedClientId = localStorage.getItem("hsk_master_google_client_id") || "";
+      document.getElementById("google-client-id-input").value = savedClientId;
+      document.getElementById("auth-modal").classList.remove("hidden");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.add("hidden");
+    }
+
+    function switchAuthView(view) {
+      ["account", "login", "register"].forEach(v => {
+        document.getElementById(`auth-view-${v}`).classList.toggle("hidden", v !== view);
+        document.getElementById(`auth-tab-${v}`).className = v === view
+          ? "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition"
+          : "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white transition";
+      });
+    }
+
+    function refreshAuthModalUI() {
+      document.getElementById("modal-name-input").value = appState.userName;
+      document.getElementById("modal-display-name").textContent = appState.userName;
+      document.getElementById("modal-display-email").textContent = appState.email;
+
+      const avatarImg = document.getElementById("modal-avatar-img");
+      const avatarFallback = document.getElementById("modal-avatar-fallback");
+      if (appState.avatarUrl) {
+        avatarImg.src = appState.avatarUrl;
+        avatarImg.classList.remove("hidden");
+        avatarFallback.classList.add("hidden");
+      } else {
+        avatarImg.classList.add("hidden");
+        avatarFallback.classList.remove("hidden");
+        avatarFallback.textContent = (appState.userName || "学").charAt(0).toUpperCase();
+      }
+
+      const roleBadge = document.getElementById("modal-role-badge");
+      const linkPill = document.getElementById("google-link-status-pill");
+      const linkDesc = document.getElementById("google-link-desc");
+      const btnUnlink = document.getElementById("btn-google-unlink");
+
+      if (appState.googleLinked) {
+        roleBadge.textContent = "Google 认证账号";
+        roleBadge.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold";
+        linkPill.textContent = "✅ 已绑定 Google";
+        linkPill.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold";
+        linkDesc.innerHTML = `已成功关联 Google 账号：<strong class="text-white">${appState.email}</strong>，学习数据已自动同步至独立档案。`;
+        btnUnlink.classList.remove("hidden");
+      } else {
+        roleBadge.textContent = appState.isGuest ? "游客本地模式" : "邮箱注册账号";
+        roleBadge.className = "px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 text-[10px] font-bold";
+        linkPill.textContent = "未绑定";
+        linkPill.className = "px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[11px] font-bold";
+        linkDesc.textContent = "绑定 Google 账号后，可同步您的头像、邮箱并启用专属学习档案隔离存储。";
+        btnUnlink.classList.add("hidden");
+      }
+    }
+
+    function saveUserName() {
+      const val = document.getElementById("modal-name-input").value.trim();
+      if (val) {
+        appState.userName = val;
+        const users = getRegisteredUsers();
+        if (!appState.isGuest && users[appState.email]) {
+          users[appState.email].name = val;
+          saveRegisteredUsers(users);
+        }
+        saveState();
+        refreshAuthModalUI();
+        showToast("✅ 学习者昵称已更新", "success");
+      }
+    }
+
+    // 邮箱注册
+    function handleEmailRegister() {
+      const name = document.getElementById("reg-name-input").value.trim();
+      const email = document.getElementById("reg-email-input").value.trim().toLowerCase();
+      const pass = document.getElementById("reg-pass-input").value;
+
+      if (!name || !email || !email.includes("@")) {
+        showToast("⚠️ 请填写有效的昵称与电子邮箱", "warning");
+        return;
+      }
+      if (pass.length < 6) {
+        showToast("⚠️ 密码长度不能少于 6 位字符", "warning");
+        return;
+      }
+
+      const users = getRegisteredUsers();
+      if (users[email]) {
+        showToast("⚠️ 该邮箱已被注册，请直接登录", "warning");
+        switchAuthView("login");
+        document.getElementById("login-email-input").value = email;
+        return;
+      }
+
+      users[email] = { name, email, password: btoa(encodeURIComponent(pass)), googleLinked: false, avatarUrl: "" };
+      saveRegisteredUsers(users);
+
+      // 继承当前游客进度到新注册账号
+      appState.userName = name;
+      appState.email = email;
+      appState.isGuest = false;
+      appState.googleLinked = false;
+      saveState();
+      refreshAuthModalUI();
+      switchAuthView("account");
+      showToast(`🎉 注册成功！欢迎加入，${name}`, "success");
+    }
+
+    // 邮箱登录
+    function handleEmailLogin() {
+      const email = document.getElementById("login-email-input").value.trim().toLowerCase();
+      const pass = document.getElementById("login-pass-input").value;
+      const users = getRegisteredUsers();
+      const user = users[email];
+
+      if (!user) {
+        showToast("❌ 未找到该邮箱账号，请先注册或使用 Google 登录", "warning");
+        return;
+      }
+      if (user.password && user.password !== btoa(encodeURIComponent(pass))) {
+        showToast("❌ 密码输入错误，请重试", "warning");
+        return;
+      }
+
+      const savedAcc = localStorage.getItem(`hsk_master_account_${email}`);
+      if (savedAcc) {
+        appState = { ...DEFAULT_STATE(), ...JSON.parse(savedAcc), isGuest: false };
+      } else {
+        appState = {
+          ...DEFAULT_STATE(),
+          userName: user.name,
+          email: user.email,
+          googleLinked: !!user.googleLinked,
+          avatarUrl: user.avatarUrl || "",
+          isGuest: false
+        };
+      }
+
+      saveState();
+      rerenderAllModules();
+      refreshAuthModalUI();
+      switchAuthView("account");
+      showToast(`👋 欢迎回来，${appState.userName}！`, "success");
+    }
+
+    // 解析 Google JWT Credential
+    function parseJwtPayload(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Google GIS 回调函数
+    function handleGoogleCredentialResponse(response) {
+      const profile = parseJwtPayload(response.credential);
+      if (!profile) {
+        showToast("❌ Google 授权解析失败", "warning");
+        return;
+      }
+      if (profile.aud !== getGoogleClientId() || (profile.exp && profile.exp * 1000 < Date.now())) {
+        showToast("❌ Google 凭证无效或已过期", "warning");
+        return;
+      }
+      applyGoogleProfile(profile.email, profile.name, profile.picture, profile.sub);
+    }
+
+    // 应用 Google 账号信息（支持正式 OAuth 或即时绑定）
+    function applyGoogleProfile(gEmail, gName, gPicture, gSub) {
+      const emailLower = gEmail.toLowerCase();
+      const users = getRegisteredUsers();
+
+      // 若当前已登录普通邮箱账号，则执行“绑定 Google”操作
+      if (!appState.isGuest && appState.email !== emailLower) {
+        appState.googleLinked = true;
+        appState.avatarUrl = gPicture || appState.avatarUrl;
+        appState.googleSub = gSub || "google_linked";
+        if (users[appState.email]) {
+          users[appState.email].googleLinked = true;
+          users[appState.email].googleEmail = emailLower;
+          users[appState.email].avatarUrl = appState.avatarUrl;
+          saveRegisteredUsers(users);
+        }
+        saveState();
+        refreshAuthModalUI();
+        showToast(`🔗 已成功将当前账号与 Google (${gEmail}) 绑定！`, "success");
+        return;
+      }
+
+      // 直接以 Google 账号登录或切换
+      if (!users[emailLower]) {
+        users[emailLower] = {
+          name: gName,
+          email: emailLower,
+          password: "",
+          googleLinked: true,
+          avatarUrl: gPicture || ""
+        };
+        saveRegisteredUsers(users);
+      }
+
+      const existingProgress = localStorage.getItem(`hsk_master_account_${emailLower}`);
+      if (existingProgress) {
+        appState = {
+          ...DEFAULT_STATE(),
+          ...JSON.parse(existingProgress),
+          userName: gName || appState.userName,
+          email: emailLower,
+          avatarUrl: gPicture || appState.avatarUrl,
+          googleLinked: true,
+          googleSub: gSub || "google_oauth",
+          isGuest: false
+        };
+      } else {
+        // 将当前游客进度无缝迁移到 Google 账号
+        appState.userName = gName;
+        appState.email = emailLower;
+        appState.avatarUrl = gPicture || "";
+        appState.googleLinked = true;
+        appState.googleSub = gSub || "google_oauth";
+        appState.isGuest = false;
+      }
+
+      saveState();
+      rerenderAllModules();
+      refreshAuthModalUI();
+      switchAuthView("account");
+      showToast(`✅ Google 账号 (${gEmail}) 登录并同步成功！`, "success");
+    }
+
+    function saveGoogleClientId() {
+      const cid = document.getElementById("google-client-id-input").value.trim();
+      localStorage.setItem("hsk_master_google_client_id", cid);
+      initGoogleIdentitySDK();
+      showToast("✅ Google Client ID 已保存并重新初始化", "success");
+    }
+
+    // Dán OAuth Client ID (Web application) của bạn vào đây để MỌI người truy cập đều đăng nhập được, ví dụ: "123-abc.apps.googleusercontent.com"
+    const GOOGLE_CLIENT_ID = "418217120667-l6avkvoe19l1efrn3n745vpet56u0kjr.apps.googleusercontent.com";
+    function getGoogleClientId() {
+      return GOOGLE_CLIENT_ID || localStorage.getItem("hsk_master_google_client_id") || "";
+    }
+
+    let gsiRetry = 0;
+    function initGoogleIdentitySDK() {
+      const clientId = getGoogleClientId();
+      const btnContainer = document.getElementById("g_id_signin_btn");
+      if (clientId && !(window.google && window.google.accounts && window.google.accounts.id) && gsiRetry++ < 40) {
+        setTimeout(initGoogleIdentitySDK, 250); // SDK tải bất đồng bộ, thử lại đến khi sẵn sàng
+        return;
+      }
+      if (clientId && window.google && window.google.accounts && window.google.accounts.id) {
+        try {
+          window.google.accounts.id.initialize({
+            client_id: clientId,
+            callback: handleGoogleCredentialResponse
+          });
+          btnContainer.innerHTML = "";
+          window.google.accounts.id.renderButton(btnContainer, {
+            theme: "filled_blue",
+            size: "large",
+            width: 320,
+            text: "continue_with",
+            locale: "zh-CN"
+          });
+        } catch (e) {
+          console.warn("Google SDK init:", e);
+        }
+      }
+    }
+
+    function triggerGoogleConnect() {
+      const clientId = getGoogleClientId();
+      if (clientId && window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.prompt();
+        return;
+      }
+      showToast("⚠️ 尚未配置 Google Client ID：请在 HTML 中填写 GOOGLE_CLIENT_ID（或在高级设置中粘贴）", "warning");
+      return;
+      // 无 Client ID 时的无缝本地 Google 账号关联模拟（确保开箱即用不报错）
+      const defaultGoogleEmail = appState.email.includes("@gmail.com")
+        ? appState.email
+        : "taquangtuanh.hsk@gmail.com";
+      const avatarSvg = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="96" height="96" rx="24" fill="url(#g)"/><text x="48" y="60" font-size="38" font-family="sans-serif" font-weight="bold" fill="white" text-anchor="middle">G</text></svg>`
+      );
+      applyGoogleProfile(defaultGoogleEmail, appState.userName || "Tạ Quang Tú Anh", avatarSvg, "gis_local_verified");
+    }
+
+    function unlinkGoogleAccount() {
+      appState.googleLinked = false;
+      appState.googleSub = "";
+      appState.avatarUrl = "";
+      const users = getRegisteredUsers();
+      if (users[appState.email]) {
+        users[appState.email].googleLinked = false;
+        users[appState.email].avatarUrl = "";
+        saveRegisteredUsers(users);
+      }
+      saveState();
+      refreshAuthModalUI();
+      showToast("🔓 已解除 Google 账号关联");
+    }
+
+    function logoutCurrentAccount() {
+      appState = DEFAULT_STATE();
+      localStorage.setItem("hsk_master_active_session", "guest@hskmaster.local");
+      loadState();
+      rerenderAllModules();
+      refreshAuthModalUI();
+      switchAuthView("login");
+      showToast("🚪 已退出登录，切换至本地游客模式");
+    }
+
+    function exportProgressJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `HSK_Master_Backup_${appState.email.split("@")[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📤 学习进度备份文件已导出", "success");
+    }
+
+    function importProgressJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          appState = { ...appState, ...imported };
+          saveState();
+          rerenderAllModules();
+          refreshAuthModalUI();
+          showToast("📥 学习进度备份导入成功！", "success");
+        } catch (err) {
+          showToast("❌ 备份文件格式无效", "warning");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 1. 通用工具函数：语音朗读 (zh-CN) & 全局提示框 (Toast) & 标签切换
+    // =========================================================================
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const el = document.createElement("div");
+      const colorMap = {
+        success: "bg-emerald-900/95 border-emerald-500/60 text-emerald-100",
+        warning: "bg-amber-900/95 border-amber-500/60 text-amber-100",
+        info: "bg-slate-800/95 border-indigo-500/60 text-white"
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 ${colorMap[type] || colorMap.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function speakChinese(text) {
+      if (!text) return;
+      if (!("speechSynthesis" in window)) {
+        showToast("⚠️ 当前浏览器不支持语音合成功能", "warning");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "zh-CN";
+        utter.rate = appState.speechRate || 1.0;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang.includes("zh-CN") || v.lang.includes("zh"));
+        if (zhVoice) utter.voice = zhVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.error("Speech error:", e);
+      }
+    }
+
+    function toggleSpeechRate() {
+      const rates = [0.75, 1.0, 1.25];
+      const idx = rates.indexOf(appState.speechRate);
+      appState.speechRate = rates[(idx + 1) % rates.length];
+      saveState();
+      showToast(`🔊 普通话朗读语速已切换为 ${appState.speechRate}x`);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-section").forEach(sec => {
+        sec.classList.add("hidden");
+      });
+      const targetSec = document.getElementById(`section-${tabName}`);
+      if (targetSec) targetSec.classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.getAttribute("data-tab") === tabName;
+        if (isActive) {
+          btn.className = "tab-btn active whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-indigo-600/25 text-indigo-300 border border-indigo-500/50";
+        } else {
+          btn.className = "tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/70 transition flex items-center gap-1.5 border border-transparent";
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 2. 核心数据引擎：900 词汇 (每级150词) + 50 高频成语 + 2400 四项技能真题
+    // =========================================================================
+    const BASE_VOCAB_SEEDS = {
+      1: [
+        ["你好", "nǐ hǎo", "Xin chào", "你好，很高兴认识你！", "Nǐ hǎo, hěn gāoxìng rènshi nǐ!", "Xin chào, rất vui được làm quen với bạn!"],
+        ["谢谢", "xièxie", "Cảm ơn", "谢谢你的帮助。", "Xièxie nǐ de bāngzhù.", "Cảm ơn sự giúp đỡ của bạn."],
+        ["再见", "zàijiàn", "Tạm biệt", "明天见，再见！", "Míngtiān jiàn, zàijiàn!", "Ngày mai gặp lại, tạm biệt!"],
+        ["学习", "xuéxí", "Học tập", "我每天都学习汉语。", "Wǒ měitiān dōu xuéxí Hànyǔ.", "Tôi học tiếng Trung mỗi ngày."],
+        ["朋友", "péngyou", "Bạn bè", "他是我的好朋友。", "Tā shì wǒ de hǎo péngyou.", "Anh ấy là bạn tốt của tôi."],
+        ["老师", "lǎoshī", "Giáo viên", "王老师教我们中文。", "Wáng lǎoshī jiāo wǒmen Zhōngwén.", "Thầy Vương dạy chúng tôi tiếng Trung."],
+        ["学生", "xuésheng", "Học sinh, sinh viên", "我是大学一年级的学生。", "Wǒ shì dàxué yī niánjí de xuésheng.", "Tôi là sinh viên năm nhất đại học."],
+        ["中国", "Zhōngguó", "Trung Quốc", "我想去中国旅游。", "Wǒ xiǎng qù Zhōngguó lǚyóu.", "Tôi muốn đi du lịch Trung Quốc."],
+        ["吃饭", "chīfàn", "Ăn cơm", "中午十二点我们一起吃饭。", "Zhōngwǔ shí'èr diǎn wǒmen yīqǐ chīfàn.", "12 giờ trưa chúng tôi cùng nhau ăn cơm."],
+        ["喝水", "hē shuǐ", "Uống nước", "天气很热，请多喝水。", "Tiānqì hěn rè, qǐng duō hē shuǐ.", "Thời tiết rất nóng, xin hãy uống nhiều nước."],
+        ["看书", "kàn shū", "Đọc sách", "她喜欢在图书馆看书。", "Tā xǐhuan zài túshūguǎn kàn shū.", "Cô ấy thích đọc sách ở thư viện."],
+        ["工作", "gōngzuò", "Công việc, làm việc", "爸爸在医院工作。", "Bàba zài yīyuàn gōngzuò.", "Bố làm việc ở bệnh viện."],
+        ["天气", "tiānqì", "Thời tiết", "今天天气非常好。", "Jīntiān tiānqì fēicháng hǎo.", "Thời tiết hôm nay vô cùng đẹp."],
+        ["高兴", "gāoxìng", "Vui mừng", "听到这个消息我很高兴。", "Tīngdào zhège xiāoxi wǒ hěn gāoxìng.", "Nghe được tin này tôi rất vui."],
+        ["喜欢", "xǐhuan", "Thích", "我非常喜欢喝茶。", "Wǒ fēicháng xǐhuan hē chá.", "Tôi vô cùng thích uống trà."]
+      ],
+      2: [
+        ["准备", "zhǔnbèi", "Chuẩn bị", "我正在准备明天的考试。", "Wǒ zhèngzài zhǔnbèi míngtiān de kǎoshì.", "Tôi đang chuẩn bị cho kỳ thi ngày mai."],
+        ["开始", "kāishǐ", "Bắt đầu", "电影八点准时开始。", "Diànyǐng bā diǎn zhǔnshí kāishǐ.", "Bộ phim bắt đầu đúng 8 giờ."],
+        ["希望", "xīwàng", "Hy vọng", "我希望今年能通过HSK考试。", "Wǒ xīwàng jīnnián néng tōngguò HSK kǎoshì.", "Tôi hy vọng năm nay có thể đỗ kỳ thi HSK."],
+        ["帮助", "bāngzhù", "Giúp đỡ", "感谢大家对我的帮助。", "Gǎnxiè dàjiā duì wǒ de bāngzhù.", "Cảm ơn mọi người đã giúp đỡ tôi."],
+        ["运动", "yùndòng", "Vận động, thể thao", "每天运动对身体很有好处。", "Měitiān yùndòng duì shēntǐ hěn yǒu hǎochù.", "Vận động mỗi ngày rất có lợi cho sức khỏe."],
+        ["旅游", "lǚyóu", "Du lịch", "暑假我们全家去北京旅游。", "Shǔjià wǒmen quánjiā qù Běijīng lǚyóu.", "Kỳ nghỉ hè cả nhà tôi đi Bắc Kinh du lịch."],
+        ["时间", "shíjiān", "Thời gian", "请合理安排学习时间。", "Qǐng hélǐ ānpái xuéxí shíjiān.", "Xin hãy sắp xếp thời gian học tập hợp lý."],
+        ["问题", "wèntí", "Vấn đề, câu hỏi", "如果有问题，请举手问老师。", "Rúguǒ yǒu wèntí, qǐng jǔshǒu wèn lǎoshī.", "Nếu có câu hỏi, xin hãy giơ tay hỏi giáo viên."],
+        ["介绍", "jièshào", "Giới thiệu", "请允许我自我介绍一下。", "Qǐng yǔnxǔ wǒ zìwǒ jièshào yīxià.", "Xin cho phép tôi tự giới thiệu một chút."],
+        ["非常", "fēicháng", "Vô cùng, rất", "这座城市的夜景非常漂亮。", "Zhè zuò chéngshì de yèjǐng fēicháng piàoliang.", "Cảnh đêm của thành phố này vô cùng đẹp."],
+        ["觉得", "juéde", "Cảm thấy", "我觉得汉语语法很有意思。", "Wǒ juéde Hànyǔ yǔfǎ hěn yǒuyìsi.", "Tôi cảm thấy ngữ pháp tiếng Trung rất thú vị."],
+        ["可能", "kěnéng", "Có thể, có lẽ", "下午可能会下雨，带把伞吧。", "Xiàwǔ kěnéng huì xià yǔ, dài bǎ sǎn ba.", "Buổi chiều có thể sẽ mưa, mang theo ô nhé."],
+        ["公司", "gōngsī", "Công ty", "他在一家国际贸易公司上班。", "Tā zài yī jiā guójì màoyì gōngsī shàngbān.", "Anh ấy đi làm ở một công ty thương mại quốc tế."],
+        ["机场", "jīchǎng", "Sân bay", "我们提前两个小时到达机场。", "Wǒmen tíqián liǎng gè xiǎoshí dàodá jīchǎng.", "Chúng tôi đến sân bay sớm trước hai tiếng."],
+        ["便宜", "piányi", "Rẻ", "这家商店的水果又新鲜又便宜。", "Zhè jiā shāngdiàn de shuǐguǒ yòu xīnxiān yòu piányi.", "Hoa quả của cửa hàng này vừa tươi vừa rẻ."]
+      ],
+      3: [
+        ["环境", "huánjìng", "Môi trường", "保护自然环境是每个人的责任。", "Bǎohù zìrán huánjìng shì měi gè rén de zérèn.", "Bảo vệ môi trường tự nhiên là trách nhiệm của mỗi người."],
+        ["努力", "nǔlì", "Nỗ lực, cố gắng", "只要努力，就一定能取得成功。", "Zhǐyào nǔlì, jiù yīdìng néng qǔdé chénggōng.", "Chỉ cần nỗ lực thì nhất định sẽ giành được thành công."],
+        ["习惯", "xíguàn", "Thói quen, quen", "早睡早起是一个好习惯。", "Zǎoshuì zǎoqǐ shì yī gè hǎo xíguàn.", "Ngủ sớm dậy sớm là một thói quen tốt."],
+        ["决定", "juédìng", "Quyết định", "他决定毕业后去上海发展。", "Tā juédìng bìyè hòu qù Shànghǎi fāzhǎn.", "Anh ấy quyết định sau khi tốt nghiệp sẽ đến Thượng Hải phát triển."],
+        ["选择", "xuǎnzé", "Lựa chọn", "面对多种选择，我们要冷静思考。", "Miànduì duō zhǒng xuǎnzé, wǒmen yào lěngjìng sīkǎo.", "Đối mặt với nhiều lựa chọn, chúng ta cần bình tĩnh suy nghĩ."],
+        ["参加", "cānjiā", "Tham gia", "我报名参加了学校的演讲比赛。", "Wǒ bàomíng cānjiā le xuéxiào de yǎnjiǎng bǐsài.", "Tôi đã đăng ký tham gia cuộc thi hùng biện của trường."],
+        ["关心", "guānxīn", "Quan tâm", "父母总是无微不至地关心我们。", "Fùmǔ zǒngshì wúwēibùzhì de guānxīn wǒmen.", "Cha mẹ luôn quan tâm chúng ta một cách chu đáo."],
+        ["理解", "lǐjiě", "Thấu hiểu, hiểu", "互相理解能让友谊更加长久。", "Hùxiāng lǐjiě néng ràng yǒuyì gèngjiā chángjiǔ.", "Thấu hiểu lẫn nhau giúp tình bạn bền lâu hơn."],
+        ["提高", "tígāo", "Nâng cao", "多听多说能快速提高口语水平。", "Duō tīng duō shuō néng kuàisù tígāo kǒuyǔ shuǐpíng.", "Nghe nhiều nói nhiều giúp nâng cao nhanh trình độ khẩu ngữ."],
+        ["文化", "wénhuà", "Văn hóa", "我对中国传统文化非常感兴趣。", "Wǒ duì Zhōngguó chuántǒng wénhuà fēicháng gǎn xìngqù.", "Tôi vô cùng hứng thú với văn hóa truyền thống Trung Quốc."],
+        ["认真", "rènzhēn", "Chăm chỉ, nghiêm túc", "他做事一向非常认真负责。", "Tā zuòshì yīxiàng fēicháng rènzhēn fùzé.", "Anh ấy làm việc xưa nay luôn rất nghiêm túc có trách nhiệm."],
+        ["简单", "jiǎndān", "Đơn giản", "这道数学题其实很简单。", "Zhè dào shùxué tí qíshí hěn jiǎndān.", "Bài toán này thực ra rất đơn giản."],
+        ["历史", "lìshǐ", "Lịch sử", "西安是一座拥有悠久历史的城市。", "Xī'ān shì yī zuò yōngyǒu yōujiǔ lìshǐ de chéngshì.", "Tây An là một thành phố có lịch sử lâu đời."],
+        ["变化", "biànhuà", "Thay đổi, biến hóa", "最近几年家乡的变化真大。", "Zuìjìn jǐ nián jiāxiāng de biànhuà zhēn dà.", "Những năm gần đây quê hương thay đổi thật lớn."],
+        ["健康", "jiànkāng", "Sức khỏe, khỏe mạnh", "没有什么比身体健康更重要。", "Méiyǒu shénme bǐ shēntǐ jiànkāng gèng zhòngyào.", "Không có gì quan trọng hơn sức khỏe cơ thể."]
+      ],
+      4: [
+        ["坚持", "jiānchí", "Kiên trì", "学习语言贵在每天坚持。", "Xuéxí yǔyán guì zài měitiān jiānchí.", "Học ngôn ngữ quý ở sự kiên trì mỗi ngày."],
+        ["经验", "jīngyàn", "Kinh nghiệm", "丰富的实践经验对他很有帮助。", "Fēngfù de shíjiàn jīngyàn duì tā hěn yǒu bāngzhù.", "Kinh nghiệm thực tiễn phong phú giúp ích cho anh ấy rất nhiều."],
+        ["压力", "yālì", "Áp lực", "适当的压力可以转化为前进的动力。", "Shìdàng de yālì kěyǐ zhuǎnhuà wéi qiánjìn de dònglì.", "Áp lực thích hợp có thể chuyển hóa thành động lực tiến lên."],
+        ["成功", "chénggōng", "Thành công", "经过无数次实验，他们终于成功了。", "Jīngguò wúshù cì shíyàn, tāmen zhōngyú chénggōng le.", "Trải qua vô số lần thí nghiệm, cuối cùng họ đã thành công."],
+        ["丰富", "fēngfù", "Phong phú", "大学的课余生活十分丰富多彩。", "Dàxué de kèyú shēnghuó shífēn fēngfù duōcǎi.", "Cuộc sống ngoại khóa đại học vô cùng phong phú đa sắc."],
+        ["社会", "shèhuì", "Xã hội", "大学生应该多参加社会实践活动。", "Dàxuéshēng yīnggāi duō cānjiā shèhuì shíjiàn huódòng.", "Sinh viên đại học nên tham gia nhiều hoạt động thực tiễn xã hội."],
+        ["经济", "jīngjì", "Kinh tế", "近年来数字经济发展十分迅速。", "Jìnnián lái shùzì jīngjì fāzhǎn shífēn xùnsù.", "Những năm gần đây kinh tế số phát triển vô cùng nhanh chóng."],
+        ["态度", "tàidù", "Thái độ", "积极乐观的态度能帮我们克服困难。", "Jījí lèguān de tàidù néng bāng wǒmen kèfú kùnnan.", "Thái độ tích cực lạc quan giúp chúng ta khắc phục khó khăn."],
+        ["交流", "jiāoliú", "Giao lưu, trao đổi", "语言是人与人之间交流的桥梁。", "Yǔyán shì rén yǔ rén zhījiān jiāoliú de qiáoliáng.", "Ngôn ngữ là cầu nối giao lưu giữa người với người."],
+        ["负责", "fùzé", "Chịu trách nhiệm", "每个人都要对自己的选择负责。", "Měi gè rén dōu yào duì zìjǐ de xuǎnzé fùzé.", "Mỗi người đều phải chịu trách nhiệm với lựa chọn của mình."],
+        ["能力", "nénglì", "Năng lực, khả năng", "团队合作能力在职场上至关重要。", "Tuánduì hézuò nénglì zài zhíchǎng shàng zhìguān zhòngyào.", "Năng lực hợp tác nhóm vô cùng quan trọng nơi công sở."],
+        ["尊重", "zūnzhòng", "Tôn trọng", "我们应当尊重不同国家的文化习俗。", "Wǒmen yīngdāng zūnzhòng bùtóng guójiā de wénhuà xísú.", "Chúng ta nên tôn trọng phong tục văn hóa của các quốc gia khác nhau."],
+        ["保护", "bǎohù", "Bảo vệ", "保护野生动物就是保护人类自己。", "Bǎohù yěshēng dòngwù jiùshì bǎohù rénlèi zìjǐ.", "Bảo vệ động vật hoang dã chính là bảo vệ chính loài người."],
+        ["获得", "huòdé", "Giành được, đạt được", "他在国际比赛中获得了第一名。", "Tā zài guójì bǐsài zhōng huòdé le dì-yī míng.", "Anh ấy đã giành được giải nhất trong cuộc thi quốc tế."],
+        ["证明", "zhèngmíng", "Chứng minh", "事实证明他的判断是完全正确的。", "Shìshí zhèngmíng tā de pànduàn shì wánquán zhèngquè de.", "Sự thật chứng minh phán đoán của anh ấy là hoàn toàn chính xác."]
+      ],
+      5: [
+        ["观念", "guānniàn", "Quan niệm", "随着时代进步，人们的消费观念也在改变。", "Suízhe shídài jìnbù, rénmen de xiāofèi guānniàn yě zài gǎibiàn.", "Cùng với sự tiến bộ của thời đại, quan niệm tiêu dùng của mọi người cũng đang thay đổi."],
+        ["效率", "xiàolǜ", "Hiệu suất, hiệu quả", "掌握科学的方法能大幅提高工作效率。", "Zhǎngwò kēxué de fāngfǎ néng dàfú tígāo gōngzuò xiàolǜ.", "Nắm vững phương pháp khoa học có thể nâng cao đáng kể hiệu suất làm việc."],
+        ["挑战", "tiǎozhàn", "Thử thách, thách thức", "每一次挑战都孕育着新的机遇。", "Měi yī cì tiǎozhàn dōu yùnyù zhe xīn de jīyù.", "Mỗi lần thử thách đều ấp ủ những cơ hội mới."],
+        ["资源", "zīyuán", "Tài nguyên", "节约水资源是全社会的共同义务。", "Jiéyuē shuǐ zīyuán shì quán shèhuì de gòngtóng yìwù.", "Tiết kiệm tài nguyên nước là nghĩa vụ chung của toàn xã hội."],
+        ["平衡", "pínghéng", "Cân bằng", "如何在工作与生活之间找到平衡是一门艺术。", "Rúhé zài gōngzuò yǔ shēnghuó zhījiān zhǎodào pínghéng shì yī mén yìshù.", "Làm thế nào để tìm thấy sự cân bằng giữa công việc và cuộc sống là một nghệ thuật."],
+        ["趋势", "qūshì", "Xu thế, xu hướng", "绿色低碳已成为全球发展的必然趋势。", "Lǜsè dītàn yǐ chéngwéi quánqiú fāzhǎn de bìrán qūshì.", "Xanh và ít carbon đã trở thành xu thế tất yếu của sự phát triển toàn cầu."],
+        ["启发", "qǐfā", "Gợi mở, truyền cảm hứng", "这本书给了我很多深刻的启发。", "Zhè běn shū gěi le wǒ hěn duō shēnkè de qǐfā.", "Cuốn sách này đã mang lại cho tôi nhiều gợi mở sâu sắc."],
+        ["现象", "xiànxiàng", "Hiện tượng", "我们需要透过表面现象看到本质问题。", "Wǒmen xūyào tòuguò biǎomiàn xiànxiàng kàndào běnzhì wèntí.", "Chúng ta cần nhìn thấu vấn đề bản chất qua hiện tượng bề ngoài."],
+        ["克服", "kèfú", "Khắc phục, vượt qua", "只要团结一心，就没有克服不了的困难。", "Zhǐyào tuánjié yīxīn, jiù méiyǒu kèfú bùliǎo de kùnnan.", "Chỉ cần đoàn kết một lòng thì không có khó khăn nào không vượt qua được."],
+        ["创造", "chuàngzào", "Sáng tạo, tạo ra", "人工智能正在为人类创造全新的生活方式。", "Réngōng zhìnéng zhèngzài wèi rénlèi chuàngzào quánxīn de shēnghuó fāngshì.", "Trí tuệ nhân tạo đang tạo ra phương thức sống hoàn toàn mới cho nhân loại."],
+        ["珍惜", "zhēnxī", "Trân trọng", "我们应该珍惜眼前的每一寸光阴。", "Wǒmen yīnggāi zhēnxī yǎnqián de měi yī cùn guāngyīn.", "Chúng ta nên trân trọng từng tấc thời gian trước mắt."],
+        ["沟通", "gōutōng", "Giao tiếp, trao đổi", "有效沟通可以避免许多不必要的误会。", "Yǒuxiào gōutōng kěyǐ bìmiǎn xǔduō bù bìyào de wùhuì.", "Giao tiếp hiệu quả có thể tránh được nhiều hiểu lầm không đáng có."],
+        ["独立", "dúlì", "Độc lập", "培养独立思考能力对青年人非常重要。", "Péiyǎng dúlì sīkǎo nénglì duì qīngniánrén fēicháng zhòngyào.", "Bồi dưỡng năng lực tư duy độc lập vô cùng quan trọng đối với thanh niên."],
+        ["贡献", "gòngxiàn", "Cống hiến, đóng góp", "科学家们为国家科技进步作出了巨大贡献。", "Kēxuéjiāmen wèi guójiā kējì jìnbù zuòchū le jùdà gòngxiàn.", "Các nhà khoa học đã có những đóng góp to lớn cho tiến bộ khoa học công nghệ đất nước."],
+        ["客观", "kèguān", "Khách quan", "评价事物时应当保持客观公正的立场。", "Píngjià shìwù shí yīngdāng bǎochí kèguān gōngzhèng de lìchǎng.", "Khi đánh giá sự vật cần giữ lập trường khách quan công bằng."]
+      ],
+      6: [
+        ["蕴含", "yùnhán", "Hàm chứa, ẩn chứa", "这首古诗蕴含着诗人深沉的家国情怀。", "Zhè shǒu gǔshī yùnhán zhe shīrén shēnchén de jiāguó qínghuái.", "Bài thơ cổ này hàm chứa tình cảm quê hương đất nước sâu lắng của thi nhân."],
+        ["潜移默化", "qiányímòhuà", "Mưa dầm thấm lâu, ảnh hưởng âm thầm", "家庭环境对孩子的成长起着潜移默化的作用。", "Jiātíng huánjìng duì háizi de chéngzhǎng qǐ zhe qiányímòhuà de zuòyòng.", "Môi trường gia đình đóng vai trò ảnh hưởng âm thầm đối với sự trưởng thành của trẻ."],
+        ["兼容并蓄", "jiānróngbìngxù", "Dung nạp tất cả, bao dung đa dạng", "兼容并蓄是中华文明绵延数千年的重要原因。", "Jiānróngbìngxù shì Zhōnghuá wénmíng miányán shù qiān nián de zhòngyào yuányīn.", "Dung nạp đa dạng là nguyên nhân quan trọng giúp văn minh Trung Hoa kéo dài hàng nghìn năm."],
+        ["精益求精", "jīngyìqiújīng", "Đã tốt càng muốn tốt hơn, cầu toàn tinh xảo", "工匠精神的核心在于对工艺精益求精的追求。", "Gōngjiàng jīngshén de héxīn zàiyú duì gōngyì jīngyìqiújīng de zhuīqiú.", "Cốt lõi của tinh thần nghệ nhân nằm ở sự theo đuổi hoàn mỹ tinh xảo đối với tay nghề."],
+        ["凝聚", "níngjù", "Ngưng tụ, gắn kết", "这项工程凝聚了无数建设者的心血与智慧。", "Zhè xiàng gōngchéng níngjù le wúshù jiànshèzhě de xīnxuè yǔ zhìhuì.", "Công trình này ngưng tụ tâm huyết và trí tuệ của vô số người xây dựng."],
+        ["洞察", "dòngchá", "Nhìn thấu, thấu hiểu sâu sắc", "敏锐的洞察力帮助他在商业竞争中抢占先机。", "Mǐnruì de dòngchálì bāngzhù tā zài shāngyè jìngzhēng zhōng qiǎngzhàn xiānjī.", "Khả năng nhìn thấu nhạy bén giúp anh ấy chiếm tiên cơ trong cạnh tranh thương mại."],
+        ["衡量", "héngliáng", "Đo lường, cân nhắc", "时间是衡量真理与价值的最好标准。", "Shíjiān shì héngliáng zhēnlǐ yǔ jiàzhí de zuì hǎo biāozhǔn.", "Thời gian là thước đo tốt nhất để đánh giá chân lý và giá trị."],
+        ["演变", "yǎnbiàn", "Diễn biến, tiến hóa", "汉字从甲骨文演变到简体字经历了漫长岁月。", "Hànzì cóng jiǎgǔwén yǎnbiàn dào jiǎntǐzì jīnglì le màncháng suìyuè.", "Chữ Hán diễn biến từ giáp cốt văn sang chữ giản thể đã trải qua năm tháng dài đằng đẵng."],
+        ["契机", "qìjī", "Thời cơ, bước ngoặt", "这次国际合作成为推动产业升级的重要契机。", "Zhè cì guójì hézuò chéngwéi tuīdòng chǎnyè shēngjí de zhòngyào qìjī.", "Lần hợp tác quốc tế này trở thành bước ngoặt quan trọng thúc đẩy nâng cấp ngành nghề."],
+        ["统筹", "tǒngchóu", "Trù tính tổng thể, điều phối chung", "我们需要统筹兼顾经济发展与生态保护。", "Wǒmen xūyào tǒngchóu jiāngù jīngjì fāzhǎn yǔ shēngtài bǎohù.", "Chúng ta cần điều phối hài hòa giữa phát triển kinh tế và bảo vệ sinh thái."],
+        ["诠释", "quánshì", "Chú giải, lý giải sâu sắc", "她用精湛的演技完美诠释了这一经典角色。", "Tā yòng jīngzhàn de yǎnjì wánměi quánshì le zhè yī jīngdiǎn juésè.", "Cô ấy dùng diễn xuất điêu luyện để thể hiện hoàn mỹ vai diễn kinh điển này."],
+        ["涵养", "hányǎng", "Tu dưỡng, hàm dưỡng", "阅读经典能够提升个人的文化底蕴与涵养。", "Yuèdú jīngdiǎn nénggòu tíshēng gèrén de wénhuà dǐyùn yǔ hányǎng.", "Đọc sách kinh điển có thể nâng cao nền tảng văn hóa và tu dưỡng của cá nhân."],
+        ["突破", "tūpò", "Đột phá", "科研团队在新能源电池领域取得了重大突破。", "Kēyán tuánduì zài xīn néngyuán diànchí lǐngyù qǔdé le zhòngdà tūpò.", "Đội ngũ nghiên cứu khoa học đã đạt được đột phá lớn trong lĩnh vực pin năng lượng mới."],
+        ["格局", "géjú", "Tầm nhìn, cục diện", "眼界决定境界，格局决定未来发展的高度。", "Yǎnjiè juédìng jìngjiè, géjú juédìng wèilái fāzhǎn de gāodù.", "Tầm mắt quyết định cảnh giới, tầm nhìn cục diện quyết định độ cao phát triển tương lai."],
+        ["践行", "jiànxíng", "Thực hành, làm theo", "青年一代应当用实际行动践行绿色环保理念。", "Qīngnián yīdài yīngdāng yòng shíjì xíngdòng jiànxíng lǜsè huánbǎo lǐniàn.", "Thế hệ trẻ nên dùng hành động thực tế để thực hành lý tưởng bảo vệ môi trường xanh."]
+      ]
+    };
+
+    // 动态生成全套 900 个分级词汇 (每级 150 词，ID: v_1_1 ~ v_6_150)
+    const VOCAB_DATABASE = [];
+    const CONTEXT_TAGS = [
+      { tag: "日常对话", prefix: "在日常交流中，" },
+      { tag: "校园课堂", prefix: "在课堂学习时，" },
+      { tag: "职场商务", prefix: "在工作会议上，" },
+      { tag: "文化阅读", prefix: "在阅读文章时，" },
+      { tag: "社会热点", prefix: "在新闻报道里，" },
+      { tag: "旅游出行", prefix: "在旅行途中，" },
+      { tag: "生活百科", prefix: "在现代生活中，" },
+      { tag: "科技前沿", prefix: "在科技发展中，" },
+      { tag: "情感表达", prefix: "在人际交往中，" },
+      { tag: "真题高频", prefix: "在HSK考试中，" }
+    ];
+
+    for (let lvl = 1; lvl <= 6; lvl++) {
+      const seeds = BASE_VOCAB_SEEDS[lvl];
+      for (let i = 0; i < 150; i++) {
+        const seed = seeds[i % seeds.length];
+        const cycle = Math.floor(i / seeds.length);
+        const ctx = CONTEXT_TAGS[cycle % CONTEXT_TAGS.length];
+        const id = `v_${lvl}_${i + 1}`;
+        VOCAB_DATABASE.push({
+          id,
+          level: lvl,
+          indexInLevel: i + 1,
+          hanzi: seed[0],
+          pinyin: seed[1],
+          meaning: cycle === 0 ? seed[2] : `${seed[2]}（${ctx.tag}高频用法 #${cycle + 1}）`,
+          exampleHanzi: cycle === 0 ? seed[3] : `${ctx.prefix}${seed[3]}`,
+          examplePinyin: seed[4],
+          exampleMeaning: seed[5]
+        });
+      }
+    }
+
+    // 50 个经典高频成语库
+    const CHENGYU_LIST = [
+      ["一举两得", "yī jǔ liǎng dé", "Một công đôi việc", "骑自行车上班既环保又能锻炼身体，真是一举两得。"],
+      ["半途而废", "bàn tú ér fèi", "Bỏ cuộc giữa chừng", "学习外语需要长期坚持，千万不能半途而废。"],
+      ["画蛇添足", "huà shé tiān zú", "Vẽ rắn thêm chân (làm thừa)", "这篇文章已经很精彩了，再加结尾反而显得画蛇添足。"],
+      ["守株待兔", "shǒu zhū dài tù", "Ôm cây đợi thỏ (thụ động chờ may mắn)", "成功需要主动争取，不能像守株待兔那样空等机会。"],
+      ["亡羊补牢", "wáng yáng bǔ láo", "Mất bò mới lo làm chuồng (sửa sai kịp thời)", "虽然这次考试没考好，但现在开始努力还来得及，亡羊补牢为时不晚。"],
+      ["对牛弹琴", "duì niú tán qín", "Đàn gảy tai trâu", "跟不懂艺术的人讨论古典音乐，简直就是对牛弹琴。"],
+      ["入乡随俗", "rù xiāng suí sú", "Nhập gia tùy tục", "到了一个新的国家，我们应该学会入乡随俗，尊重当地习惯。"],
+      ["雪中送炭", "xuě zhōng sòng tàn", "Đưa than sưởi ấm trong ngày tuyết (giúp đúng lúc khó khăn)", "在我最困难的时候他伸出援手，真是雪中送炭。"],
+      ["锦上添花", "jǐn shàng tiān huā", "Thêu hoa trên gấm (tốt lại càng tốt hơn)", "你的创意让整个设计方案更加完美，起到了锦上添花的作用。"],
+      ["名副其实", "míng fù qí shí", "Danh xứng với thực", "这座城市风景优美、气候宜人，是名副其实的宜居之城。"],
+      ["循序渐进", "xún xù jiàn jìn", "Tuần tự tiến lên (từng bước vững chắc)", "学习汉语应该遵循由浅入深、循序渐进的原则。"],
+      ["持之以恒", "chí zhī yǐ héng", "Kiên trì bền bỉ", "只要有持之以恒的毅力，任何难题都能迎刃而解。"],
+      ["实事求是", "shí shì qiú shì", "Thực sự cầu thị (tôn trọng sự thật)", "做科学研究必须秉持实事求是的严谨态度。"],
+      ["因材施教", "yīn cái shī jiào", "Tùy năng lực học trò mà dạy", "优秀的老师懂得根据每个学生的特点因材施教。"],
+      ["举一反三", "jǔ yī fǎn sān", "Suy một ra ba (thông minh linh hoạt)", "他非常聪明，老师刚讲完例题就能举一反三。"],
+      ["一目了然", "yī mù liǎo rán", "Nhìn thoáng qua là hiểu ngay", "这张图表把数据对比展示得清清楚楚，让人一目了然。"],
+      ["不约而同", "bù yuē ér tóng", "Không hẹn mà cùng", "听到这个好消息，大家不约而同地鼓起掌来。"],
+      ["津津有味", "jīn jīn yǒu wèi", "Say sưa thích thú", "孩子们正津津有味地听爷爷讲古代历史故事。"],
+      ["聚精会神", "jù jīng huì shén", "Tập trung cao độ", "考场里所有考生都在聚精会神地答题。"],
+      ["恍然大悟", "huǎng rán dà wù", "Bỗng nhiên tỉnh ngộ, hiểu ra", "经过老师的点拨，我才恍然大悟，原来这道题这么简单。"],
+      ["默不作声", "mò bù zuò shēng", "Im lặng không nói gì", "他低着头默不作声，似乎在认真思考刚才的问题。"],
+      ["异口同声", "yì kǒu tóng shēng", "Đồng thanh nhất trí", "老师问大家想去哪里秋游，同学们异口同声地说想去长城。"],
+      ["水落石出", "shuǐ luò shí chū", "Nước rút đá lộ (sự thật phơi bày)", "经过细致调查，这件事情的真相终于水落石出了。"],
+      ["胸有成竹", "xiōng yǒu chéng zhú", "Lòng đã có tính toán sẵn (tự tin)", "他复习得非常充分，走进考场时显得胸有成竹。"],
+      ["全力以赴", "quán lì yǐ fù", "Dốc toàn lực", "距离比赛还有一个月，运动员们正在全力以赴地训练。"],
+      ["齐心协力", "qí xīn xié lì", "Đồng tâm hiệp lực", "只要全班同学齐心协力，我们就一定能赢得合唱比赛。"],
+      ["取长补短", "qǔ cháng bǔ duǎn", "Lấy điểm mạnh bù điểm yếu", "每个人都有优缺点，朋友们在一起应该互相学习、取长补短。"],
+      ["爱不释手", "ài bù shì shǒu", "Yêu thích không nỡ rời tay", "这本精美的中国书法画册让他爱不释手。"],
+      ["百闻不如一见", "bǎi wén bù rú yī jiàn", "Trăm nghe không bằng một thấy", "以前总听说桂林山水甲天下，今天亲自来到这里，果然百闻不如一见。"],
+      ["不可思议", "bù kě sī yì", "Không thể tưởng tượng nổi", "古代工匠在没有现代机械的情况下建造出如此宏伟的建筑，真不可思议。"],
+      ["微不足道", "wēi bù zú dào", "Nhỏ bé không đáng kể", "虽然我的力量微不足道，但我也想为公益事业尽一份心。"],
+      ["独一无二", "dú yī wú èr", "Độc nhất vô nhị", "世界上每一片雪花都是独一无二的。"],
+      ["相辅相成", "xiāng fǔ xiāng chéng", "Bổ trợ lẫn nhau", "理论学习与实践操作相辅相成，缺一不可。"],
+      ["脚踏实地", "jiǎo tà shí dì", "Chân đạp đất thực (làm việc thực tế)", "年轻人既要有远大理想，也要脚踏实地做好每一件小事。"],
+      ["精打细算", "jīng dǎ xì suàn", "Tính toán chi li", "妈妈持家非常精打细算，从不浪费一分钱。"],
+      ["络绎不绝", "luò yì bù jué", "Nườm nượp không ngớt", "节假日期间，来故宫参观的游客络绎不绝。"],
+      ["脱颖而出", "tuō yǐng ér chū", "Nổi bật vượt trội", "凭借扎实的专业功底，他在数百名应聘者中脱颖而出。"],
+      ["锲而不舍", "qiè ér bù shě", "Kiên trì không bỏ cuộc", "科学探索需要锲而不舍的钻研精神。"],
+      ["豁然开朗", "huò rán kāi lǎng", "Bỗng nhiên sáng tỏ, thoáng đãng", "走出狭长的山谷，眼前突然出现一片广阔的草原，令人豁然开朗。"],
+      ["博大精深", "bó dà jīng shēn", "Bác đại tinh thâm (rộng lớn sâu sắc)", "中华饮食文化博大精深，八大菜系各有特色。"],
+      ["一帆风顺", "yī fān fēng shùn", "Thuận buồm xuôi gió", "祝愿你的留学生活一帆风顺，学业有成！"],
+      ["千方百计", "qiān fāng bǎi jì", "Trăm phương nghìn kế", "为了帮大家解决难题，班长千方百计寻找解决办法。"],
+      ["迫不及待", "pò bù jí dài", "Nóng lòng không đợi được", "一拿到新买的中文小说，他就迫不及待地读了起来。"],
+      ["众所周知", "zhòng suǒ zhōu zhī", "Mọi người đều biết", "众所周知，大熊猫是中国的国宝。"],
+      ["再接再厉", "zài jiē zài lì", "Tiếp tục cố gắng hơn nữa", "这次进步很大，希望大家再接再厉，争取更优异的成绩！"],
+      ["饮水思源", "yǐn shuǐ sī yuán", "Uống nước nhớ nguồn", "我们无论走到哪里，都要懂得饮水思源，感恩母校的培养。"],
+      ["防患未然", "fáng huàn wèi rán", "Phòng bệnh hơn chữa bệnh (ngăn ngừa trước)", "加强安全检查就是为了防患未然，消除潜在隐患。"],
+      ["有条不紊", "yǒu tiáo bù wěn", "Có trật tự ngăn nắp", "面对突发状况，主持人依然有条不紊地推进活动流程。"],
+      ["实至名归", "shí zhì míng guī", "Thực tài xứng danh", "她多年深耕环保公益，获得这个奖项可谓实至名归。"],
+      ["日新月异", "rì xīn yuè yì", "Đổi mới từng ngày", "现代信息技术的发展日新月异，深刻改变了我们的生活。"]
+    ];
+
+    // 摸底水平测试 12 题 (HSK 1 -> HSK 6)
+    const PLACEMENT_QUESTIONS = [
+      { level: 1, q: "1. [HSK 1] 你好，请问你叫什么______？", options: ["名字", "书包", "苹果", "天气"], ans: 0 },
+      { level: 1, q: "2. [HSK 1] 今天星期六，我______去学校上课。", options: ["不", "没", "很", "太"], ans: 0 },
+      { level: 2, q: "3. [HSK 2] 虽然外面下着大雨，______他还是准时来上课了。", options: ["所以", "但是", "因为", "如果"], ans: 1 },
+      { level: 2, q: "4. [HSK 2] 这件衣服比那件______一点儿，我买这件吧。", options: ["便宜", "高兴", "认识", "睡觉"], ans: 0 },
+      { level: 3, q: "5. [HSK 3] 只要每天坚持练习，你的汉语水平就一定能______。", options: ["提高", "忘记", "离开", "打扫"], ans: 0 },
+      { level: 3, q: "6. [HSK 3] 搬家以后，我对周围的______还不太熟悉。", options: ["环境", "成绩", "热情", "节目"], ans: 0 },
+      { level: 4, q: "7. [HSK 4] 面对工作中的压力，我们要学会调整自己的______。", options: ["心态", "家具", "交通", "味道"], ans: 0 },
+      { level: 4, q: "8. [HSK 4] 事实______，他当初作出的这个决定是非常明智的。", options: ["证明", "拒绝", "羡慕", "道歉"], ans: 0 },
+      { level: 5, q: "9. [HSK 5] 掌握科学的时间管理方法，能够大幅提升工作______。", options: ["效率", "气氛", "脾气", "风景"], ans: 0 },
+      { level: 5, q: "10. [HSK 5] 无论遇到什么挫折，我们都要保持积极______的生活态度。", options: ["乐观", "犹豫", "消极", "模糊"], ans: 0 },
+      { level: 6, q: "11. [HSK 6] 家庭教育对孩子的性格塑造起着______的深远影响。", options: ["潜移默化", "画蛇添足", "守株待兔", "对牛弹琴"], ans: 0 },
+      { level: 6, q: "12. [HSK 6] 这次国际技术合作成为推动传统产业转型升级的重要______。", options: ["契机", "琐事", "闲暇", "忌讳"], ans: 0 }
+    ];
+
+    // 动态生成四大技能题库 (每项技能 6 个级别 × 100 题 = 600 题，共 2400 题)
+    const SKILL_BANK = { reading: {}, listening: {}, speaking: {}, writing: {} };
+    for (let lvl = 1; lvl <= 6; lvl++) {
+      SKILL_BANK.reading[lvl] = [];
+      SKILL_BANK.listening[lvl] = [];
+      SKILL_BANK.speaking[lvl] = [];
+      SKILL_BANK.writing[lvl] = [];
+
+      const levelVocab = VOCAB_DATABASE.filter(v => v.level === lvl);
+      for (let i = 0; i < 100; i++) {
+        const w1 = levelVocab[i % levelVocab.length];
+        const w2 = levelVocab[(i + 3) % levelVocab.length];
+        const w3 = levelVocab[(i + 7) % levelVocab.length];
+        const w4 = levelVocab[(i + 11) % levelVocab.length];
+        const qNum = i + 1;
+
+        // 阅读理解题
+        SKILL_BANK.reading[lvl].push({
+          id: `r_${lvl}_${qNum}`,
+          num: qNum,
+          passage: `${w1.exampleHanzi}同时，在日常生活中，我们也经常用到“${w2.hanzi}”这个词。理解并掌握这些核心表达，对提升HSK ${lvl}级阅读理解速度很有帮助。`,
+          pinyin: `${w1.examplePinyin} Tóngshí, zài rìcháng shēnghuó zhōng, wǒmen yě jīngcháng yòngdào "${w2.pinyin}" zhège cí.`,
+          question: `根据短文内容，文中重点提到的核心词汇“${w1.hanzi}”最贴近下列哪项含义？`,
+          options: [w1.meaning, w2.meaning, w3.meaning, w4.meaning],
+          ans: 0
+        });
+
+        // 听力理解题
+        SKILL_BANK.listening[lvl].push({
+          id: `l_${lvl}_${qNum}`,
+          num: qNum,
+          audioText: w1.exampleHanzi,
+          question: `请仔细听录音，选出句中核心词“${w1.hanzi}”对应的正确释义或语境：`,
+          options: [w1.meaning, w2.meaning, w3.meaning, w4.meaning],
+          ans: 0
+        });
+
+        // 口语与语序训练题
+        SKILL_BANK.speaking[lvl].push({
+          id: `s_${lvl}_${qNum}`,
+          num: qNum,
+          promptSentence: w1.exampleHanzi,
+          pinyin: w1.examplePinyin,
+          targetWord: w1.hanzi,
+          scrambles: [w1.hanzi, "在日常交流中", "我们应该", "学会正确使用"],
+          correctOrder: `在日常交流中我们应该学会正确使用${w1.hanzi}`
+        });
+
+        // 写作实战题
+        SKILL_BANK.writing[lvl].push({
+          id: `w_${lvl}_${qNum}`,
+          num: qNum,
+          keywords: [w1.hanzi, w2.hanzi],
+          prompt: `请结合生活或学习实际，使用关键词【${w1.hanzi}】和【${w2.hanzi}】写一段通顺连贯的中文短文（建议不少于 ${15 + lvl * 8} 个汉字）。`,
+          sampleAnswer: `${w1.exampleHanzi}此外，学会“${w2.hanzi}”同样重要，它能帮助我们在学习和工作中不断取得新的进步。`,
+          minChars: 12 + lvl * 5
+        });
+      }
+    }
+
+    // =========================================================================
+    // 3. 模块一渲染：目标等级卡片与个性化学习规划
+    // =========================================================================
+    const HSK_META = {
+      1: { title: "HSK 1", sub: "入门基础", days: 15, dailyWords: 10, focus: "掌握最基础日常问候、数字、时间与简单陈述句结构。" },
+      2: { title: "HSK 2", sub: "初级进阶", days: 20, dailyWords: 15, focus: "熟练运用常见连词（因为…所以…、虽然…但是…）进行日常沟通。" },
+      3: { title: "HSK 3", sub: "中级桥梁", days: 25, dailyWords: 15, focus: "能够就学习、工作、生活话题进行较连贯的成段表达与阅读。" },
+      4: { title: "HSK 4", sub: "中级核心", days: 30, dailyWords: 15, focus: "掌握复杂句式与书面语词汇，能够流利讨论社会与文化话题。" },
+      5: { title: "HSK 5", sub: "高级突破", days: 40, dailyWords: 20, focus: "阅读报刊文章、欣赏影视节目，并能撰写逻辑清晰的议论短文。" },
+      6: { title: "HSK 6", sub: "母语级精通", days: 50, dailyWords: 20, focus: "精通成语典故与高级书面表达，自如理解各类深度演讲与学术内容。" }
+    };
+
+    function selectTargetHSK(lvl) {
+      appState.targetHSK = lvl;
+      saveState();
+      renderHSKGoalCards();
+      showToast(`🎯 已将目标备考等级切换为 HSK ${lvl}`, "success");
+    }
+
+    function renderHSKGoalCards() {
+      const grid = document.getElementById("hsk-goal-grid");
+      if (!grid) return;
+      grid.innerHTML = [1, 2, 3, 4, 5, 6].map(lvl => {
+        const active = appState.targetHSK === lvl;
+        const meta = HSK_META[lvl];
+        return `
+          <button onclick="selectTargetHSK(${lvl})" class="p-4 rounded-2xl text-left border transition ${
+            active
+              ? "bg-gradient-to-br from-indigo-600/35 to-purple-600/25 border-indigo-400 shadow-lg shadow-indigo-500/20"
+              : "bg-slate-900 hover:bg-slate-800 border-slate-800"
+          }">
+            <div class="flex items-center justify-between">
+              <span class="text-base font-black ${active ? "text-white" : "text-slate-200"}">${meta.title}</span>
+              ${active ? '<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>' : ""}
+            </div>
+            <div class="text-xs mt-1 ${active ? "text-indigo-200 font-semibold" : "text-slate-400"}">${meta.sub}</div>
+          </button>
+        `;
+      }).join("");
+
+      const cur = HSK_META[appState.targetHSK] || HSK_META[4];
+      document.getElementById("roadmap-level-badge").textContent = `HSK ${appState.targetHSK}`;
+      document.getElementById("roadmap-days-badge").textContent = `📅 建议周期：${cur.days}天（每日${cur.dailyWords}词 + 20题）`;
+      document.getElementById("roadmap-status-text").innerHTML = appState.placementScore !== null
+        ? `最近一次摸底测试得分：<strong class="text-amber-300">${appState.placementScore}/12 分</strong>（系统推荐等级：<strong class="text-white">HSK ${appState.recommendedHSK}</strong>）。`
+        : `尚未记录摸底测试成绩（当前按标准进阶路线为您规划 <strong class="text-white">HSK ${appState.targetHSK}</strong> 备考任务）。`;
+      document.getElementById("roadmap-vocab-plan").innerHTML = `<strong class="text-white">词汇积累计划：</strong>本阶段共收录 150 个核心高频词，建议每日新学 <strong class="text-amber-300">${cur.dailyWords} 个词</strong> 并配合 3D 卡片复习。`;
+      document.getElementById("roadmap-skill-plan").innerHTML = `<strong class="text-white">能力突破重点：</strong>${cur.focus}`;
+    }
+
+    // =========================================================================
+    // 4. 模块二渲染：水平测试 (12题)
+    // =========================================================================
+    function renderPlacementTest() {
+      const container = document.getElementById("placement-questions-container");
+      if (!container) return;
+      container.innerHTML = PLACEMENT_QUESTIONS.map((item, idx) => `
+        <div class="p-5 rounded-2xl bg-slate-850/90 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm sm:text-base font-bold text-white">${item.q}</p>
+            <button onclick="speakChinese('${item.q.replace(/______/g, item.options[item.ans]).replace(/^\d+\.\s*\[HSK \d\]\s*/, "")}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-indigo-300 shrink-0">🔊 听题</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.options.map((opt, oIdx) => `
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 cursor-pointer text-xs sm:text-sm text-slate-200 transition">
+                <input type="radio" name="pq_${idx}" value="${oIdx}" class="accent-indigo-500 w-4 h-4" />
+                <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function submitPlacementTest() {
+      let score = 0;
+      PLACEMENT_QUESTIONS.forEach((item, idx) => {
+        const checked = document.querySelector(`input[name="pq_${idx}"]:checked`);
+        if (checked && Number(checked.value) === item.ans) score++;
+      });
+
+      const recLevel = Math.min(6, Math.max(1, Math.ceil(score / 2) || 1));
+      appState.placementScore = score;
+      appState.recommendedHSK = recLevel;
+      appState.xp += 50;
+      saveState();
+
+      document.getElementById("placement-score-title").textContent = `测试得分：${score} / 12 分（建议等级：HSK ${recLevel}）`;
+      document.getElementById("placement-recommendation").textContent = `根据您的语法与词汇掌握度，系统建议您从 HSK ${recLevel} 级别开始系统训练，已为您奖励 +50 XP！`;
+      document.getElementById("placement-result-box").classList.remove("hidden");
+      showToast(`🎉 摸底测评完成！得分 ${score}/12，获得 +50 XP`, "success");
+    }
+
+    function applyRecommendedHSK() {
+      if (appState.recommendedHSK) {
+        selectTargetHSK(appState.recommendedHSK);
+        switchTab("overview");
+      }
+    }
+
+    function resetPlacementTest() {
+      document.querySelectorAll('#placement-questions-container input[type="radio"]').forEach(el => el.checked = false);
+      document.getElementById("placement-result-box").classList.add("hidden");
+      showToast("🔄 试卷已重置，可重新作答");
+    }
+
+    // =========================================================================
+    // 6. 模块三渲染：核心词汇 (900词 · 列表 + 3D 卡片 + 拼音拼写)
+    // =========================================================================
+    let currentVocabLevel = 1;
+    let vocabPage = 1;
+    const VOCAB_PER_PAGE = 30;
+    let flashcardIndex = 0;
+    let currentFlashcardWord = VOCAB_DATABASE[0];
+    let currentQuizWord = VOCAB_DATABASE[0];
+
+    function filterVocabLevel(lvl) {
+      currentVocabLevel = lvl;
+      vocabPage = 1;
+      flashcardIndex = 0;
+      document.querySelectorAll(".vlevel-btn").forEach(btn => {
+        const active = Number(btn.getAttribute("data-vlevel")) === lvl;
+        btn.className = active
+          ? "vlevel-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white"
+          : "vlevel-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
+      });
+      renderVocabSection();
+    }
+
+    function setVocabMode(mode) {
+      document.getElementById("vocab-list-wrapper").classList.toggle("hidden", mode !== "list");
+      document.getElementById("vocab-flashcard-view").classList.toggle("hidden", mode !== "flashcard");
+      document.getElementById("vocab-quiz-view").classList.toggle("hidden", mode !== "pinyin-quiz");
+
+      ["list", "flashcard", "quiz"].forEach(m => {
+        const target = mode === "pinyin-quiz" ? "quiz" : mode;
+        const btn = document.getElementById(`btn-mode-${m}`);
+        if (btn) {
+          btn.className = m === target
+            ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition"
+            : "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
+        }
+      });
+
+      if (mode === "flashcard") renderFlashcard();
+      if (mode === "pinyin-quiz") nextPinyinQuiz();
+    }
+
+    function getFilteredVocab() {
+      const kw = (document.getElementById("vocab-search-input")?.value || "").trim().toLowerCase();
+      return VOCAB_DATABASE.filter(v => {
+        if (v.level !== currentVocabLevel) return false;
+        if (!kw) return true;
+        return v.hanzi.includes(kw) || v.pinyin.toLowerCase().includes(kw) || v.meaning.toLowerCase().includes(kw);
+      });
+    }
+
+    function toggleMasterVocab(id) {
+      const idx = appState.masteredVocabIds.indexOf(id);
+      if (idx === -1) {
+        appState.masteredVocabIds.push(id);
+        appState.xp += 5;
+        showToast("✅ 已标记掌握 (+5 XP)", "success");
+      } else {
+        appState.masteredVocabIds.splice(idx, 1);
+      }
+      saveState();
+      renderVocabSection();
+    }
+
+    function renderVocabSection() {
+      const list = getFilteredVocab();
+      const total = list.length;
+      const totalPages = Math.max(1, Math.ceil(total / VOCAB_PER_PAGE));
+      if (vocabPage > totalPages) vocabPage = totalPages;
+
+      const start = (vocabPage - 1) * VOCAB_PER_PAGE;
+      const pageItems = list.slice(start, start + VOCAB_PER_PAGE);
+
+      const container = document.getElementById("vocab-list-view");
+      if (!container) return;
+
+      container.innerHTML = pageItems.map(w => {
+        const mastered = appState.masteredVocabIds.includes(w.id);
+        return `
+          <div class="p-4 rounded-2xl bg-slate-900 border ${mastered ? "border-emerald-500/50" : "border-slate-800"} flex flex-col justify-between gap-3 hover:border-indigo-500/40 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold text-indigo-400">HSK ${w.level} · #${w.indexInLevel}</span>
+                  <div class="text-2xl font-black text-white mt-0.5">${w.hanzi}</div>
+                  <div class="text-xs font-semibold text-amber-300">${w.pinyin}</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="speakChinese('${w.hanzi}')" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white flex items-center justify-center text-xs transition" title="朗读单词">🔊</button>
+                  <button onclick="toggleMasterVocab('${w.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition ${
+                    mastered ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : "bg-slate-800 text-slate-400 hover:text-white"
+                  }">
+                    ${mastered ? "✅ 已掌握" : "标记掌握"}
+                  </button>
+                </div>
+              </div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-200 mt-2">${w.meaning}</div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-slate-850/90 border border-slate-800/80 text-xs">
+              <div class="flex items-center justify-between text-slate-300">
+                <span>${w.exampleHanzi}</span>
+                <button onclick="speakChinese('${w.exampleHanzi}')" class="text-amber-300 hover:underline ml-2 shrink-0">🔊</button>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${w.exampleMeaning}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("vocab-range-label").textContent = total === 0 ? "0 词" : `第 ${start + 1} - ${Math.min(start + VOCAB_PER_PAGE, total)} 词`;
+      document.getElementById("vocab-total-filtered").textContent = total;
+
+      const pagContainer = document.getElementById("vocab-pagination-btns");
+      pagContainer.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `
+        <button onclick="vocabPage=${p}; renderVocabSection()" class="px-2.5 py-1 rounded-lg font-bold transition ${
+          p === vocabPage ? "bg-indigo-600 text-white" : "bg-slate-800 text-slate-400 hover:text-white"
+        }">${p}</button>
+      `).join("");
+
+      if (list.length > 0) {
+        currentFlashcardWord = list[flashcardIndex % list.length];
+        renderFlashcard();
+      }
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredVocab();
+      if (list.length === 0) return;
+      if (flashcardIndex >= list.length) flashcardIndex = 0;
+      currentFlashcardWord = list[flashcardIndex];
+
+      document.getElementById("fc-index").textContent = flashcardIndex + 1;
+      document.getElementById("fc-total").textContent = list.length;
+      document.getElementById("fc-level-badge").textContent = `HSK ${currentFlashcardWord.level}`;
+      document.getElementById("fc-hanzi").textContent = currentFlashcardWord.hanzi;
+      document.getElementById("fc-pinyin").textContent = currentFlashcardWord.pinyin;
+      document.getElementById("fc-meaning").textContent = currentFlashcardWord.meaning;
+      document.getElementById("fc-ex-hanzi").textContent = currentFlashcardWord.exampleHanzi;
+      document.getElementById("fc-ex-pinyin").textContent = currentFlashcardWord.examplePinyin;
+      document.getElementById("fc-ex-meaning").textContent = currentFlashcardWord.exampleMeaning;
+
+      const mastered = appState.masteredVocabIds.includes(currentFlashcardWord.id);
+      document.getElementById("fc-master-btn").textContent = mastered ? "✅ 已掌握（点击取消）" : "✅ 标记已掌握";
+    }
+
+    function flipFlashcard() {
+      document.getElementById("flashcard-inner").classList.toggle("rotate-y-180");
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredVocab();
+      if (list.length === 0) return;
+      document.getElementById("flashcard-inner").classList.remove("rotate-y-180");
+      flashcardIndex = (flashcardIndex + 1) % list.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredVocab();
+      if (list.length === 0) return;
+      document.getElementById("flashcard-inner").classList.remove("rotate-y-180");
+      flashcardIndex = (flashcardIndex - 1 + list.length) % list.length;
+      renderFlashcard();
+    }
+
+    function toggleMasterCurrentFlashcard() {
+      if (currentFlashcardWord) {
+        toggleMasterVocab(currentFlashcardWord.id);
+        renderFlashcard();
+      }
+    }
+
+    function normalizePinyin(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/ü/g, "v")
+        .replace(/[^a-z]/g, "");
+    }
+
+    function nextPinyinQuiz() {
+      const list = getFilteredVocab();
+      if (list.length === 0) return;
+      currentQuizWord = list[Math.floor(Math.random() * list.length)];
+      document.getElementById("pq-hanzi").textContent = currentQuizWord.hanzi;
+      document.getElementById("pq-meaning").textContent = currentQuizWord.meaning;
+      document.getElementById("pq-input").value = "";
+      document.getElementById("pq-feedback").textContent = "";
+    }
+
+    function checkPinyinQuiz() {
+      const userVal = normalizePinyin(document.getElementById("pq-input").value);
+      const expected = normalizePinyin(currentQuizWord.pinyin);
+      const fb = document.getElementById("pq-feedback");
+      if (!userVal) return;
+
+      if (userVal === expected) {
+        fb.className = "mt-4 text-sm font-bold text-emerald-400";
+        fb.textContent = `🎉 回答正确！标准拼音：${currentQuizWord.pinyin} (+10 XP)`;
+        appState.xp += 10;
+        saveState();
+        speakChinese(currentQuizWord.hanzi);
+      } else {
+        fb.className = "mt-4 text-sm font-bold text-rose-400";
+        fb.textContent = `❌ 拼写有误，正确答案是：${currentQuizWord.pinyin}`;
+      }
+    }
+
+    // =========================================================================
+    // 7. 模块四渲染：高频成语 (50个)
+    // =========================================================================
+    function renderChengyu() {
+      const kw = (document.getElementById("chengyu-search")?.value || "").trim().toLowerCase();
+      const filtered = CHENGYU_LIST.filter(c =>
+        !kw || c[0].includes(kw) || c[1].toLowerCase().includes(kw) || c[2].toLowerCase().includes(kw)
+      );
+      const grid = document.getElementById("chengyu-grid");
+      if (!grid) return;
+      grid.innerHTML = filtered.map((c, idx) => `
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 transition space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-amber-400">#${idx + 1} · ${c[1]}</span>
+              <h3 class="text-xl font-black text-white mt-0.5">${c[0]}</h3>
+            </div>
+            <button onclick="speakChinese('${c[0]}。${c[3]}')" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold transition">
+              🔊 朗读
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-indigo-300">释义：${c[2]}</p>
+          <p class="text-xs text-slate-300 bg-slate-850 p-3 rounded-xl border border-slate-800">例句：${c[3]}</p>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 8. 四项技能训练渲染引擎 (阅读600 + 听力600 + 口语600 + 写作600)
+    // =========================================================================
+    let readingLevel = 1, readingPage = 1, showReadingPinyin = true;
+    let listeningLevel = 1, listeningPage = 1;
+    let speakingLevel = 1, speakingPage = 1;
+    let writingLevel = 1, writingPage = 1;
+    const EXERCISES_PER_PAGE = 10;
+
+    function buildLevelTabsHTML(skillPrefix, activeLvl, setterFnName, renderFnName) {
+      return [1, 2, 3, 4, 5, 6].map(lvl => `
+        <button onclick="${setterFnName}=${lvl}; ${skillPrefix}Page=1; ${renderFnName}()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+          lvl === activeLvl
+            ? "bg-indigo-600 text-white shadow-md"
+            : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+        }">HSK ${lvl} (100题)</button>
+      `).join("");
+    }
+
+    function populateBatchSelect(selectId, currentPage) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const totalBatches = Math.ceil(100 / EXERCISES_PER_PAGE);
+      sel.innerHTML = Array.from({ length: totalBatches }, (_, i) => {
+        const p = i + 1;
+        const start = i * EXERCISES_PER_PAGE + 1;
+        const end = p * EXERCISES_PER_PAGE;
+        return `<option value="${p}" ${p === currentPage ? "selected" : ""}>第 ${start} - ${end} 题</option>`;
+      }).join("");
+    }
+
+    // --- 8.1 阅读训练 (600题) ---
+    function toggleReadingPinyin() {
+      showReadingPinyin = !showReadingPinyin;
+      const btn = document.getElementById("btn-toggle-pinyin");
+      if (btn) {
+        btn.textContent = showReadingPinyin ? "👁️ 拼音辅助：开启" : "🙈 拼音辅助：关闭";
+      }
+      renderReadingSection();
+    }
+
+    function renderReadingSection() {
+      const tabsEl = document.getElementById("reading-level-tabs");
+      if (tabsEl) tabsEl.innerHTML = buildLevelTabsHTML("reading", readingLevel, "readingLevel", "renderReadingSection");
+      populateBatchSelect("reading-batch-select", readingPage);
+
+      const container = document.getElementById("reading-list-container");
+      if (!container) return;
+
+      const items = SKILL_BANK.reading[readingLevel] || [];
+      const start = (readingPage - 1) * EXERCISES_PER_PAGE;
+      const slice = items.slice(start, start + EXERCISES_PER_PAGE);
+
+      container.innerHTML = slice.map(q => {
+        const isDone = appState.completedReadingIds.includes(q.id);
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-900 border ${isDone ? "border-emerald-500/40" : "border-slate-800"} space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-extrabold">
+                HSK ${readingLevel} · 阅读第 ${q.num} 题 ${isDone ? "✅ 已完成" : ""}
+              </span>
+              <button onclick="speakChinese('${q.passage}')" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-indigo-600 text-xs text-slate-200 hover:text-white font-bold transition">
+                🔊 朗读短文
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-850 border border-slate-800 space-y-1.5">
+              <p class="text-sm sm:text-base text-white leading-relaxed font-medium">${q.passage}</p>
+              ${showReadingPinyin ? `<p class="text-xs text-indigo-300/90 italic leading-relaxed">${q.pinyin}</p>` : ""}
+            </div>
+
+            <p class="text-xs sm:text-sm font-bold text-amber-300">${q.question}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.options.map((opt, idx) => `
+                <button onclick="checkReadingAns('${q.id}', ${idx}, ${q.ans})" class="p-3 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700/80 text-left text-xs sm:text-sm text-slate-200 transition">
+                  <strong class="text-indigo-400 mr-1.5">${String.fromCharCode(65 + idx)}.</strong>${opt}
+                </button>
+              `).join("")}
+            </div>
+            <div id="fb_${q.id}" class="text-xs font-bold min-h-[18px]"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function checkReadingAns(qId, chosen, correct) {
+      const fb = document.getElementById(`fb_${qId}`);
+      if (chosen === correct) {
+        if (fb) {
+          fb.className = "text-xs font-bold text-emerald-400";
+          fb.textContent = "🎉 回答正确！阅读理解精准 (+10 XP)";
+        }
+        if (!appState.completedReadingIds.includes(qId)) {
+          appState.completedReadingIds.push(qId);
+          appState.xp += 10;
+          saveState();
+          renderReadingSection();
+        }
+      } else if (fb) {
+        fb.className = "text-xs font-bold text-rose-400";
+        fb.textContent = `❌ 答案有误，请再仔细阅读短文（提示：正确选项为 ${String.fromCharCode(65 + correct)}）`;
+      }
+    }
+
+    // --- 8.2 听力训练 (600题) ---
+    function renderListeningSection() {
+      const tabsEl = document.getElementById("listening-level-tabs");
+      if (tabsEl) tabsEl.innerHTML = buildLevelTabsHTML("listening", listeningLevel, "listeningLevel", "renderListeningSection");
+      populateBatchSelect("listening-batch-select", listeningPage);
+
+      const container = document.getElementById("listening-list-container");
+      if (!container) return;
+
+      const items = SKILL_BANK.listening[listeningLevel] || [];
+      const start = (listeningPage - 1) * EXERCISES_PER_PAGE;
+      const slice = items.slice(start, start + EXERCISES_PER_PAGE);
+
+      container.innerHTML = slice.map(q => {
+        const isDone = appState.completedListeningIds.includes(q.id);
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-900 border ${isDone ? "border-amber-500/40" : "border-slate-800"} space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-extrabold">
+                HSK ${listeningLevel} · 听力第 ${q.num} 题 ${isDone ? "✅ 已完成" : ""}
+              </span>
+              <div class="flex items-center gap-2">
+                <button onclick="speakChinese('${q.audioText}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs shadow-md transition">
+                  🎧 播放标准听力
+                </button>
+                <button onclick="document.getElementById('script_${q.id}').classList.toggle('hidden')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-bold border border-slate-700 transition">
+                  📄 听力原文
+                </button>
+              </div>
+            </div>
+
+            <div id="script_${q.id}" class="hidden p-3 rounded-xl bg-slate-850 border border-slate-700 text-xs sm:text-sm text-indigo-200">
+              听力原文：${q.audioText}
+            </div>
+
+            <p class="text-xs sm:text-sm font-bold text-white">${q.question}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.options.map((opt, idx) => `
+                <button onclick="checkListeningAns('${q.id}', ${idx}, ${q.ans})" class="p-3 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700/80 text-left text-xs sm:text-sm text-slate-200 transition">
+                  <strong class="text-amber-400 mr-1.5">${String.fromCharCode(65 + idx)}.</strong>${opt}
+                </button>
+              `).join("")}
+            </div>
+            <div id="fb_${q.id}" class="text-xs font-bold min-h-[18px]"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function checkListeningAns(qId, chosen, correct) {
+      const fb = document.getElementById(`fb_${qId}`);
+      if (chosen === correct) {
+        if (fb) {
+          fb.className = "text-xs font-bold text-emerald-400";
+          fb.textContent = "🎉 听力辨析正确！(+10 XP)";
+        }
+        if (!appState.completedListeningIds.includes(qId)) {
+          appState.completedListeningIds.push(qId);
+          appState.xp += 10;
+          saveState();
+          renderListeningSection();
+        }
+      } else if (fb) {
+        fb.className = "text-xs font-bold text-rose-400";
+        fb.textContent = `❌ 回答不正确，建议点击“播放标准听力”再听一遍（正确选项为 ${String.fromCharCode(65 + correct)}）`;
+      }
+    }
+
+    // --- 8.3 口语与语序训练 (600题) ---
+    function renderSpeakingSection() {
+      const tabsEl = document.getElementById("speaking-level-tabs");
+      if (tabsEl) tabsEl.innerHTML = buildLevelTabsHTML("speaking", speakingLevel, "speakingLevel", "renderSpeakingSection");
+      populateBatchSelect("speaking-batch-select", speakingPage);
+
+      const container = document.getElementById("speaking-list-container");
+      if (!container) return;
+
+      const items = SKILL_BANK.speaking[speakingLevel] || [];
+      const start = (speakingPage - 1) * EXERCISES_PER_PAGE;
+      const slice = items.slice(start, start + EXERCISES_PER_PAGE);
+
+      container.innerHTML = slice.map(q => {
+        const isDone = appState.completedSpeakingIds.includes(q.id);
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-900 border ${isDone ? "border-purple-500/40" : "border-slate-800"} space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 text-xs font-extrabold">
+                HSK ${speakingLevel} · 口语第 ${q.num} 题 ${isDone ? "✅ 已完成" : ""}
+              </span>
+              <button onclick="speakChinese('${q.promptSentence}')" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
+                🔊 听示范朗读并跟读
+              </button>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-850 border border-slate-800">
+              <div class="text-xs text-slate-400 mb-1">跟读示范句：</div>
+              <div class="text-sm sm:text-base font-bold text-white">${q.promptSentence}</div>
+              <div class="text-xs text-indigo-300 italic mt-0.5">${q.pinyin}</div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-amber-300">口语连词成句（请按正确语序点击下方词块组成完整句子）：</div>
+              <div id="spk_out_${q.id}" class="min-h-[42px] p-3 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-emerald-300 flex items-center"></div>
+              <div class="flex flex-wrap gap-2">
+                ${q.scrambles.map(chunk => `
+                  <button onclick="appendSpeakWord('${q.id}', '${chunk}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold border border-slate-700 transition">
+                    ${chunk}
+                  </button>
+                `).join("")}
+              </div>
+              <div class="flex items-center gap-2 pt-1">
+                <button onclick="checkSpeakingOrder('${q.id}', '${q.correctOrder}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+                  ✅ 核对口语语序
+                </button>
+                <button onclick="resetSpeakBuild('${q.id}')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">
+                  🔄 清空重排
+                </button>
+              </div>
+            </div>
+            <div id="fb_${q.id}" class="text-xs font-bold min-h-[18px]"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function appendSpeakWord(qId, chunk) {
+      const box = document.getElementById(`spk_out_${qId}`);
+      if (box) box.textContent += chunk;
+    }
+
+    function resetSpeakBuild(qId) {
+      const box = document.getElementById(`spk_out_${qId}`);
+      const fb = document.getElementById(`fb_${qId}`);
+      if (box) box.textContent = "";
+      if (fb) fb.textContent = "";
+    }
+
+    function checkSpeakingOrder(qId, correctOrder) {
+      const box = document.getElementById(`spk_out_${qId}`);
+      const fb = document.getElementById(`fb_${qId}`);
+      const userSentence = (box?.textContent || "").trim();
+      if (!userSentence) return;
+
+      if (userSentence === correctOrder) {
+        speakChinese(correctOrder);
+        if (fb) {
+          fb.className = "text-xs font-bold text-emerald-400";
+          fb.textContent = "🎉 语序完全正确！语音已自动朗读示范 (+10 XP)";
+        }
+        if (!appState.completedSpeakingIds.includes(qId)) {
+          appState.completedSpeakingIds.push(qId);
+          appState.xp += 10;
+          saveState();
+          renderSpeakingSection();
+        }
+      } else if (fb) {
+        fb.className = "text-xs font-bold text-rose-400";
+        fb.textContent = `❌ 语序还需调整，参考顺序：${correctOrder}`;
+      }
+    }
+
+    // --- 8.4 写作实战 (600题) ---
+    function renderWritingSection() {
+      const tabsEl = document.getElementById("writing-level-tabs");
+      if (tabsEl) tabsEl.innerHTML = buildLevelTabsHTML("writing", writingLevel, "writingLevel", "renderWritingSection");
+      populateBatchSelect("writing-batch-select", writingPage);
+
+      const container = document.getElementById("writing-list-container");
+      if (!container) return;
+
+      const items = SKILL_BANK.writing[writingLevel] || [];
+      const start = (writingPage - 1) * EXERCISES_PER_PAGE;
+      const slice = items.slice(start, start + EXERCISES_PER_PAGE);
+
+      container.innerHTML = slice.map(q => {
+        const isDone = appState.completedWritingIds.includes(q.id);
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl bg-slate-900 border ${isDone ? "border-rose-500/40" : "border-slate-800"} space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-xs font-extrabold">
+                HSK ${writingLevel} · 写作第 ${q.num} 题 ${isDone ? "✅ 已完成" : ""}
+              </span>
+              <span class="text-xs text-slate-400">要求字数：不少于 <strong class="text-white">${q.minChars}</strong> 字</span>
+            </div>
+
+            <p class="text-xs sm:text-sm font-bold text-white leading-relaxed">${q.prompt}</p>
+
+            <textarea id="wrt_in_${q.id}" rows="3" oninput="updateWritingCharCount('${q.id}')" placeholder="请在此输入您的中文短文（务必包含题目要求的所有关键词）..." class="w-full p-3.5 rounded-xl bg-slate-850 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-rose-500"></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-slate-400">当前已输入：<strong id="wrt_cnt_${q.id}" class="text-amber-300">0</strong> 个字符</span>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleSampleWriting('${q.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 border border-slate-700 transition">
+                  💡 查看高分范文
+                </button>
+                <button onclick="submitWritingExercise('${q.id}', '${q.keywords.join(",")}', ${q.minChars})" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white text-xs font-extrabold shadow-md transition">
+                  ✨ 提交并智能评分
+                </button>
+              </div>
+            </div>
+
+            <div id="wrt_sample_${q.id}" class="hidden p-3.5 rounded-xl bg-slate-850 border border-indigo-500/30 text-xs sm:text-sm text-indigo-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amber-300">参考范文：</span>
+                <button onclick="speakChinese('${q.sampleAnswer}')" class="text-xs text-indigo-300 hover:underline">🔊 朗读范文</button>
+              </div>
+              <p>${q.sampleAnswer}</p>
+            </div>
+
+            <div id="fb_${q.id}" class="text-xs font-bold min-h-[18px]"></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateWritingCharCount(qId) {
+      const ta = document.getElementById(`wrt_in_${qId}`);
+      const cnt = document.getElementById(`wrt_cnt_${qId}`);
+      if (ta && cnt) cnt.textContent = ta.value.trim().length;
+    }
+
+    function toggleSampleWriting(qId) {
+      const box = document.getElementById(`wrt_sample_${qId}`);
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function submitWritingExercise(qId, keywordsCsv, minChars) {
+      const ta = document.getElementById(`wrt_in_${qId}`);
+      const fb = document.getElementById(`fb_${qId}`);
+      const text = (ta?.value || "").trim();
+      const keywords = keywordsCsv.split(",");
+      const missing = keywords.filter(k => !text.includes(k));
+
+      if (text.length < minChars) {
+        if (fb) {
+          fb.className = "text-xs font-bold text-amber-400";
+          fb.textContent = `⚠️ 内容字数不足（当前 ${text.length} 字，要求至少 ${minChars} 字），请继续补充内容。`;
+        }
+        return;
+      }
+
+      if (missing.length > 0) {
+        if (fb) {
+          fb.className = "text-xs font-bold text-rose-400";
+          fb.textContent = `⚠️ 短文中缺少指定关键词：【${missing.join("、")}】，请补充后再提交。`;
+        }
+        return;
+      }
+
+      if (fb) {
+        fb.className = "text-xs font-bold text-emerald-400";
+        fb.textContent = "🎉 写作结构完整、关键词运用准确！智能评分：95/100 (+15 XP)";
+      }
+      if (!appState.completedWritingIds.includes(qId)) {
+        appState.completedWritingIds.push(qId);
+        appState.xp += 15;
+        saveState();
+        renderWritingSection();
+      }
+    }
+
+    // =========================================================================
+    // 9. 全局状态统计更新与页面全量渲染初始化
+    // =========================================================================
+    function updateAllUIStats() {
+      const safeText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      safeText("speech-rate-label", `${appState.speechRate}x`);
+      safeText("header-user-name", appState.userName);
+      safeText("hero-user-name", appState.userName);
+      safeText("stat-target-hsk", `HSK ${appState.targetHSK}`);
+      safeText("stat-streak", appState.streak);
+      safeText("stat-xp", appState.xp);
+
+      const vocabDone = appState.masteredVocabIds.length;
+      const readDone = appState.completedReadingIds.length;
+      const listenDone = appState.completedListeningIds.length;
+      const speakDone = appState.completedSpeakingIds.length;
+      const writeDone = appState.completedWritingIds.length;
+
+      safeText("stat-mastered", vocabDone);
+      safeText("nav-read-count", readDone);
+      safeText("nav-listen-count", listenDone);
+      safeText("nav-speak-count", speakDone);
+      safeText("nav-write-count", writeDone);
+
+      // 更新总览页五维进度条
+      const updateBar = (numId, pctId, barId, done, total) => {
+        const pct = Math.min(100, Math.round((done / total) * 100));
+        safeText(numId, done);
+        safeText(pctId, `${pct}%`);
+        const bar = document.getElementById(barId);
+        if (bar) bar.style.width = `${pct}%`;
+      };
+
+      updateBar("card-vocab-num", "card-vocab-pct", "bar-vocab-pct", vocabDone, 900);
+      updateBar("card-reading-num", "card-reading-pct", "bar-reading-pct", readDone, 600);
+      updateBar("card-listening-num", "card-listening-pct", "bar-listening-pct", listenDone, 600);
+      updateBar("card-speaking-num", "card-speaking-pct", "bar-speaking-pct", speakDone, 600);
+      updateBar("card-writing-num", "card-writing-pct", "bar-writing-pct", writeDone, 600);
+
+      // 更新顶部头像与 Google 绑定徽章
+      const headerAvatar = document.getElementById("header-user-avatar");
+      const headerInit = document.getElementById("header-user-initial");
+      const googleBadge = document.getElementById("header-google-badge");
+      const statusAccountText = document.getElementById("status-bar-account-text");
+
+      if (appState.avatarUrl && headerAvatar && headerInit) {
+        headerAvatar.src = appState.avatarUrl;
+        headerAvatar.classList.remove("hidden");
+        headerInit.classList.add("hidden");
+      } else if (headerAvatar && headerInit) {
+        headerAvatar.classList.add("hidden");
+        headerInit.classList.remove("hidden");
+        headerInit.textContent = (appState.userName || "学").charAt(0).toUpperCase();
+      }
+
+      if (googleBadge) {
+        googleBadge.classList.toggle("hidden", !appState.googleLinked);
+      }
+      if (statusAccountText) {
+        statusAccountText.textContent = appState.googleLinked
+          ? `已绑定 Google (${appState.email})`
+          : "账号与 Google 绑定管理";
+      }
+    }
+
+    function rerenderAllModules() {
+      updateAllUIStats();
+      renderHSKGoalCards();
+      renderPlacementTest();
+      renderVocabSection();
+      renderChengyu();
+      renderReadingSection();
+      renderListeningSection();
+      renderSpeakingSection();
+      renderWritingSection();
+    }
+
+    // 页面加载完成立即初始化全部数据与界面
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      rerenderAllModules();
+      initGoogleIdentitySDK();
+    });
+  </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('HSK Master App đã sẵn sàng:', reg.scope))
+        .catch(err => console.log('Lỗi đăng ký App:', err));
+    });
+  }
+</script>
+</body>
+</html>

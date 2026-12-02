@@ -1,0 +1,25 @@
+{
+  "name": "HSK Master - 汉语水平考试全能备考系统",
+  "short_name": "HSK Master",
+  "description": "系统集成900个HSK核心词汇、50个高频成语及2400道听说读写专项训练题",
+  "start_url": "./HSK_Master.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
